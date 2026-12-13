@@ -2,10 +2,26 @@
   "date": "2026-12-13",
   "source": {
     "fixtures": "api-sports",
-    "odds": "the-odds-api"
+    "odds": "none"
   },
-  "incomplete": false,
-  "warnings": [],
+  "incomplete": true,
+  "warnings": [
+    "odds soccer_epl: HTTP Error 401: Unauthorized",
+    "odds soccer_spain_la_liga: HTTP Error 401: Unauthorized",
+    "odds soccer_italy_serie_a: HTTP Error 401: Unauthorized",
+    "odds soccer_germany_bundesliga: HTTP Error 401: Unauthorized",
+    "odds soccer_france_ligue_one: HTTP Error 401: Unauthorized",
+    "odds soccer_uefa_champs_league: HTTP Error 401: Unauthorized",
+    "odds soccer_uefa_europa_league: HTTP Error 401: Unauthorized",
+    "odds soccer_conmebol_copa_libertadores: HTTP Error 401: Unauthorized",
+    "odds soccer_conmebol_copa_sudamericana: HTTP Error 401: Unauthorized",
+    "odds soccer_brazil_campeonato: HTTP Error 401: Unauthorized",
+    "odds soccer_argentina_primera_division: HTTP Error 401: Unauthorized",
+    "odds soccer_usa_mls: HTTP Error 401: Unauthorized",
+    "odds soccer_efl_champ: HTTP Error 401: Unauthorized",
+    "odds soccer_spl: HTTP Error 401: Unauthorized",
+    "datos_incompletos: faltan fixtures y/o cuotas; no se inventan odds."
+  ],
   "matches": [
     {
       "id": "1555855",
@@ -808,33 +824,7 @@
       "kickoff": "2026-12-13T10:00:00+00:00",
       "kickoff_chile": "2026-12-13T07:00:00-03:00",
       "status": "FT",
-      "odds": {
-        "h2h": {
-          "home": 1.82,
-          "away": 4.0,
-          "draw": 3.75
-        },
-        "totals": {
-          "Over:2.75": 1.89,
-          "Under:2.75": 1.9,
-          "Over:2.5": 1.7,
-          "Under:2.5": 2.13,
-          "Over:3.0": 2.15,
-          "Under:3.0": 1.71
-        },
-        "spreads": {
-          "home:-0.75": 2.14,
-          "away:0.75": 1.79,
-          "home:-1.0": 2.47,
-          "away:1.0": 1.56,
-          "home:0.0": 1.36,
-          "away:0.0": 3.04,
-          "home:-0.5": 1.835,
-          "away:0.5": 1.98
-        },
-        "bookmaker_count": 42
-      },
-      "odds_event_id": "782e788027c3b83404872cc28710d661"
+      "odds": {}
     },
     {
       "id": "1572162",
@@ -878,29 +868,7 @@
       "kickoff": "2026-12-13T10:30:00+00:00",
       "kickoff_chile": "2026-12-13T07:30:00-03:00",
       "status": "FT",
-      "odds": {
-        "h2h": {
-          "away": 5.5,
-          "home": 1.5,
-          "draw": 4.5
-        },
-        "totals": {
-          "Over:3.0": 1.79,
-          "Under:3.0": 2.025,
-          "Over:3.5": 2.27,
-          "Under:3.5": 1.6,
-          "Over:2.5": 1.5,
-          "Under:2.5": 2.575
-        },
-        "spreads": {
-          "away:1.0": 2.04,
-          "home:-1.0": 1.83,
-          "away:1.5": 1.67,
-          "home:-1.5": 2.39
-        },
-        "bookmaker_count": 37
-      },
-      "odds_event_id": "4e063d889e9d5d8bc623315204500961"
+      "odds": {}
     },
     {
       "id": "1573382",
@@ -911,29 +879,7 @@
       "kickoff": "2026-12-13T10:30:00+00:00",
       "kickoff_chile": "2026-12-13T07:30:00-03:00",
       "status": "FT",
-      "odds": {
-        "h2h": {
-          "home": 2.3,
-          "away": 3.1,
-          "draw": 3.2
-        },
-        "totals": {
-          "Over:2.25": 1.92,
-          "Under:2.25": 1.84,
-          "Over:2.5": 2.215,
-          "Under:2.5": 1.645
-        },
-        "spreads": {
-          "home:-1.0": 3.8,
-          "away:1.0": 1.24,
-          "home:-0.25": 2.105,
-          "away:0.25": 1.83,
-          "home:0.0": 1.705,
-          "away:0.0": 2.255
-        },
-        "bookmaker_count": 37
-      },
-      "odds_event_id": "e37452b3e3fadd50727efd890672c99b"
+      "odds": {}
     },
     {
       "id": "1573387",
@@ -1362,27 +1308,7 @@
       "kickoff": "2026-12-13T11:00:00+00:00",
       "kickoff_chile": "2026-12-13T08:00:00-03:00",
       "status": "FT",
-      "odds": {
-        "h2h": {
-          "away": 1.9,
-          "home": 3.9,
-          "draw": 3.5
-        },
-        "totals": {
-          "Over:2.5": 1.955,
-          "Under:2.5": 1.825
-        },
-        "spreads": {
-          "away:-1.0": 2.68,
-          "home:1.0": 1.46,
-          "away:-0.5": 1.935,
-          "home:0.5": 1.97,
-          "away:0.0": 1.45,
-          "home:0.0": 3.06
-        },
-        "bookmaker_count": 36
-      },
-      "odds_event_id": "26db0f34cd9185b4ee432fa46b96cbcb"
+      "odds": {}
     },
     {
       "id": "1576564",
@@ -1525,28 +1451,7 @@
       "kickoff": "2026-12-13T11:00:00+00:00",
       "kickoff_chile": "2026-12-13T08:00:00-03:00",
       "status": "FT",
-      "odds": {
-        "h2h": {
-          "away": 2.85,
-          "home": 2.565,
-          "draw": 3.12
-        },
-        "totals": {
-          "Over:2.25": 1.865,
-          "Under:2.25": 1.935,
-          "Over:2.5": 2.07,
-          "Under:2.5": 1.72
-        },
-        "spreads": {
-          "away:-0.0": 2.09,
-          "home:0.0": 1.83,
-          "away:0.0": 2.055,
-          "away:1.0": 1.23,
-          "home:-1.0": 4.6
-        },
-        "bookmaker_count": 38
-      },
-      "odds_event_id": "1d1a2c119065ac2e071edcbb245bed65"
+      "odds": {}
     },
     {
       "id": "1613135",
@@ -1645,25 +1550,7 @@
       "kickoff": "2026-12-13T11:00:00+00:00",
       "kickoff_chile": "2026-12-13T08:00:00-03:00",
       "status": "FT",
-      "odds": {
-        "h2h": {
-          "home": 2.35,
-          "away": 2.8,
-          "draw": 3.3
-        },
-        "totals": {
-          "Over:2.5": 1.88,
-          "Under:2.5": 1.86
-        },
-        "spreads": {
-          "home:0.0": 1.78,
-          "away:0.0": 2.21,
-          "home:-0.25": 2.1,
-          "away:0.25": 1.75
-        },
-        "bookmaker_count": 22
-      },
-      "odds_event_id": "c2478bdbc2c0590f4acf60d1cc4c0f04"
+      "odds": {}
     },
     {
       "id": "1614668",
@@ -2125,33 +2012,7 @@
       "kickoff": "2026-12-13T11:30:00+00:00",
       "kickoff_chile": "2026-12-13T08:30:00-03:00",
       "status": "FT",
-      "odds": {
-        "h2h": {
-          "home": 3.975,
-          "away": 1.75,
-          "draw": 4.125
-        },
-        "totals": {
-          "Over:3.5": 2.2,
-          "Under:3.5": 1.63,
-          "Over:3.25": 1.965,
-          "Under:3.25": 1.815,
-          "Over:2.5": 1.475,
-          "Under:2.5": 2.685
-        },
-        "spreads": {
-          "home:1.0": 1.62,
-          "away:-1.0": 2.34,
-          "home:0.75": 1.9,
-          "away:-0.75": 1.92,
-          "home:1.5": 1.44,
-          "away:-1.5": 3.13,
-          "home:0.5": 2.01,
-          "away:-0.5": 1.71
-        },
-        "bookmaker_count": 28
-      },
-      "odds_event_id": "6566e3e16419016eb7a8bc3c68ffe9c3"
+      "odds": {}
     },
     {
       "id": "1598106",
@@ -2173,32 +2034,7 @@
       "kickoff": "2026-12-13T11:30:00+00:00",
       "kickoff_chile": "2026-12-13T08:30:00-03:00",
       "status": "FT",
-      "odds": {
-        "h2h": {
-          "home": 2.75,
-          "away": 2.29,
-          "draw": 3.825
-        },
-        "totals": {
-          "Over:3.5": 1.9,
-          "Under:3.5": 1.87,
-          "Over:2.5": 1.365,
-          "Under:2.5": 3.125
-        },
-        "spreads": {
-          "home:1.0": 1.3,
-          "away:-1.0": 3.32,
-          "home:0.0": 2.125,
-          "away:-0.0": 1.78,
-          "away:0.0": 1.75,
-          "home:0.5": 1.61,
-          "away:-0.5": 2.215,
-          "home:0.25": 1.87,
-          "away:-0.25": 2.06
-        },
-        "bookmaker_count": 42
-      },
-      "odds_event_id": "a59c135ff20f24b122d68dc19653f8b5"
+      "odds": {}
     },
     {
       "id": "1602778",
@@ -2231,27 +2067,7 @@
       "kickoff": "2026-12-13T11:30:00+00:00",
       "kickoff_chile": "2026-12-13T08:30:00-03:00",
       "status": "FT",
-      "odds": {
-        "h2h": {
-          "home": 1.37,
-          "away": 7.55,
-          "draw": 4.925
-        },
-        "totals": {
-          "Over:2.75": 1.88,
-          "Under:2.75": 1.915,
-          "Over:2.5": 1.68,
-          "Under:2.5": 2.16
-        },
-        "spreads": {
-          "home:-1.25": 1.93,
-          "away:1.25": 2.015,
-          "home:-1.5": 2.125,
-          "away:1.5": 1.74
-        },
-        "bookmaker_count": 42
-      },
-      "odds_event_id": "69e8360e54f526b39c6a48eb5082592d"
+      "odds": {}
     },
     {
       "id": "1612837",
@@ -2383,29 +2199,7 @@
       "kickoff": "2026-12-13T12:00:00+00:00",
       "kickoff_chile": "2026-12-13T09:00:00-03:00",
       "status": "NS",
-      "odds": {
-        "h2h": {
-          "away": 5.5,
-          "home": 1.48,
-          "draw": 4.35
-        },
-        "totals": {
-          "Over:3.0": 1.93,
-          "Under:3.0": 1.85,
-          "Over:3.5": 2.425,
-          "Under:3.5": 1.615,
-          "Over:2.5": 1.57,
-          "Under:2.5": 2.31
-        },
-        "spreads": {
-          "away:1.0": 2.01,
-          "home:-1.0": 1.82,
-          "away:1.5": 1.63,
-          "home:-1.5": 2.49
-        },
-        "bookmaker_count": 24
-      },
-      "odds_event_id": "4090dc4cb10ca182aaeceebaf1ec4eea"
+      "odds": {}
     },
     {
       "id": "1560101",
@@ -2427,31 +2221,7 @@
       "kickoff": "2026-12-13T12:00:00+00:00",
       "kickoff_chile": "2026-12-13T09:00:00-03:00",
       "status": "FT",
-      "odds": {
-        "h2h": {
-          "home": 1.22,
-          "away": 9.5,
-          "draw": 6.0
-        },
-        "totals": {
-          "Over:3.25": 2.02,
-          "Under:3.25": 1.78,
-          "Over:3.5": 2.19,
-          "Under:3.5": 1.655,
-          "Over:3.0": 1.67,
-          "Under:3.0": 2.0
-        },
-        "spreads": {
-          "home:-1.75": 2.03,
-          "away:1.75": 1.79,
-          "home:-2.0": 2.34,
-          "away:2.0": 1.6,
-          "home:-1.5": 1.87,
-          "away:1.5": 2.08
-        },
-        "bookmaker_count": 15
-      },
-      "odds_event_id": "e38c9cf0c412a729c225fa2b844f4ee4"
+      "odds": {}
     },
     {
       "id": "1573076",
@@ -2462,29 +2232,7 @@
       "kickoff": "2026-12-13T12:00:00+00:00",
       "kickoff_chile": "2026-12-13T09:00:00-03:00",
       "status": "FT",
-      "odds": {
-        "h2h": {
-          "away": 4.735,
-          "home": 1.62,
-          "draw": 3.95
-        },
-        "totals": {
-          "Over:2.5": 1.67,
-          "Under:2.5": 2.16,
-          "Over:3.0": 1.95,
-          "Under:3.0": 1.73,
-          "Over:2.75": 1.79,
-          "Under:2.75": 2.03
-        },
-        "spreads": {
-          "away:1.5": 1.54,
-          "home:-1.5": 2.74,
-          "away:0.75": 2.01,
-          "home:-0.75": 1.82
-        },
-        "bookmaker_count": 22
-      },
-      "odds_event_id": "efabfbb5bd7d70d3ca419c19f0080f97"
+      "odds": {}
     },
     {
       "id": "1577073",
@@ -2715,29 +2463,7 @@
       "kickoff": "2026-12-13T12:00:00+00:00",
       "kickoff_chile": "2026-12-13T09:00:00-03:00",
       "status": "FT",
-      "odds": {
-        "h2h": {
-          "home": 2.05,
-          "away": 3.14,
-          "draw": 3.5
-        },
-        "totals": {
-          "Over:2.5": 1.77,
-          "Under:2.5": 2.05,
-          "Over:2.75": 1.91,
-          "Under:2.75": 1.73
-        },
-        "spreads": {
-          "home:-0.25": 1.85,
-          "away:0.25": 2.01,
-          "home:0.0": 1.575,
-          "away:0.0": 2.53,
-          "home:-0.5": 2.06,
-          "away:0.5": 1.68
-        },
-        "bookmaker_count": 21
-      },
-      "odds_event_id": "5b74cd66d034e40568553b0e702b69f1"
+      "odds": {}
     },
     {
       "id": "1607744",
@@ -2748,29 +2474,7 @@
       "kickoff": "2026-12-13T12:00:00+00:00",
       "kickoff_chile": "2026-12-13T09:00:00-03:00",
       "status": "FT",
-      "odds": {
-        "h2h": {
-          "away": 1.77,
-          "home": 3.7,
-          "draw": 3.9
-        },
-        "totals": {
-          "Over:3.0": 1.78,
-          "Under:3.0": 1.98,
-          "Over:3.5": 2.23,
-          "Under:3.5": 1.62
-        },
-        "spreads": {
-          "away:-0.5": 1.785,
-          "home:0.5": 2.005,
-          "away:0.0": 1.46,
-          "home:0.0": 3.02,
-          "away:-1.0": 2.49,
-          "home:1.0": 1.55
-        },
-        "bookmaker_count": 23
-      },
-      "odds_event_id": "ea74062cacb8d0c5b9267b578f2c63db"
+      "odds": {}
     },
     {
       "id": "1616195",
@@ -2792,31 +2496,7 @@
       "kickoff": "2026-12-13T12:00:00+00:00",
       "kickoff_chile": "2026-12-13T09:00:00-03:00",
       "status": "FT",
-      "odds": {
-        "h2h": {
-          "home": 1.875,
-          "away": 3.65,
-          "draw": 3.9
-        },
-        "totals": {
-          "Over:3.0": 1.875,
-          "Under:3.0": 1.96,
-          "Over:3.5": 2.24,
-          "Under:3.5": 1.63,
-          "Over:2.5": 1.545,
-          "Under:2.5": 2.505
-        },
-        "spreads": {
-          "home:-1.0": 2.58,
-          "away:1.0": 1.535,
-          "home:0.0": 1.47,
-          "away:0.0": 2.97,
-          "home:-0.5": 1.89,
-          "away:0.5": 1.94
-        },
-        "bookmaker_count": 42
-      },
-      "odds_event_id": "fc73f0c76cc7c7d2a4c371486578dddd"
+      "odds": {}
     },
     {
       "id": "1622874",
@@ -2849,35 +2529,7 @@
       "kickoff": "2026-12-13T12:00:00+00:00",
       "kickoff_chile": "2026-12-13T09:00:00-03:00",
       "status": "FT",
-      "odds": {
-        "h2h": {
-          "home": 2.25,
-          "away": 2.85,
-          "draw": 3.6
-        },
-        "totals": {
-          "Over:3.0": 1.835,
-          "Under:3.0": 1.95,
-          "Over:3.5": 2.2,
-          "Under:3.5": 1.62,
-          "Over:2.5": 1.53,
-          "Under:2.5": 2.505,
-          "Over:6.0": 12.6,
-          "Under:6.0": 1.02
-        },
-        "spreads": {
-          "home:-0.25": 1.98,
-          "away:0.25": 1.84,
-          "home:0.0": 1.745,
-          "away:0.0": 2.185,
-          "home:-0.5": 2.23,
-          "away:0.5": 1.58,
-          "home:2.0": 1.04,
-          "away:-2.0": 10.2
-        },
-        "bookmaker_count": 28
-      },
-      "odds_event_id": "384ef578e0676ed1d45bc718cb7bc24e"
+      "odds": {}
     },
     {
       "id": "1635123",
@@ -2943,29 +2595,7 @@
       "kickoff": "2026-12-13T12:00:00+00:00",
       "kickoff_chile": "2026-12-13T09:00:00-03:00",
       "status": "NS",
-      "odds": {
-        "h2h": {
-          "home": 3.2,
-          "away": 2.15,
-          "draw": 3.44
-        },
-        "totals": {
-          "Over:2.5": 1.68,
-          "Under:2.5": 2.08,
-          "Over:2.75": 1.9,
-          "Under:2.75": 1.845
-        },
-        "spreads": {
-          "home:0.0": 2.31,
-          "away:0.0": 1.56,
-          "home:0.5": 1.68,
-          "away:-0.5": 2.145,
-          "home:0.25": 1.965,
-          "away:-0.25": 1.85
-        },
-        "bookmaker_count": 37
-      },
-      "odds_event_id": "ebc41bd1b9bad71c2a6bae1d6acea5f7"
+      "odds": {}
     },
     {
       "id": "1650753",
@@ -3152,23 +2782,7 @@
       "kickoff": "2026-12-13T12:30:00+00:00",
       "kickoff_chile": "2026-12-13T09:30:00-03:00",
       "status": "FT",
-      "odds": {
-        "h2h": {
-          "home": 2.63,
-          "away": 2.6,
-          "draw": 3.35
-        },
-        "totals": {
-          "Over:2.5": 1.75,
-          "Under:2.5": 2.02
-        },
-        "spreads": {
-          "home:0.0": 1.93,
-          "away:0.0": 1.94
-        },
-        "bookmaker_count": 10
-      },
-      "odds_event_id": "2c477ffedcbb0b9ff31bb42ba5b85ec7"
+      "odds": {}
     },
     {
       "id": "1576261",
@@ -3179,33 +2793,7 @@
       "kickoff": "2026-12-13T12:30:00+00:00",
       "kickoff_chile": "2026-12-13T09:30:00-03:00",
       "status": "FT",
-      "odds": {
-        "h2h": {
-          "away": 3.9,
-          "home": 1.8,
-          "draw": 3.9
-        },
-        "totals": {
-          "Over:3.0": 1.85,
-          "Under:3.0": 1.95,
-          "Over:3.5": 2.31,
-          "Under:3.5": 1.57,
-          "Over:2.5": 1.55,
-          "Under:2.5": 2.465
-        },
-        "spreads": {
-          "away:1.0": 1.595,
-          "home:-1.0": 2.35,
-          "away:0.75": 1.81,
-          "home:-0.75": 2.045,
-          "away:1.5": 1.44,
-          "home:-1.5": 3.13,
-          "away:0.5": 2.005,
-          "home:-0.5": 1.81
-        },
-        "bookmaker_count": 41
-      },
-      "odds_event_id": "592b678b0f51776333175cc4990ca4fd"
+      "odds": {}
     },
     {
       "id": "1576263",
@@ -3425,29 +3013,7 @@
       "kickoff": "2026-12-13T12:45:00+00:00",
       "kickoff_chile": "2026-12-13T09:45:00-03:00",
       "status": "FT",
-      "odds": {
-        "h2h": {
-          "home": 1.725,
-          "away": 4.25,
-          "draw": 3.78
-        },
-        "totals": {
-          "Over:2.75": 1.83,
-          "Under:2.75": 1.86,
-          "Over:2.5": 1.61,
-          "Under:2.5": 2.175
-        },
-        "spreads": {
-          "home:-0.75": 1.97,
-          "away:0.75": 1.82,
-          "home:-1.5": 2.79,
-          "away:1.5": 1.34,
-          "home:-1.0": 2.25,
-          "away:1.0": 1.59
-        },
-        "bookmaker_count": 31
-      },
-      "odds_event_id": "40836982a4a938fb07101428c788be4d"
+      "odds": {}
     },
     {
       "id": "1654235",
@@ -3634,33 +3200,7 @@
       "kickoff": "2026-12-13T13:00:00+00:00",
       "kickoff_chile": "2026-12-13T10:00:00-03:00",
       "status": "FT",
-      "odds": {
-        "h2h": {
-          "away": 1.79,
-          "home": 3.75,
-          "draw": 4.2
-        },
-        "totals": {
-          "Over:3.25": 1.895,
-          "Under:3.25": 1.865,
-          "Over:3.5": 2.11,
-          "Under:3.5": 1.7,
-          "Over:2.5": 1.455,
-          "Under:2.5": 2.74
-        },
-        "spreads": {
-          "away:-1.0": 2.325,
-          "home:1.0": 1.605,
-          "away:-0.5": 1.81,
-          "home:0.5": 2.1,
-          "away:-1.5": 3.08,
-          "home:1.5": 1.45,
-          "away:-0.75": 1.94,
-          "home:0.75": 1.78
-        },
-        "bookmaker_count": 39
-      },
-      "odds_event_id": "2e239394231e332cde58e71075761dab"
+      "odds": {}
     },
     {
       "id": "1600850",
@@ -3715,27 +3255,7 @@
       "kickoff": "2026-12-13T13:00:00+00:00",
       "kickoff_chile": "2026-12-13T10:00:00-03:00",
       "status": "FT",
-      "odds": {
-        "h2h": {
-          "away": 3.015,
-          "home": 2.12,
-          "draw": 3.7
-        },
-        "totals": {
-          "Over:3.0": 1.945,
-          "Under:3.0": 1.82,
-          "Over:2.5": 1.6,
-          "Under:2.5": 2.3
-        },
-        "spreads": {
-          "away:0.25": 1.985,
-          "home:-0.25": 1.845,
-          "away:0.0": 2.385,
-          "home:0.0": 1.635
-        },
-        "bookmaker_count": 38
-      },
-      "odds_event_id": "005d267794d4bac59dfb8b4e7231c828"
+      "odds": {}
     },
     {
       "id": "1607062",
@@ -4230,23 +3750,7 @@
       "kickoff": "2026-12-13T13:00:00+00:00",
       "kickoff_chile": "2026-12-13T10:00:00-03:00",
       "status": "FT",
-      "odds": {
-        "h2h": {
-          "home": 2.4,
-          "away": 2.87,
-          "draw": 3.25
-        },
-        "totals": {
-          "Over:2.5": 1.85,
-          "Under:2.5": 1.88
-        },
-        "spreads": {
-          "home:0.0": 1.84,
-          "away:0.0": 2.03
-        },
-        "bookmaker_count": 11
-      },
-      "odds_event_id": "37be443a04085dbbbd566902d3eb26bf"
+      "odds": {}
     },
     {
       "id": "1641378",
@@ -4565,29 +4069,7 @@
       "kickoff": "2026-12-13T13:00:00+00:00",
       "kickoff_chile": "2026-12-13T10:00:00-03:00",
       "status": "NS",
-      "odds": {
-        "h2h": {
-          "home": 2.26,
-          "away": 3.025,
-          "draw": 3.3
-        },
-        "totals": {
-          "Over:2.5": 1.97,
-          "Under:2.5": 1.77,
-          "Over:2.25": 1.78,
-          "Under:2.25": 1.98
-        },
-        "spreads": {
-          "home:0.0": 1.65,
-          "away:0.0": 2.14,
-          "home:-0.5": 2.2,
-          "away:0.5": 1.65,
-          "home:-0.25": 1.99,
-          "away:0.25": 1.83
-        },
-        "bookmaker_count": 36
-      },
-      "odds_event_id": "cfcbdc102bed265806a56fe1ccb83684"
+      "odds": {}
     },
     {
       "id": "1650438",
@@ -4598,26 +4080,7 @@
       "kickoff": "2026-12-13T13:00:00+00:00",
       "kickoff_chile": "2026-12-13T10:00:00-03:00",
       "status": "NS",
-      "odds": {
-        "h2h": {
-          "home": 2.45,
-          "away": 2.75,
-          "draw": 3.35
-        },
-        "totals": {
-          "Over:2.5": 1.86,
-          "Under:2.5": 1.87
-        },
-        "spreads": {
-          "home:0.0": 1.79,
-          "away:0.0": 1.98,
-          "away:-0.0": 2.06,
-          "home:-0.5": 2.36,
-          "away:0.5": 1.57
-        },
-        "bookmaker_count": 37
-      },
-      "odds_event_id": "716a71781cfd2a2fe8c573ce066ec64a"
+      "odds": {}
     },
     {
       "id": "1650447",
@@ -4705,33 +4168,7 @@
       "kickoff": "2026-12-13T13:30:00+00:00",
       "kickoff_chile": "2026-12-13T10:30:00-03:00",
       "status": "FT",
-      "odds": {
-        "h2h": {
-          "away": 4.5,
-          "home": 1.6,
-          "draw": 4.5
-        },
-        "totals": {
-          "Over:3.25": 1.78,
-          "Under:3.25": 2.04,
-          "Over:3.5": 1.96,
-          "Under:3.5": 1.77,
-          "Over:2.5": 1.4,
-          "Under:2.5": 2.965
-        },
-        "spreads": {
-          "away:1.0": 1.82,
-          "home:-1.0": 2.015,
-          "away:1.5": 1.56,
-          "home:-1.5": 2.68,
-          "away:0.5": 2.23,
-          "home:-0.5": 1.58,
-          "away:3.5": 1.06,
-          "home:-3.5": 8.6
-        },
-        "bookmaker_count": 29
-      },
-      "odds_event_id": "8b3488fd76b7cfd5728f37d0da7f5474"
+      "odds": {}
     },
     {
       "id": "1552259",
@@ -5633,31 +5070,7 @@
       "kickoff": "2026-12-13T13:30:00+00:00",
       "kickoff_chile": "2026-12-13T10:30:00-03:00",
       "status": "NS",
-      "odds": {
-        "h2h": {
-          "away": 1.8,
-          "home": 3.75,
-          "draw": 3.8
-        },
-        "totals": {
-          "Over:2.5": 1.61,
-          "Under:2.5": 2.27,
-          "Over:3.0": 1.91,
-          "Under:3.0": 1.75,
-          "Over:2.75": 1.81,
-          "Under:2.75": 2.03
-        },
-        "spreads": {
-          "away:-0.5": 1.81,
-          "home:0.5": 1.975,
-          "away:0.0": 1.44,
-          "home:0.0": 3.1,
-          "away:-1.0": 2.54,
-          "home:1.0": 1.53
-        },
-        "bookmaker_count": 23
-      },
-      "odds_event_id": "a9308d139486c3c9767c76add61aada4"
+      "odds": {}
     },
     {
       "id": "1553254",
@@ -5690,27 +5103,7 @@
       "kickoff": "2026-12-13T14:00:00+00:00",
       "kickoff_chile": "2026-12-13T11:00:00-03:00",
       "status": "FT",
-      "odds": {
-        "h2h": {
-          "home": 1.21,
-          "away": 10.0,
-          "draw": 6.5
-        },
-        "totals": {
-          "Over:3.5": 1.83,
-          "Under:3.5": 1.97,
-          "Over:3.75": 1.85,
-          "Under:3.75": 1.75
-        },
-        "spreads": {
-          "home:-2.0": 1.945,
-          "away:2.0": 1.86,
-          "home:-1.5": 1.68,
-          "away:1.5": 2.38
-        },
-        "bookmaker_count": 15
-      },
-      "odds_event_id": "4a44ba4af189b53114dec27d2732e98e"
+      "odds": {}
     },
     {
       "id": "1552850",
@@ -5721,29 +5114,7 @@
       "kickoff": "2026-12-13T14:00:00+00:00",
       "kickoff_chile": "2026-12-13T11:00:00-03:00",
       "status": "FT",
-      "odds": {
-        "h2h": {
-          "away": 4.4,
-          "home": 1.73,
-          "draw": 3.575
-        },
-        "totals": {
-          "Over:2.25": 1.76,
-          "Under:2.25": 2.11,
-          "Over:2.5": 1.97,
-          "Under:2.5": 1.8
-        },
-        "spreads": {
-          "away:0.5": 2.13,
-          "home:-0.5": 1.76,
-          "away:0.0": 3.33,
-          "home:0.0": 1.31,
-          "away:1.0": 1.565,
-          "home:-1.0": 2.41
-        },
-        "bookmaker_count": 24
-      },
-      "odds_event_id": "8f6ffa84b862696e58ac925c172d29dc"
+      "odds": {}
     },
     {
       "id": "1557507",
@@ -5754,31 +5125,7 @@
       "kickoff": "2026-12-13T14:00:00+00:00",
       "kickoff_chile": "2026-12-13T11:00:00-03:00",
       "status": "FT",
-      "odds": {
-        "h2h": {
-          "home": 1.4,
-          "away": 6.85,
-          "draw": 4.9
-        },
-        "totals": {
-          "Over:3.0": 1.815,
-          "Under:3.0": 1.925,
-          "Over:3.5": 2.38,
-          "Under:3.5": 1.56,
-          "Over:2.5": 1.545,
-          "Under:2.5": 2.505
-        },
-        "spreads": {
-          "home:-1.25": 1.865,
-          "away:1.25": 2.035,
-          "home:-1.5": 2.12,
-          "away:1.5": 1.735,
-          "home:-1.0": 1.68,
-          "away:1.0": 2.22
-        },
-        "bookmaker_count": 38
-      },
-      "odds_event_id": "62a071dd8ec7c330800083b0cec9f74c"
+      "odds": {}
     },
     {
       "id": "1557508",
@@ -5789,27 +5136,7 @@
       "kickoff": "2026-12-13T14:00:00+00:00",
       "kickoff_chile": "2026-12-13T11:00:00-03:00",
       "status": "FT",
-      "odds": {
-        "h2h": {
-          "home": 1.34,
-          "away": 7.75,
-          "draw": 5.2
-        },
-        "totals": {
-          "Over:3.0": 1.84,
-          "Under:3.0": 1.97,
-          "Over:3.5": 2.23,
-          "Under:3.5": 1.61,
-          "Over:2.5": 1.545,
-          "Under:2.5": 2.505
-        },
-        "spreads": {
-          "home:-1.5": 1.985,
-          "away:1.5": 1.89
-        },
-        "bookmaker_count": 40
-      },
-      "odds_event_id": "e659a79df5633ddadf312a6330fbc67b"
+      "odds": {}
     },
     {
       "id": "1557516",
@@ -5820,27 +5147,7 @@
       "kickoff": "2026-12-13T14:00:00+00:00",
       "kickoff_chile": "2026-12-13T11:00:00-03:00",
       "status": "FT",
-      "odds": {
-        "h2h": {
-          "away": 3.2,
-          "home": 2.2,
-          "draw": 3.3
-        },
-        "totals": {
-          "Over:2.5": 1.955,
-          "Under:2.5": 1.83
-        },
-        "spreads": {
-          "away:0.25": 1.94,
-          "home:-0.25": 1.96,
-          "away:0.0": 2.425,
-          "home:0.0": 1.615,
-          "away:0.5": 1.62,
-          "home:-0.5": 2.16
-        },
-        "bookmaker_count": 39
-      },
-      "odds_event_id": "d77966ec6ba0c8de6c15541c939b1485"
+      "odds": {}
     },
     {
       "id": "1558568",
@@ -6093,31 +5400,7 @@
       "kickoff": "2026-12-13T14:00:00+00:00",
       "kickoff_chile": "2026-12-13T11:00:00-03:00",
       "status": "FT",
-      "odds": {
-        "h2h": {
-          "away": 4.2,
-          "home": 1.77,
-          "draw": 3.7
-        },
-        "totals": {
-          "Over:2.5": 1.78,
-          "Under:2.5": 2.0,
-          "Over:2.75": 2.11,
-          "Under:2.75": 1.8
-        },
-        "spreads": {
-          "away:1.0": 1.56,
-          "home:-1.0": 2.38,
-          "away:0.75": 1.84,
-          "home:-0.75": 2.08,
-          "away:0.0": 3.17,
-          "home:0.0": 1.34,
-          "away:0.5": 2.03,
-          "home:-0.5": 1.775
-        },
-        "bookmaker_count": 42
-      },
-      "odds_event_id": "b857ec611e5bcede079ed808e01ddc22"
+      "odds": {}
     },
     {
       "id": "1601300",
@@ -6183,29 +5466,7 @@
       "kickoff": "2026-12-13T14:00:00+00:00",
       "kickoff_chile": "2026-12-13T11:00:00-03:00",
       "status": "FT",
-      "odds": {
-        "h2h": {
-          "home": 5.25,
-          "away": 1.52,
-          "draw": 4.33
-        },
-        "totals": {
-          "Over:3.0": 1.96,
-          "Under:3.0": 1.79,
-          "Over:2.5": 1.59,
-          "Under:2.5": 2.265,
-          "Over:3.5": 2.54,
-          "Under:3.5": 1.53
-        },
-        "spreads": {
-          "home:1.0": 1.94,
-          "away:-1.0": 1.9,
-          "home:1.5": 1.565,
-          "away:-1.5": 2.45
-        },
-        "bookmaker_count": 23
-      },
-      "odds_event_id": "680ffa7384c1137e4ff2049506e55af2"
+      "odds": {}
     },
     {
       "id": "1607746",
@@ -6216,31 +5477,7 @@
       "kickoff": "2026-12-13T14:00:00+00:00",
       "kickoff_chile": "2026-12-13T11:00:00-03:00",
       "status": "FT",
-      "odds": {
-        "h2h": {
-          "away": 3.55,
-          "home": 1.91,
-          "draw": 3.8
-        },
-        "totals": {
-          "Over:3.0": 1.88,
-          "Under:3.0": 1.98,
-          "Over:3.5": 2.25,
-          "Under:3.5": 1.63,
-          "Over:2.5": 1.555,
-          "Under:2.5": 2.45
-        },
-        "spreads": {
-          "away:0.5": 1.88,
-          "home:-0.5": 1.915,
-          "away:0.0": 2.79,
-          "home:0.0": 1.52,
-          "away:1.0": 1.505,
-          "home:-1.0": 2.66
-        },
-        "bookmaker_count": 36
-      },
-      "odds_event_id": "99bda48fd8bed04e7157ac15a1b50a9a"
+      "odds": {}
     },
     {
       "id": "1624138",
@@ -6273,29 +5510,7 @@
       "kickoff": "2026-12-13T14:00:00+00:00",
       "kickoff_chile": "2026-12-13T11:00:00-03:00",
       "status": "FT",
-      "odds": {
-        "h2h": {
-          "away": 1.4,
-          "home": 6.1,
-          "draw": 5.1
-        },
-        "totals": {
-          "Over:3.25": 1.75,
-          "Under:3.25": 2.08,
-          "Over:3.5": 1.985,
-          "Under:3.5": 1.74,
-          "Over:2.5": 1.39,
-          "Under:2.5": 3.015
-        },
-        "spreads": {
-          "away:-1.25": 1.83,
-          "home:1.25": 2.0,
-          "away:-1.5": 2.08,
-          "home:1.5": 1.77
-        },
-        "bookmaker_count": 27
-      },
-      "odds_event_id": "759499d9ae7c63ace7a96d9048c5ad90"
+      "odds": {}
     },
     {
       "id": "1625040",
@@ -6537,31 +5752,7 @@
       "kickoff": "2026-12-13T14:00:00+00:00",
       "kickoff_chile": "2026-12-13T11:00:00-03:00",
       "status": "NS",
-      "odds": {
-        "h2h": {
-          "away": 2.05,
-          "home": 3.3,
-          "draw": 3.5
-        },
-        "totals": {
-          "Over:2.75": 1.915,
-          "Under:2.75": 1.8,
-          "Over:2.5": 1.75,
-          "Under:2.5": 2.05
-        },
-        "spreads": {
-          "away:-1.0": 3.0,
-          "home:1.0": 1.4,
-          "away:0.0": 1.57,
-          "home:0.0": 2.63,
-          "away:-0.5": 2.04,
-          "home:0.5": 1.69,
-          "away:-0.25": 1.85,
-          "home:0.25": 2.01
-        },
-        "bookmaker_count": 23
-      },
-      "odds_event_id": "e2a2fa09d2bd02cdc67c863c701b4d39"
+      "odds": {}
     },
     {
       "id": "1650441",
@@ -6583,33 +5774,7 @@
       "kickoff": "2026-12-13T14:00:00+00:00",
       "kickoff_chile": "2026-12-13T11:00:00-03:00",
       "status": "NS",
-      "odds": {
-        "h2h": {
-          "home": 1.42,
-          "away": 6.5,
-          "draw": 4.55
-        },
-        "totals": {
-          "Over:3.5": 2.45,
-          "Under:3.5": 1.5,
-          "Over:2.5": 1.67,
-          "Under:2.5": 2.12,
-          "Over:2.75": 1.89,
-          "Under:2.75": 1.855,
-          "Over:3.0": 2.1,
-          "Under:3.0": 1.68
-        },
-        "spreads": {
-          "home:-1.5": 2.15,
-          "away:1.5": 1.62,
-          "home:-1.25": 1.955,
-          "away:1.25": 1.83,
-          "home:-1.0": 1.695,
-          "away:1.0": 2.085
-        },
-        "bookmaker_count": 37
-      },
-      "odds_event_id": "db105e76eb13ff904ca46ec5c40a3edf"
+      "odds": {}
     },
     {
       "id": "1650445",
@@ -6961,23 +6126,7 @@
       "kickoff": "2026-12-13T15:00:00+00:00",
       "kickoff_chile": "2026-12-13T12:00:00-03:00",
       "status": "NS",
-      "odds": {
-        "h2h": {
-          "home": 2.55,
-          "away": 2.63,
-          "draw": 3.4
-        },
-        "totals": {
-          "Over:2.5": 1.78,
-          "Under:2.5": 1.97
-        },
-        "spreads": {
-          "home:0.0": 1.93,
-          "away:0.0": 1.94
-        },
-        "bookmaker_count": 11
-      },
-      "odds_event_id": "5fc987f15852f124cadd6fbbbdf47d06"
+      "odds": {}
     },
     {
       "id": "1556733",
@@ -7043,27 +6192,7 @@
       "kickoff": "2026-12-13T15:00:00+00:00",
       "kickoff_chile": "2026-12-13T12:00:00-03:00",
       "status": "FT",
-      "odds": {
-        "h2h": {
-          "away": 1.23,
-          "home": 9.0,
-          "draw": 6.39
-        },
-        "totals": {
-          "Over:3.5": 1.77,
-          "Under:3.5": 2.0,
-          "Over:3.75": 1.88,
-          "Under:3.75": 1.845
-        },
-        "spreads": {
-          "away:-1.5": 1.78,
-          "home:1.5": 2.2,
-          "away:-1.75": 1.9,
-          "home:1.75": 1.9
-        },
-        "bookmaker_count": 19
-      },
-      "odds_event_id": "4702c08839779282168d2aa43c5574e3"
+      "odds": {}
     },
     {
       "id": "1590117",
@@ -7096,33 +6225,7 @@
       "kickoff": "2026-12-13T15:00:00+00:00",
       "kickoff_chile": "2026-12-13T12:00:00-03:00",
       "status": "FT",
-      "odds": {
-        "h2h": {
-          "home": 2.05,
-          "away": 3.1,
-          "draw": 3.73
-        },
-        "totals": {
-          "Over:3.25": 1.975,
-          "Under:3.25": 1.79,
-          "Over:3.0": 1.7,
-          "Under:3.0": 2.12,
-          "Over:3.5": 2.1,
-          "Under:3.5": 1.68,
-          "Over:2.5": 1.5,
-          "Under:2.5": 2.595
-        },
-        "spreads": {
-          "home:-1.0": 2.94,
-          "away:1.0": 1.39,
-          "home:-0.25": 1.8,
-          "away:0.25": 2.01,
-          "home:0.0": 1.635,
-          "away:0.0": 2.385
-        },
-        "bookmaker_count": 39
-      },
-      "odds_event_id": "ee0009f28c6f14f1b2a19ced97417757"
+      "odds": {}
     },
     {
       "id": "1593381",
@@ -7441,25 +6544,7 @@
       "kickoff": "2026-12-13T15:00:00+00:00",
       "kickoff_chile": "2026-12-13T12:00:00-03:00",
       "status": "FT",
-      "odds": {
-        "h2h": {
-          "away": 1.78,
-          "home": 4.2,
-          "draw": 3.75
-        },
-        "totals": {
-          "Over:2.5": 1.68,
-          "Under:2.5": 2.1
-        },
-        "spreads": {
-          "away:-1.0": 2.48,
-          "home:1.0": 1.54,
-          "away:-1.5": 3.08,
-          "home:1.5": 1.35
-        },
-        "bookmaker_count": 11
-      },
-      "odds_event_id": "a7521aef213d47f126f4c5a600ee1746"
+      "odds": {}
     },
     {
       "id": "1605971",
@@ -7514,29 +6599,7 @@
       "kickoff": "2026-12-13T15:00:00+00:00",
       "kickoff_chile": "2026-12-13T12:00:00-03:00",
       "status": "FT",
-      "odds": {
-        "h2h": {
-          "away": 5.0,
-          "home": 1.62,
-          "draw": 4.0
-        },
-        "totals": {
-          "Over:2.75": 1.875,
-          "Under:2.75": 1.89,
-          "Over:2.5": 1.725,
-          "Under:2.5": 2.085
-        },
-        "spreads": {
-          "away:1.0": 1.745,
-          "home:-1.0": 2.06,
-          "away:0.75": 2.025,
-          "home:-0.75": 1.865,
-          "away:1.5": 1.51,
-          "home:-1.5": 2.82
-        },
-        "bookmaker_count": 37
-      },
-      "odds_event_id": "28bfbdee12aebdbb2d7447d3b355f1ef"
+      "odds": {}
     },
     {
       "id": "1617421",
@@ -7547,31 +6610,7 @@
       "kickoff": "2026-12-13T15:00:00+00:00",
       "kickoff_chile": "2026-12-13T12:00:00-03:00",
       "status": "FT",
-      "odds": {
-        "h2h": {
-          "home": 1.91,
-          "away": 3.6,
-          "draw": 3.65
-        },
-        "totals": {
-          "Over:2.75": 1.855,
-          "Under:2.75": 1.89,
-          "Over:2.5": 1.69,
-          "Under:2.5": 2.15,
-          "Over:3.5": 2.62,
-          "Under:3.5": 1.5
-        },
-        "spreads": {
-          "home:-0.5": 1.94,
-          "away:0.5": 1.91,
-          "home:0.0": 1.51,
-          "away:0.0": 2.82,
-          "home:-1.0": 2.695,
-          "away:1.0": 1.465
-        },
-        "bookmaker_count": 24
-      },
-      "odds_event_id": "21f498137d04d93d35bf418f2a99467a"
+      "odds": {}
     },
     {
       "id": "1617422",
@@ -7868,29 +6907,7 @@
       "kickoff": "2026-12-13T15:00:00+00:00",
       "kickoff_chile": "2026-12-13T12:00:00-03:00",
       "status": "FT",
-      "odds": {
-        "h2h": {
-          "away": 2.865,
-          "home": 2.405,
-          "draw": 3.25
-        },
-        "totals": {
-          "Over:2.5": 2.09,
-          "Under:2.5": 1.68,
-          "Over:2.25": 1.875,
-          "Under:2.25": 1.875
-        },
-        "spreads": {
-          "away:0.0": 2.03,
-          "home:0.0": 1.72,
-          "away:0.25": 1.765,
-          "home:-0.25": 2.085,
-          "away:0.5": 1.54,
-          "home:-0.5": 2.42
-        },
-        "bookmaker_count": 36
-      },
-      "odds_event_id": "44106665948f3a384bbf2a244d2eef7a"
+      "odds": {}
     },
     {
       "id": "1649642",
@@ -8022,27 +7039,7 @@
       "kickoff": "2026-12-13T15:15:00+00:00",
       "kickoff_chile": "2026-12-13T12:15:00-03:00",
       "status": "FT",
-      "odds": {
-        "h2h": {
-          "home": 8.4,
-          "away": 1.29,
-          "draw": 5.75
-        },
-        "totals": {
-          "Over:3.5": 1.91,
-          "Under:3.5": 1.835,
-          "Over:2.5": 1.355,
-          "Under:2.5": 3.175
-        },
-        "spreads": {
-          "home:1.5": 2.02,
-          "away:-1.5": 1.81,
-          "home:1.75": 1.935,
-          "away:-1.75": 1.94
-        },
-        "bookmaker_count": 35
-      },
-      "odds_event_id": "f39ad3b2d7ee539f8c661ce41b931a29"
+      "odds": {}
     },
     {
       "id": "1555101",
@@ -8405,25 +7402,7 @@
       "kickoff": "2026-12-13T15:45:00+00:00",
       "kickoff_chile": "2026-12-13T12:45:00-03:00",
       "status": "FT",
-      "odds": {
-        "h2h": {
-          "home": 1.65,
-          "away": 4.8,
-          "draw": 3.95
-        },
-        "totals": {
-          "Over:2.5": 1.71,
-          "Under:2.5": 2.07
-        },
-        "spreads": {
-          "home:-1.0": 2.1,
-          "away:1.0": 1.74,
-          "home:-1.5": 2.82,
-          "away:1.5": 1.5
-        },
-        "bookmaker_count": 11
-      },
-      "odds_event_id": "0dae293c27d52cab0b5166102e11d6f9"
+      "odds": {}
     },
     {
       "id": "1565332",
@@ -8478,29 +7457,7 @@
       "kickoff": "2026-12-13T16:00:00+00:00",
       "kickoff_chile": "2026-12-13T13:00:00-03:00",
       "status": "FT",
-      "odds": {
-        "h2h": {
-          "home": 1.78,
-          "away": 4.1,
-          "draw": 3.675
-        },
-        "totals": {
-          "Over:2.75": 1.97,
-          "Under:2.75": 1.785,
-          "Over:2.5": 1.77,
-          "Under:2.5": 2.02
-        },
-        "spreads": {
-          "home:-0.75": 2.07,
-          "away:0.75": 1.8,
-          "home:-1.5": 3.41,
-          "away:1.5": 1.39,
-          "home:-1.0": 2.415,
-          "away:1.0": 1.565
-        },
-        "bookmaker_count": 24
-      },
-      "odds_event_id": "98c1ced08a0ac8a0b3456f9d863eaae4"
+      "odds": {}
     },
     {
       "id": "1494832",
@@ -8544,29 +7501,7 @@
       "kickoff": "2026-12-13T16:00:00+00:00",
       "kickoff_chile": "2026-12-13T13:00:00-03:00",
       "status": "FT",
-      "odds": {
-        "h2h": {
-          "away": 2.2,
-          "home": 2.7,
-          "draw": 4.0
-        },
-        "totals": {
-          "Over:3.5": 1.83,
-          "Under:3.5": 1.88,
-          "Over:2.5": 1.34,
-          "Under:2.5": 3.31
-        },
-        "spreads": {
-          "away:-0.25": 1.93,
-          "home:0.25": 1.88,
-          "away:0.0": 1.755,
-          "home:0.0": 2.175,
-          "away:-0.5": 2.14,
-          "home:0.5": 1.63
-        },
-        "bookmaker_count": 25
-      },
-      "odds_event_id": "d9e344457caf6a19a49de3e41628d2b2"
+      "odds": {}
     },
     {
       "id": "1552257",
@@ -8797,29 +7732,7 @@
       "kickoff": "2026-12-13T16:00:00+00:00",
       "kickoff_chile": "2026-12-13T13:00:00-03:00",
       "status": "FT",
-      "odds": {
-        "h2h": {
-          "home": 1.545,
-          "away": 5.0,
-          "draw": 4.5
-        },
-        "totals": {
-          "Over:3.5": 2.45,
-          "Under:3.5": 1.605,
-          "Over:2.5": 1.54,
-          "Under:2.5": 2.35,
-          "Over:3.0": 1.865,
-          "Under:3.0": 1.915
-        },
-        "spreads": {
-          "home:-1.5": 2.46,
-          "away:1.5": 1.56,
-          "home:-1.0": 1.9,
-          "away:1.0": 1.92
-        },
-        "bookmaker_count": 28
-      },
-      "odds_event_id": "e3e54b9233c25d848f6ae905368c2420"
+      "odds": {}
     },
     {
       "id": "1612836",
@@ -9237,27 +8150,7 @@
       "kickoff": "2026-12-13T16:15:00+00:00",
       "kickoff_chile": "2026-12-13T13:15:00-03:00",
       "status": "FT",
-      "odds": {
-        "h2h": {
-          "away": 6.4,
-          "home": 1.49,
-          "draw": 4.25
-        },
-        "totals": {
-          "Over:2.5": 1.64,
-          "Under:2.5": 2.18,
-          "Over:3.0": 2.05,
-          "Under:3.0": 1.75
-        },
-        "spreads": {
-          "away:1.0": 1.96,
-          "home:-1.0": 1.85,
-          "away:1.5": 1.64,
-          "home:-1.5": 2.43
-        },
-        "bookmaker_count": 11
-      },
-      "odds_event_id": "5e133aa1253d00569810ffdbd5154c97"
+      "odds": {}
     },
     {
       "id": "1601653",
@@ -9290,29 +8183,7 @@
       "kickoff": "2026-12-13T16:30:00+00:00",
       "kickoff_chile": "2026-12-13T13:30:00-03:00",
       "status": "FT",
-      "odds": {
-        "h2h": {
-          "away": 1.75,
-          "home": 3.85,
-          "draw": 3.9
-        },
-        "totals": {
-          "Over:3.0": 1.84,
-          "Under:3.0": 1.9,
-          "Over:3.5": 2.32,
-          "Under:3.5": 1.55
-        },
-        "spreads": {
-          "away:-0.5": 1.77,
-          "home:0.5": 2.02,
-          "away:-1.5": 3.04,
-          "home:1.5": 1.46,
-          "away:-1.0": 2.29,
-          "home:1.0": 1.64
-        },
-        "bookmaker_count": 21
-      },
-      "odds_event_id": "35e5fdddd98872b3c4efe4a58ce46563"
+      "odds": {}
     },
     {
       "id": "1573665",
@@ -9499,31 +8370,7 @@
       "kickoff": "2026-12-13T17:00:00+00:00",
       "kickoff_chile": "2026-12-13T14:00:00-03:00",
       "status": "FT",
-      "odds": {
-        "h2h": {
-          "away": 1.415,
-          "home": 6.375,
-          "draw": 4.55
-        },
-        "totals": {
-          "Over:2.75": 1.82,
-          "Under:2.75": 1.99,
-          "Over:2.5": 1.665,
-          "Under:2.5": 2.2,
-          "Over:3.0": 2.0,
-          "Under:3.0": 1.67
-        },
-        "spreads": {
-          "away:-1.25": 1.95,
-          "home:1.25": 1.86,
-          "away:-1.0": 1.73,
-          "home:1.0": 2.11,
-          "away:-1.5": 2.34,
-          "home:1.5": 1.7
-        },
-        "bookmaker_count": 14
-      },
-      "odds_event_id": "a4b6f876d00cf267fe28f4bca33b3f4e"
+      "odds": {}
     },
     {
       "id": "1551620",
@@ -9556,29 +8403,7 @@
       "kickoff": "2026-12-13T17:00:00+00:00",
       "kickoff_chile": "2026-12-13T14:00:00-03:00",
       "status": "FT",
-      "odds": {
-        "h2h": {
-          "home": 1.12,
-          "away": 15.0,
-          "draw": 9.5
-        },
-        "totals": {
-          "Over:4.25": 1.81,
-          "Under:4.25": 2.08,
-          "Over:4.5": 1.95,
-          "Under:4.5": 1.8,
-          "Over:2.5": 1.145,
-          "Under:2.5": 5.515
-        },
-        "spreads": {
-          "home:-2.5": 1.85,
-          "away:2.5": 2.0,
-          "home:-2.75": 2.04,
-          "away:2.75": 1.87
-        },
-        "bookmaker_count": 38
-      },
-      "odds_event_id": "c12d606772a0fb6a8391f1fb99b89f91"
+      "odds": {}
     },
     {
       "id": "1593380",
@@ -9600,29 +8425,7 @@
       "kickoff": "2026-12-13T17:00:00+00:00",
       "kickoff_chile": "2026-12-13T14:00:00-03:00",
       "status": "FT",
-      "odds": {
-        "h2h": {
-          "away": 1.6,
-          "home": 4.4,
-          "draw": 4.34
-        },
-        "totals": {
-          "Over:3.25": 1.83,
-          "Under:3.25": 2.02,
-          "Over:3.5": 2.015,
-          "Under:3.5": 1.76,
-          "Over:2.5": 1.395,
-          "Under:2.5": 2.97
-        },
-        "spreads": {
-          "away:-1.0": 2.02,
-          "home:1.0": 1.81,
-          "away:-1.5": 2.65,
-          "home:1.5": 1.57
-        },
-        "bookmaker_count": 24
-      },
-      "odds_event_id": "38cfbed2cdabbe641819359c89c516a3"
+      "odds": {}
     },
     {
       "id": "1603637",
@@ -9776,25 +8579,7 @@
       "kickoff": "2026-12-13T17:30:00+00:00",
       "kickoff_chile": "2026-12-13T14:30:00-03:00",
       "status": "FT",
-      "odds": {
-        "h2h": {
-          "home": 1.935,
-          "away": 3.6,
-          "draw": 3.55
-        },
-        "totals": {
-          "Over:2.5": 1.7,
-          "Under:2.5": 2.08
-        },
-        "spreads": {
-          "home:-1.0": 2.62,
-          "away:1.0": 1.49,
-          "home:0.0": 1.44,
-          "away:0.0": 3.06
-        },
-        "bookmaker_count": 10
-      },
-      "odds_event_id": "edc927fb8b7f8241aa6e3b2005e7a575"
+      "odds": {}
     },
     {
       "id": "1570060",
@@ -9827,27 +8612,7 @@
       "kickoff": "2026-12-13T17:30:00+00:00",
       "kickoff_chile": "2026-12-13T14:30:00-03:00",
       "status": "FT",
-      "odds": {
-        "h2h": {
-          "away": 3.9,
-          "home": 1.8,
-          "draw": 3.65
-        },
-        "totals": {
-          "Over:2.5": 1.71,
-          "Under:2.5": 2.1,
-          "Over:2.75": 1.79,
-          "Under:2.75": 1.945
-        },
-        "spreads": {
-          "away:0.0": 3.06,
-          "home:0.0": 1.36,
-          "away:0.75": 1.77,
-          "home:-0.75": 2.07
-        },
-        "bookmaker_count": 21
-      },
-      "odds_event_id": "34def6f4750119856258d02831d6c9ea"
+      "odds": {}
     },
     {
       "id": "1572164",
@@ -9869,25 +8634,7 @@
       "kickoff": "2026-12-13T17:30:00+00:00",
       "kickoff_chile": "2026-12-13T14:30:00-03:00",
       "status": "FT",
-      "odds": {
-        "h2h": {
-          "home": 1.77,
-          "away": 4.1,
-          "draw": 3.4
-        },
-        "totals": {
-          "Over:2.5": 2.0,
-          "Under:2.5": 1.73
-        },
-        "spreads": {
-          "home:-1.5": 3.41,
-          "away:1.5": 1.39,
-          "home:-0.75": 2.01,
-          "away:0.75": 1.81
-        },
-        "bookmaker_count": 21
-      },
-      "odds_event_id": "6c6e37e9f543534624f7d133c221021f"
+      "odds": {}
     },
     {
       "id": "1593188",
@@ -9975,27 +8722,7 @@
       "kickoff": "2026-12-13T18:15:00+00:00",
       "kickoff_chile": "2026-12-13T15:15:00-03:00",
       "status": "FT",
-      "odds": {
-        "h2h": {
-          "away": 3.4,
-          "home": 1.9,
-          "draw": 4.025
-        },
-        "totals": {
-          "Over:3.5": 1.77,
-          "Under:3.5": 1.97,
-          "Over:2.5": 1.33,
-          "Under:2.5": 3.36
-        },
-        "spreads": {
-          "away:0.5": 1.865,
-          "home:-0.5": 1.9,
-          "away:0.0": 2.77,
-          "home:0.0": 1.49
-        },
-        "bookmaker_count": 28
-      },
-      "odds_event_id": "91872b88393bf32a4f4e12104d540f86"
+      "odds": {}
     },
     {
       "id": "1565330",
@@ -10072,31 +8799,7 @@
       "kickoff": "2026-12-13T19:00:00+00:00",
       "kickoff_chile": "2026-12-13T16:00:00-03:00",
       "status": "FT",
-      "odds": {
-        "h2h": {
-          "away": 1.44,
-          "home": 6.0,
-          "draw": 4.5
-        },
-        "totals": {
-          "Over:2.75": 1.79,
-          "Under:2.75": 2.06,
-          "Over:2.5": 1.6,
-          "Under:2.5": 2.245,
-          "Over:3.5": 2.51,
-          "Under:3.5": 1.54,
-          "Over:3.0": 1.91,
-          "Under:3.0": 1.75
-        },
-        "spreads": {
-          "away:-1.25": 2.01,
-          "home:1.25": 1.85,
-          "away:-1.5": 2.2,
-          "home:1.5": 1.69
-        },
-        "bookmaker_count": 20
-      },
-      "odds_event_id": "66cb0f1b125af7ca4659af3183762b24"
+      "odds": {}
     },
     {
       "id": "1639815",
@@ -10107,29 +8810,7 @@
       "kickoff": "2026-12-13T19:00:00+00:00",
       "kickoff_chile": "2026-12-13T16:00:00-03:00",
       "status": "FT",
-      "odds": {
-        "h2h": {
-          "away": 1.54,
-          "home": 4.8,
-          "draw": 4.75
-        },
-        "totals": {
-          "Over:3.5": 1.8,
-          "Under:3.5": 1.92,
-          "Over:2.5": 1.315,
-          "Under:2.5": 3.455,
-          "Over:3.75": 1.95,
-          "Under:3.75": 1.8
-        },
-        "spreads": {
-          "away:-1.5": 2.335,
-          "home:1.5": 1.615,
-          "away:-1.0": 1.85,
-          "home:1.0": 1.975
-        },
-        "bookmaker_count": 27
-      },
-      "odds_event_id": "5672151d8639c066007f02ddcc05a7ab"
+      "odds": {}
     },
     {
       "id": "1655699",
@@ -10162,29 +8843,7 @@
       "kickoff": "2026-12-13T19:45:00+00:00",
       "kickoff_chile": "2026-12-13T16:45:00-03:00",
       "status": "FT",
-      "odds": {
-        "h2h": {
-          "away": 1.5,
-          "home": 5.2,
-          "draw": 4.2
-        },
-        "totals": {
-          "Over:2.75": 1.85,
-          "Under:2.75": 1.87,
-          "Over:2.5": 1.71,
-          "Under:2.5": 2.225
-        },
-        "spreads": {
-          "away:-0.75": 1.83,
-          "home:0.75": 1.99,
-          "away:-1.0": 1.99,
-          "home:1.0": 1.82,
-          "away:-1.5": 2.69,
-          "home:1.5": 1.55
-        },
-        "bookmaker_count": 15
-      },
-      "odds_event_id": "c56867f3f674ea9250a42bfb53903091"
+      "odds": {}
     },
     {
       "id": "1552854",
@@ -10195,28 +8854,7 @@
       "kickoff": "2026-12-13T19:45:00+00:00",
       "kickoff_chile": "2026-12-13T16:45:00-03:00",
       "status": "FT",
-      "odds": {
-        "h2h": {
-          "home": 2.55,
-          "away": 2.45,
-          "draw": 3.5
-        },
-        "totals": {
-          "Over:2.75": 1.84,
-          "Under:2.75": 1.9,
-          "Over:2.5": 1.68,
-          "Under:2.5": 2.15
-        },
-        "spreads": {
-          "home:0.0": 1.97,
-          "away:-0.0": 1.9,
-          "away:0.0": 1.89,
-          "home:1.0": 1.22,
-          "away:-1.0": 4.2
-        },
-        "bookmaker_count": 24
-      },
-      "odds_event_id": "c44277ff0597923c6275930c59af3302"
+      "odds": {}
     },
     {
       "id": "1570068",
@@ -10226,7 +8864,7 @@
       "country": "Spain",
       "kickoff": "2026-12-13T20:00:00+00:00",
       "kickoff_chile": "2026-12-13T17:00:00-03:00",
-      "status": "2H",
+      "status": "FT",
       "odds": {}
     },
     {
@@ -10237,28 +8875,8 @@
       "country": "Spain",
       "kickoff": "2026-12-13T20:00:00+00:00",
       "kickoff_chile": "2026-12-13T17:00:00-03:00",
-      "status": "2H",
-      "odds": {
-        "h2h": {
-          "away": 34.0,
-          "home": 1.0,
-          "draw": 29.0
-        },
-        "totals": {
-          "Over:4.5": 2.01,
-          "Under:4.5": 1.85,
-          "Over:5.5": 8.0,
-          "Under:5.5": 1.02
-        },
-        "spreads": {
-          "away:0.25": 2.0,
-          "home:-0.25": 1.87,
-          "away:5.0": 12.75,
-          "home:-5.0": 1.02
-        },
-        "bookmaker_count": 19
-      },
-      "odds_event_id": "b0e098cb07f4916a905fbc0863b15492"
+      "status": "FT",
+      "odds": {}
     },
     {
       "id": "1651760",
@@ -10268,7 +8886,7 @@
       "country": "Morocco",
       "kickoff": "2026-12-13T20:00:00+00:00",
       "kickoff_chile": "2026-12-13T17:00:00-03:00",
-      "status": "2H",
+      "status": "FT",
       "odds": {}
     },
     {
@@ -10279,7 +8897,7 @@
       "country": "Dominican-Republic",
       "kickoff": "2026-12-13T20:00:00+00:00",
       "kickoff_chile": "2026-12-13T17:00:00-03:00",
-      "status": "2H",
+      "status": "FT",
       "odds": {}
     },
     {
@@ -10290,7 +8908,7 @@
       "country": "Argentina",
       "kickoff": "2026-12-13T20:00:00+00:00",
       "kickoff_chile": "2026-12-13T17:00:00-03:00",
-      "status": "2H",
+      "status": "FT",
       "odds": {}
     },
     {
@@ -10301,7 +8919,7 @@
       "country": "Argentina",
       "kickoff": "2026-12-13T20:00:00+00:00",
       "kickoff_chile": "2026-12-13T17:00:00-03:00",
-      "status": "2H",
+      "status": "FT",
       "odds": {}
     },
     {
@@ -10312,7 +8930,7 @@
       "country": "Bolivia",
       "kickoff": "2026-12-13T20:00:00+00:00",
       "kickoff_chile": "2026-12-13T17:00:00-03:00",
-      "status": "2H",
+      "status": "FT",
       "odds": {}
     },
     {
@@ -10323,7 +8941,7 @@
       "country": "Bolivia",
       "kickoff": "2026-12-13T20:00:00+00:00",
       "kickoff_chile": "2026-12-13T17:00:00-03:00",
-      "status": "2H",
+      "status": "FT",
       "odds": {}
     },
     {
@@ -10334,32 +8952,8 @@
       "country": "Argentina",
       "kickoff": "2026-12-13T20:00:00+00:00",
       "kickoff_chile": "2026-12-13T17:00:00-03:00",
-      "status": "2H",
-      "odds": {
-        "h2h": {
-          "away": 1.78,
-          "home": 4.1,
-          "draw": 3.8
-        },
-        "totals": {
-          "Over:2.75": 1.865,
-          "Under:2.75": 1.915,
-          "Over:2.5": 1.68,
-          "Under:2.5": 2.12
-        },
-        "spreads": {
-          "away:-0.75": 2.04,
-          "home:0.75": 1.79,
-          "away:-1.5": 3.35,
-          "home:1.5": 1.4,
-          "away:-1.0": 2.38,
-          "home:1.0": 1.6,
-          "away:-0.5": 1.76,
-          "home:0.5": 1.95
-        },
-        "bookmaker_count": 27
-      },
-      "odds_event_id": "48f79cd0047207b3abaabc81f77cdfc2"
+      "status": "FT",
+      "odds": {}
     },
     {
       "id": "1655338",
@@ -10369,7 +8963,7 @@
       "country": "Peru",
       "kickoff": "2026-12-13T20:00:00+00:00",
       "kickoff_chile": "2026-12-13T17:00:00-03:00",
-      "status": "2H",
+      "status": "FT",
       "odds": {}
     },
     {
@@ -10380,7 +8974,7 @@
       "country": "Jamaica",
       "kickoff": "2026-12-13T20:00:00+00:00",
       "kickoff_chile": "2026-12-13T17:00:00-03:00",
-      "status": "2H",
+      "status": "FT",
       "odds": {}
     },
     {
@@ -10391,7 +8985,7 @@
       "country": "Jamaica",
       "kickoff": "2026-12-13T20:00:00+00:00",
       "kickoff_chile": "2026-12-13T17:00:00-03:00",
-      "status": "2H",
+      "status": "FT",
       "odds": {}
     },
     {
@@ -10435,7 +9029,7 @@
       "country": "Honduras",
       "kickoff": "2026-12-13T21:00:00+00:00",
       "kickoff_chile": "2026-12-13T18:00:00-03:00",
-      "status": "HT",
+      "status": "2H",
       "odds": {}
     },
     {
@@ -10446,7 +9040,7 @@
       "country": "Chile",
       "kickoff": "2026-12-13T21:00:00+00:00",
       "kickoff_chile": "2026-12-13T18:00:00-03:00",
-      "status": "1H",
+      "status": "2H",
       "odds": {}
     },
     {
@@ -10479,7 +9073,7 @@
       "country": "Peru",
       "kickoff": "2026-12-13T22:00:00+00:00",
       "kickoff_chile": "2026-12-13T19:00:00-03:00",
-      "status": "NS",
+      "status": "1H",
       "odds": {}
     },
     {
@@ -10490,7 +9084,7 @@
       "country": "Trinidad-And-Tobago",
       "kickoff": "2026-12-13T22:00:00+00:00",
       "kickoff_chile": "2026-12-13T19:00:00-03:00",
-      "status": "NS",
+      "status": "1H",
       "odds": {}
     },
     {

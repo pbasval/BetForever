@@ -2,11 +2,14 @@
   "date": "2026-12-15",
   "source": {
     "fixtures": "none",
-    "odds": "the-odds-api"
+    "odds": "none"
   },
   "incomplete": true,
   "warnings": [
     "Sin FOOTBALL_DATA_TOKEN; no hay fixtures.",
+    "odds soccer_epl: HTTP Error 401: Unauthorized",
+    "odds soccer_spain_la_liga: HTTP Error 401: Unauthorized",
+    "odds soccer_italy_serie_a: HTTP Error 401: Unauthorized",
     "odds soccer_germany_bundesliga: HTTP Error 401: Unauthorized",
     "odds soccer_france_ligue_one: HTTP Error 401: Unauthorized",
     "odds soccer_uefa_champs_league: HTTP Error 401: Unauthorized",
