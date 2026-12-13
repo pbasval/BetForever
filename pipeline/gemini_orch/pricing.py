@@ -5,7 +5,7 @@ RATES: dict[str, dict[str, float]] = {
     "gemini-3.8-flash": {"input": 0.75, "output": 3.75},
     "gemini-3.1-pro-preview": {"input": 2.00, "output": 12.00},
     "gemini-embedding-001": {"input": 0.15, "output": 0.0},
-    "text-embedding-004": {"input": 0.15, "output": 0.0},
+    "gemini-embedding-2": {"input": 0.20, "output": 0.0},
 }
 
 DEFAULT_MODEL = "gemini-3.8-flash"

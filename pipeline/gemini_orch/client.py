@@ -78,7 +78,7 @@ def generate(
         return {"ok": False, "error": str(exc), "data": None, "usd": 0.0, "model": model}
 
 
-def embed_texts(texts: list[str], model: str = "text-embedding-004") -> list[list[float]]:
+def embed_texts(texts: list[str], model: str = "gemini-embedding-001") -> list[list[float]]:
     if not texts:
         return []
     if not has_api_key():
