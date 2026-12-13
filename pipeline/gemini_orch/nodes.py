@@ -4,7 +4,7 @@ import json
 from typing import Any
 
 from pipeline.gemini_orch.client import generate
-from pipeline.gemini_orch.pricing import DEFAULT_MODEL
+from pipeline.gemini_orch.pricing import DEFAULT_MODEL, PRO_MODEL
 
 CONTEXT_SYSTEM = """Eres un analista de fútbol conciso. Extrae solo hechos recientes (lesiones, rotaciones, clima, motivación de copa, suspensiones) relevantes para el partido de HOY.
 Responde JSON con claves: injuries (lista corta), notes (lista corta), motivation (string), confidence (0-1).
@@ -73,6 +73,7 @@ def forecast_match(
     playbook: dict[str, Any],
     use_pro: bool,
 ) -> dict[str, Any]:
+    model = PRO_MODEL if use_pro else DEFAULT_MODEL
     user = json.dumps(
         {
             "match": {
@@ -85,16 +86,15 @@ def forecast_match(
             "context": context,
             "rag": rag_snippets,
             "playbook": playbook,
-            "priority": "high" if use_pro else "standard",
         },
         ensure_ascii=False,
     )
     return generate(
-        model=DEFAULT_MODEL,
+        model=model,
         node="forecast",
         system=FORECAST_SYSTEM,
         user=user,
-        temperature=0.25 if use_pro else 0.3,
+        temperature=0.3,
         top_p=0.9,
         google_search=False,
         json_mode=True,
@@ -117,7 +117,7 @@ def review_pick(pick: dict[str, Any], result: dict[str, Any]) -> dict[str, Any]:
 def weekly_playbook(metrics: dict[str, Any], lessons: list[str]) -> dict[str, Any]:
     user = json.dumps({"metrics": metrics, "lessons": lessons[-40:]}, ensure_ascii=False)
     return generate(
-        model=DEFAULT_MODEL,
+        model=PRO_MODEL,
         node="weekly_playbook",
         system=WEEKLY_SYSTEM,
         user=user,
