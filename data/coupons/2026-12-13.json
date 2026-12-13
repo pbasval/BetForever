@@ -1,13 +1,32 @@
 {
   "date": "2026-12-13",
-  "status": "empty",
+  "status": "ok",
   "incomplete": false,
   "kill_switch": false,
   "kill_switch_reason": "",
-  "warnings": [
-    "RAG upsert: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'models/text-embedding-004 is not found for API version v1beta, or is not supported for embedContent. Call ModelService.ListModels to see the list of available models and their supported methods.', 'status': 'NOT_FOUND'}}"
+  "warnings": [],
+  "usage_usd": 0.126283,
+  "picks": [
+    {
+      "id": "dc_1x",
+      "market": "Doble oportunidad",
+      "selection": "1X",
+      "odds": 1.778,
+      "model_prob": 0.59,
+      "implied_prob": 0.5624,
+      "edge": 0.0276,
+      "stake_clp": 78,
+      "confidence": 0.65,
+      "match_id": "odds-6ea445f99fb0846e5d565dacd37ca106",
+      "home": "Manchester United",
+      "away": "Bayern Munich",
+      "league": "UEFA Champions League",
+      "kickoff_chile": "2027-01-20T17:00:00-03:00",
+      "rationale": "Las bajas clave del Bayern (Kane, Musiala, Kimmich, Neuer) y su reciente fragilidad defensiva nivelan el duelo en Old Trafford. Aunque el mercado favorece a los bávaros, el valor recae en el United. La necesidad de ambos por clasificar y sus defensas vulnerables auguran un partido abierto y con goles.",
+      "status": "propuesta",
+      "model": "gemini-3.1-pro-preview",
+      "copy_text": "Manchester United vs Bayern Munich | Doble oportunidad · 1X | Cuota 1.778 | $78"
+    }
   ],
-  "usage_usd": 0.052109,
-  "picks": [],
   "note": "Cupón de referencia para casas chilenas (Betano, Superbet, Coolbet, Latamwin, etc.). Coloca la apuesta a mano y marca 'colocada' en el admin."
 }

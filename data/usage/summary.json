@@ -1,18 +1,18 @@
 {
   "by_day": {
     "2026-12-13": {
-      "usd": 0.052109,
-      "prompt_tokens": 11608,
-      "output_tokens": 4935,
-      "calls": 56
+      "usd": 0.12628265,
+      "prompt_tokens": 30004,
+      "output_tokens": 11412,
+      "calls": 93
     }
   },
   "by_month": {
     "2026-12": {
-      "usd": 0.052109,
-      "prompt_tokens": 11608,
-      "output_tokens": 4935,
-      "calls": 56
+      "usd": 0.12628265,
+      "prompt_tokens": 30004,
+      "output_tokens": 11412,
+      "calls": 93
     }
   },
   "calls": [
@@ -629,6 +629,413 @@
       "prompt_tokens": 844,
       "output_tokens": 254,
       "usd": 0.004736,
+      "ok": true,
+      "error": null
+    },
+    {
+      "ts": "2026-12-13T20:53:50.532212+00:00",
+      "day": "2026-12-13",
+      "model": "gemini-3.8-flash",
+      "node": "context",
+      "prompt_tokens": 457,
+      "output_tokens": 306,
+      "usd": 0.00149025,
+      "ok": true,
+      "error": null
+    },
+    {
+      "ts": "2026-12-13T20:53:50.724658+00:00",
+      "day": "2026-12-13",
+      "model": "gemini-embedding-001",
+      "node": "embed",
+      "prompt_tokens": 10,
+      "output_tokens": 0,
+      "usd": 1.5e-06,
+      "ok": true,
+      "error": null
+    },
+    {
+      "ts": "2026-12-13T20:53:58.718499+00:00",
+      "day": "2026-12-13",
+      "model": "gemini-3.1-pro-preview",
+      "node": "forecast",
+      "prompt_tokens": 851,
+      "output_tokens": 252,
+      "usd": 0.004726,
+      "ok": true,
+      "error": null
+    },
+    {
+      "ts": "2026-12-13T20:54:14.800238+00:00",
+      "day": "2026-12-13",
+      "model": "gemini-3.8-flash",
+      "node": "context",
+      "prompt_tokens": 709,
+      "output_tokens": 370,
+      "usd": 0.00191925,
+      "ok": true,
+      "error": null
+    },
+    {
+      "ts": "2026-12-13T20:54:15.049184+00:00",
+      "day": "2026-12-13",
+      "model": "gemini-embedding-001",
+      "node": "embed",
+      "prompt_tokens": 10,
+      "output_tokens": 0,
+      "usd": 1.5e-06,
+      "ok": true,
+      "error": null
+    },
+    {
+      "ts": "2026-12-13T20:54:22.979287+00:00",
+      "day": "2026-12-13",
+      "model": "gemini-3.1-pro-preview",
+      "node": "forecast",
+      "prompt_tokens": 830,
+      "output_tokens": 256,
+      "usd": 0.004732,
+      "ok": true,
+      "error": null
+    },
+    {
+      "ts": "2026-12-13T20:54:37.690546+00:00",
+      "day": "2026-12-13",
+      "model": "gemini-3.8-flash",
+      "node": "context",
+      "prompt_tokens": 713,
+      "output_tokens": 272,
+      "usd": 0.00155475,
+      "ok": true,
+      "error": null
+    },
+    {
+      "ts": "2026-12-13T20:54:37.881986+00:00",
+      "day": "2026-12-13",
+      "model": "gemini-embedding-001",
+      "node": "embed",
+      "prompt_tokens": 9,
+      "output_tokens": 0,
+      "usd": 1.35e-06,
+      "ok": true,
+      "error": null
+    },
+    {
+      "ts": "2026-12-13T20:54:45.257156+00:00",
+      "day": "2026-12-13",
+      "model": "gemini-3.1-pro-preview",
+      "node": "forecast",
+      "prompt_tokens": 851,
+      "output_tokens": 259,
+      "usd": 0.00481,
+      "ok": true,
+      "error": null
+    },
+    {
+      "ts": "2026-12-13T20:54:53.788763+00:00",
+      "day": "2026-12-13",
+      "model": "gemini-3.8-flash",
+      "node": "context",
+      "prompt_tokens": 331,
+      "output_tokens": 290,
+      "usd": 0.00133575,
+      "ok": true,
+      "error": null
+    },
+    {
+      "ts": "2026-12-13T20:54:53.986415+00:00",
+      "day": "2026-12-13",
+      "model": "gemini-embedding-001",
+      "node": "embed",
+      "prompt_tokens": 9,
+      "output_tokens": 0,
+      "usd": 1.35e-06,
+      "ok": true,
+      "error": null
+    },
+    {
+      "ts": "2026-12-13T20:55:01.378773+00:00",
+      "day": "2026-12-13",
+      "model": "gemini-3.1-pro-preview",
+      "node": "forecast",
+      "prompt_tokens": 840,
+      "output_tokens": 249,
+      "usd": 0.004668,
+      "ok": true,
+      "error": null
+    },
+    {
+      "ts": "2026-12-13T20:55:11.981697+00:00",
+      "day": "2026-12-13",
+      "model": "gemini-3.8-flash",
+      "node": "context",
+      "prompt_tokens": 415,
+      "output_tokens": 254,
+      "usd": 0.00126375,
+      "ok": true,
+      "error": null
+    },
+    {
+      "ts": "2026-12-13T20:55:12.205004+00:00",
+      "day": "2026-12-13",
+      "model": "gemini-embedding-001",
+      "node": "embed",
+      "prompt_tokens": 7,
+      "output_tokens": 0,
+      "usd": 1.05e-06,
+      "ok": true,
+      "error": null
+    },
+    {
+      "ts": "2026-12-13T20:55:20.384692+00:00",
+      "day": "2026-12-13",
+      "model": "gemini-3.1-pro-preview",
+      "node": "forecast",
+      "prompt_tokens": 795,
+      "output_tokens": 267,
+      "usd": 0.004794,
+      "ok": true,
+      "error": null
+    },
+    {
+      "ts": "2026-12-13T20:55:31.417827+00:00",
+      "day": "2026-12-13",
+      "model": "gemini-3.8-flash",
+      "node": "context",
+      "prompt_tokens": 427,
+      "output_tokens": 307,
+      "usd": 0.0014715,
+      "ok": true,
+      "error": null
+    },
+    {
+      "ts": "2026-12-13T20:55:31.613659+00:00",
+      "day": "2026-12-13",
+      "model": "gemini-embedding-001",
+      "node": "embed",
+      "prompt_tokens": 8,
+      "output_tokens": 0,
+      "usd": 1.2e-06,
+      "ok": true,
+      "error": null
+    },
+    {
+      "ts": "2026-12-13T20:55:39.586762+00:00",
+      "day": "2026-12-13",
+      "model": "gemini-3.1-pro-preview",
+      "node": "forecast",
+      "prompt_tokens": 862,
+      "output_tokens": 241,
+      "usd": 0.004616,
+      "ok": true,
+      "error": null
+    },
+    {
+      "ts": "2026-12-13T20:55:51.991960+00:00",
+      "day": "2026-12-13",
+      "model": "gemini-3.8-flash",
+      "node": "context",
+      "prompt_tokens": 452,
+      "output_tokens": 306,
+      "usd": 0.0014865,
+      "ok": true,
+      "error": null
+    },
+    {
+      "ts": "2026-12-13T20:55:52.149080+00:00",
+      "day": "2026-12-13",
+      "model": "gemini-embedding-001",
+      "node": "embed",
+      "prompt_tokens": 9,
+      "output_tokens": 0,
+      "usd": 1.35e-06,
+      "ok": true,
+      "error": null
+    },
+    {
+      "ts": "2026-12-13T20:56:00.582319+00:00",
+      "day": "2026-12-13",
+      "model": "gemini-3.1-pro-preview",
+      "node": "forecast",
+      "prompt_tokens": 835,
+      "output_tokens": 239,
+      "usd": 0.004538,
+      "ok": true,
+      "error": null
+    },
+    {
+      "ts": "2026-12-13T20:56:19.781216+00:00",
+      "day": "2026-12-13",
+      "model": "gemini-3.8-flash",
+      "node": "context",
+      "prompt_tokens": 732,
+      "output_tokens": 386,
+      "usd": 0.0019965,
+      "ok": true,
+      "error": null
+    },
+    {
+      "ts": "2026-12-13T20:56:20.026730+00:00",
+      "day": "2026-12-13",
+      "model": "gemini-embedding-001",
+      "node": "embed",
+      "prompt_tokens": 7,
+      "output_tokens": 0,
+      "usd": 1.05e-06,
+      "ok": true,
+      "error": null
+    },
+    {
+      "ts": "2026-12-13T20:56:27.013405+00:00",
+      "day": "2026-12-13",
+      "model": "gemini-3.1-pro-preview",
+      "node": "forecast",
+      "prompt_tokens": 857,
+      "output_tokens": 248,
+      "usd": 0.00469,
+      "ok": true,
+      "error": null
+    },
+    {
+      "ts": "2026-12-13T20:56:38.305193+00:00",
+      "day": "2026-12-13",
+      "model": "gemini-3.8-flash",
+      "node": "context",
+      "prompt_tokens": 572,
+      "output_tokens": 303,
+      "usd": 0.00156525,
+      "ok": true,
+      "error": null
+    },
+    {
+      "ts": "2026-12-13T20:56:38.525009+00:00",
+      "day": "2026-12-13",
+      "model": "gemini-embedding-001",
+      "node": "embed",
+      "prompt_tokens": 9,
+      "output_tokens": 0,
+      "usd": 1.35e-06,
+      "ok": true,
+      "error": null
+    },
+    {
+      "ts": "2026-12-13T20:56:47.250479+00:00",
+      "day": "2026-12-13",
+      "model": "gemini-3.1-pro-preview",
+      "node": "forecast",
+      "prompt_tokens": 825,
+      "output_tokens": 245,
+      "usd": 0.00459,
+      "ok": true,
+      "error": null
+    },
+    {
+      "ts": "2026-12-13T20:56:58.179844+00:00",
+      "day": "2026-12-13",
+      "model": "gemini-3.8-flash",
+      "node": "context",
+      "prompt_tokens": 428,
+      "output_tokens": 302,
+      "usd": 0.0014535,
+      "ok": true,
+      "error": null
+    },
+    {
+      "ts": "2026-12-13T20:56:58.343956+00:00",
+      "day": "2026-12-13",
+      "model": "gemini-embedding-001",
+      "node": "embed",
+      "prompt_tokens": 7,
+      "output_tokens": 0,
+      "usd": 1.05e-06,
+      "ok": true,
+      "error": null
+    },
+    {
+      "ts": "2026-12-13T20:57:05.623259+00:00",
+      "day": "2026-12-13",
+      "model": "gemini-3.1-pro-preview",
+      "node": "forecast",
+      "prompt_tokens": 870,
+      "output_tokens": 257,
+      "usd": 0.004824,
+      "ok": true,
+      "error": null
+    },
+    {
+      "ts": "2026-12-13T20:57:14.747811+00:00",
+      "day": "2026-12-13",
+      "model": "gemini-3.8-flash",
+      "node": "context",
+      "prompt_tokens": 357,
+      "output_tokens": 149,
+      "usd": 0.0008265,
+      "ok": true,
+      "error": null
+    },
+    {
+      "ts": "2026-12-13T20:57:14.929835+00:00",
+      "day": "2026-12-13",
+      "model": "gemini-embedding-001",
+      "node": "embed",
+      "prompt_tokens": 10,
+      "output_tokens": 0,
+      "usd": 1.5e-06,
+      "ok": true,
+      "error": null
+    },
+    {
+      "ts": "2026-12-13T20:57:21.372840+00:00",
+      "day": "2026-12-13",
+      "model": "gemini-3.1-pro-preview",
+      "node": "forecast",
+      "prompt_tokens": 723,
+      "output_tokens": 261,
+      "usd": 0.004578,
+      "ok": true,
+      "error": null
+    },
+    {
+      "ts": "2026-12-13T20:57:33.148577+00:00",
+      "day": "2026-12-13",
+      "model": "gemini-3.8-flash",
+      "node": "context",
+      "prompt_tokens": 698,
+      "output_tokens": 196,
+      "usd": 0.0012585,
+      "ok": true,
+      "error": null
+    },
+    {
+      "ts": "2026-12-13T20:57:33.353866+00:00",
+      "day": "2026-12-13",
+      "model": "gemini-embedding-001",
+      "node": "embed",
+      "prompt_tokens": 10,
+      "output_tokens": 0,
+      "usd": 1.5e-06,
+      "ok": true,
+      "error": null
+    },
+    {
+      "ts": "2026-12-13T20:57:39.767314+00:00",
+      "day": "2026-12-13",
+      "model": "gemini-3.1-pro-preview",
+      "node": "forecast",
+      "prompt_tokens": 755,
+      "output_tokens": 262,
+      "usd": 0.004654,
+      "ok": true,
+      "error": null
+    },
+    {
+      "ts": "2026-12-13T20:57:40.145221+00:00",
+      "day": "2026-12-13",
+      "model": "gemini-embedding-001",
+      "node": "embed",
+      "prompt_tokens": 2106,
+      "output_tokens": 0,
+      "usd": 0.0003159,
       "ok": true,
       "error": null
     }

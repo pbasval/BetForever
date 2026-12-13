@@ -1,3 +1,112 @@
 {
-  "chunks": []
+  "chunks": [
+    {
+      "date": "2026-12-13",
+      "home": "Manchester United",
+      "away": "Bayern Munich",
+      "league": "UEFA Champions League",
+      "text": "Manchester United vs Bayern Munich (UEFA Champions League): Las bajas clave del Bayern (Kane, Musiala, Kimmich, Neuer) y su reciente fragilidad defensiva nivelan el duelo en Old Trafford. Aunque el mercado favorece a los bávaros, el valor recae en el United. La necesidad de ambos por clasificar y sus defensas vulnerables auguran un partido abierto y con goles. ctx={'injuries': ['Bayern Múnich: Harry Kane, Jamal Musiala, Michael Olise, Manuel Neuer y Konrad Laimer con molestias o bajas recientes', 'Bayern Múnich: Joshua Kimmich (sanción)', 'Manchester United: Marcus Rashford regresó recientemente de una lesión de cadera tras dos meses de baja'], 'notes': ['El encuentro corresponde a la jornada 7 de la fase de liga de la UEFA Champions League programada para el 20 de enero de 2027, por lo que no se disputa hoy', 'Bayern Múnich llega en un bache de resultados tras caer ante Slavia Praga (3-5 en UCL) y Hoffenheim (1-3 en Bundesliga)', 'Manchester United empató 1-1 contra el RB Leipzig en su último compromiso de Champions League', 'Los datos climáticos y alineaciones confirmadas para el partido no están disponibles con tanta antelación'], 'motivation': 'Partido trascendental para clasif",
+      "kind": "preview",
+      "id": "0fec7bed61e9"
+    },
+    {
+      "date": "2026-12-13",
+      "home": "Aston Villa",
+      "away": "Borussia Dortmund",
+      "league": "UEFA Champions League",
+      "text": "Aston Villa vs Borussia Dortmund (UEFA Champions League): Aston Villa parte como favorito en casa con un 47% de probabilidad implícita. Las bajas de Kobel y Sabitzer en Dortmund equilibran la balanza a favor local. Las cuotas sugieren un partido abierto (Over 2.5 al 60%), típico de la fase decisiva por el top 8. La lejanía del partido reduce la confianza. ctx={'injuries': ['Aston Villa: Leon Goretzka (lesión en los isquiotibiales sufrida recientemente)', 'Aston Villa: Amadou Onana (baja prolongada por lesión de rodilla)', 'Borussia Dortmund: Gregor Kobel (operado de la rodilla, baja hasta enero)', 'Borussia Dortmund: Waldemar Anton y Marcel Sabitzer (bajas recientes por molestias musculares)'], 'notes': ['El partido corresponde a la jornada 7 de la fase de liga de Champions League programado para el 19 de enero de 2027 en Villa Park.', 'Al restar más de un mes para la fecha del encuentro, no existen reportes meteorológicos válidos ni alineaciones probables inmediatas.', 'En la última jornada europea previa de diciembre, Aston Villa empató 1-1 ante el PSG y Dortmund superó 2-1 al Inter de Milán.'], 'motivation': 'Duelo clave en la penúltima jornada de la fase de liga de la UEFA Cham",
+      "kind": "preview",
+      "id": "2ed323da6ab3"
+    },
+    {
+      "date": "2026-12-13",
+      "home": "Bodø/Glimt",
+      "away": "Atlético Madrid",
+      "league": "UEFA Champions League",
+      "text": "Bodø/Glimt vs Atlético Madrid (UEFA Champions League): Atlético Madrid visita el difícil campo sintético del Bodø/Glimt con bajas ofensivas importantes (Álvarez, Sørloth, Baena). Las cuotas dan favoritismo visitante, pero el clima noruego en enero y las ausencias equilibran el duelo. Se espera un partido disputado; el mercado anticipa goles, aunque las bajas colchoneras sugieren cautela. ctx={'injuries': ['Atlético Madrid: Álex Baena (lesión muscular en el muslo izquierdo sufrida ante el PSV, baja estimada de un mes)', 'Atlético Madrid: Julián Álvarez (baja reciente por traumatismo en el pie)', 'Atlético Madrid: Alexander Sørloth (lesión muscular)', 'Atlético Madrid: Ademola Lookman (lesión de rodilla, recuperación estimada hasta comienzos de enero 2027)'], 'notes': ['El partido corresponde a la jornada 7 de la UEFA Champions League y está programado para el 19 de enero de 2027, por lo que no se disputa hoy', 'No existen alineaciones probables ni pronósticos climáticos a corto plazo debido a la antelación del encuentro (más de un mes)', 'Bodø/Glimt no registra reportes médicos vigentes ni bajas confirmadas con tanta anticipación para esta fecha'], 'motivation': 'Compromiso de fase ",
+      "kind": "preview",
+      "id": "a0959a6aad55"
+    },
+    {
+      "date": "2026-12-13",
+      "home": "West Bromwich Albion",
+      "away": "Sheffield United",
+      "league": "Championship",
+      "text": "West Bromwich Albion vs Sheffield United (Championship): WBA llega en gran forma (5 invictos) y es favorito en casa ante un Sheffield United que acumula 4 empates seguidos. Las cuotas y la tendencia visitante sugieren un partido cerrado, favoreciendo el Under 2.5 y haciendo del empate una opción latente. WBA tiene ventaja para llevarse los tres puntos. ctx={'injuries': ['West Bromwich Albion: Ousmane Diakité (pantorrilla), Brayann Pereira (pierna), Price (rodilla), Nolan Galves (rodilla)', 'Sheffield United: Joe Rothwell (lesión muscular), Ryan Oné (isquiotibiales), Doherty (lesión muscular), Femi Seriki (duda/baja)'], 'notes': ['Partido de la jornada 22 de la EFL Championship disputado en The Hawthorns', 'West Bromwich Albion llega en 3.ª posición (39 pts) y acumula una racha invicta de 5 encuentros en liga', 'Sheffield United se ubica en el 8.º puesto (29 pts) y llega tras registrar cuatro empates consecutivos en Championship', 'Historial reciente muy equilibrado entre ambos: tres de los últimos cinco cruces terminaron en empate'], 'motivation': 'Duelo clave por los puestos de ascenso en Championship: West Bromwich Albion busca consolidarse en la zona alta de acceso directo, mien",
+      "kind": "preview",
+      "id": "23ab6436c314"
+    },
+    {
+      "date": "2026-12-13",
+      "home": "Millwall",
+      "away": "Charlton Athletic",
+      "league": "Championship",
+      "text": "Millwall vs Charlton Athletic (Championship): El derbi del sur de Londres en The Den otorga favoritismo a Millwall (cuota 1.80). Al ser un clásico con ambos peleando en la zona baja, la intensidad será alta. Las cuotas sugieren una ligera inclinación hacia el Over 2.5. Nos alineamos con las probabilidades implícitas del mercado, respaldando al local pero reconociendo la volatilidad de un derbi. ctx={'injuries': ['Millwall: Daniel Kelly (isquiotibiales)', 'Millwall: Alfie Doughty (ingle)', 'Millwall: Filip Marschall (tobillo, duda)', 'Charlton: Miles Leaburn (isquiotibiales)', 'Charlton: Collins Sichenje (rodilla, baja de larga duración)'], 'notes': [\"Clásico del sur de Londres ('South London Derby') en The Den, ambos situados en la zona media-baja de la Championship.\", 'No hay compromisos coperos intersemanales inmediatos que fuercen rotaciones por prioridad de copas.', 'El pronóstico meteorológico para Londres indica clima frío (máxima en torno a 9 °C) con probabilidad de chubascos matutinos.'], 'motivation': 'Máxima rivalidad regional por tratarse del derbi del sur de Londres, sumado a la necesidad de ambos de sumar puntos en la Championship para alejarse de los puestos de peligr",
+      "kind": "preview",
+      "id": "e67a8fae5fc4"
+    },
+    {
+      "date": "2026-12-13",
+      "home": "Bristol City",
+      "away": "Cardiff City",
+      "league": "Championship",
+      "text": "Bristol City vs Cardiff City (Championship): El Severnside Derby llega con un Bristol City desesperado, bajo mando interino tras 8 juegos sin ganar. Cardiff viene en alza ofensiva pero con bajas críticas en defensa. Las cuotas favorecen goles; la fragilidad defensiva visitante y el impulso local sugieren un duelo abierto y parejo. ctx={'injuries': ['Cardiff City: Will Fish (baja, fractura de brazo y cirugía, ~6 semanas fuera)', 'Cardiff City: Perry Ng, Gabriel Osho y Calum Chambers (bajas en defensa)', 'Cardiff City: Dylan Lawlor e Isaak Davies (en fase de reincorporación a entrenamientos)'], 'notes': ['Severnside Derby: máxima rivalidad regional entre ambos clubes', 'Bristol City llega en crisis tras la destitución de Michael Skubala; Louis Carey asumió como técnico interino', 'Bristol City acumula 8 partidos de Championship sin ganar tras caer 2-0 ante West Ham', 'Cardiff City viene con severa rotación forzada en defensa pero en alza tras vencer 4-1 a Southampton', 'Ambos equipos disputan exclusivamente puntos de liga en Championship (sin compromisos de copa en estos 7-10 días)'], 'motivation': 'Máxima en ambos bandos: se disputa el Severnside Derby, crucial para Bristol City que",
+      "kind": "preview",
+      "id": "a906095f3395"
+    },
+    {
+      "date": "2026-12-13",
+      "home": "Birmingham City",
+      "away": "West Ham United",
+      "league": "Championship",
+      "text": "Birmingham City vs West Ham United (Championship): West Ham llega con bajas críticas (Bowen, Álvarez) y una pésima dinámica (1 victoria en 9 partidos). Birmingham viene de ganar y buscará aprovechar la crisis visitante. Las cuotas favorecen al West Ham por reputación, pero el valor real y momento respaldan al conjunto local. ctx={'injuries': ['West Ham: Jarrod Bowen (lesión en la pantorrilla, descartado hasta 2027)', 'West Ham: Edson Álvarez (lesión en los isquiotibiales, baja confirmada)', 'West Ham: Alphonse Areola y Kyle Walker-Peters (problemas musculares en recuperación)', 'Birmingham City: Ethan Laird (baja por lesión de rodilla)', 'Birmingham City: Tomoki Iwata (en duda tras salir en muletas por un fuerte golpe ante Portsmouth)'], 'notes': ['Scott Parker afronta una alta presión en el West Ham tras una racha con apenas una victoria en nueve partidos de Championship', 'Birmingham City viene de cortar una racha de tres partidos sin ganar tras superar 1-0 a Portsmouth', 'Pronóstico de clima frío con probabilidad de lluvias ligeras en Birmingham para el día del encuentro', 'Partido de liga regular correspondiente al Championship (Jornada 22), sin cruces de copa de por medio'], '",
+      "kind": "preview",
+      "id": "5c965a71780e"
+    },
+    {
+      "date": "2026-12-13",
+      "home": "Watford",
+      "away": "Bolton Wanderers",
+      "league": "Championship",
+      "text": "Watford vs Bolton Wanderers (Championship): Watford sufre múltiples bajas y acumula 7 partidos sin ganar, cayendo a zona de descenso. Bolton llega en alza con 4 victorias consecutivas. Aunque las cuotas dan ligero favoritismo local, el momento y las ausencias equilibran la balanza. Se espera un duelo abierto por las urgencias defensivas del local. ctx={'injuries': ['Watford: Krépin Diatta, Soumaïla Coulibaly, Marc Bola y Michail Antonio descartados por lesión; Jordan Zemura, Othmane Maamma y Jeremy Ngakia son duda tras arrastrar molestias físicas.', 'Bolton Wanderers: Sam Dalby en duda tras perderse los últimos compromisos; Theo Bair superó un susto físico ante Wrexham y se perfila disponible.'], 'notes': ['Watford arrastra una racha negativa de 7 partidos sin ganar en Championship y cayó al puesto 22 (zona de descenso) tras perder 3-2 ante QPR.', 'Bolton Wanderers encadena 4 triunfos consecutivos en liga y marcha 11º, acercándose a la pelea por los playoffs.', 'Jornada 22 de la Championship en Vicarage Road; sin rotaciones por partidos de copa en el calendario inmediato.', 'Clima previsto en Watford: ambiente frío y nublado, con temperaturas entre 2°C y 7°C.'], 'motivation': 'Watf",
+      "kind": "preview",
+      "id": "03116e8db3cf"
+    },
+    {
+      "date": "2026-12-13",
+      "home": "Swansea City",
+      "away": "Preston North End",
+      "league": "Championship",
+      "text": "Swansea City vs Preston North End (Championship): Swansea es claro favorito frente a un Preston en crisis de resultados y con severas bajas en ataque. Las cuotas (1.53 local) y la motivación por puestos de playoff respaldan al local. La falta de gol visitante sugiere un BTTS No, aunque el Over 2.5 es probable por dominio local. ctx={'injuries': ['Swansea City: Jay Fulton (baja 3-4 semanas por lesión de pantorrilla), Cameron Burgess (tendón de Aquiles, baja larga), Adam Idah, Gonçalo Franco, Tiago Parente y Moussa Yeo descartados', 'Preston North End: Severa crisis de delanteros; descartados o en duda por lesión Jusef Erabi, Johnny Kenny, Callum Lang, Harry Clarke (tobillo), Pol Valentín, Ali McCann, Liam Gibbs y Liam Lindsay (protocolo de conmoción)'], 'notes': ['Swansea City viene de empatar 1-1 como visitante ante Charlton Athletic, con gol de Ji-sung Eom y el regreso a la titularidad del delantero Ross Stewart tras rotaciones', 'Preston North End atraviesa una racha negativa tras caer consecutivamente ante Portsmouth (0-1) y Middlesbrough (1-3), ubicándose en la parte baja de la tabla', 'El partido corresponde exclusivamente a la EFL Championship (sin rotaciones por copas nacion",
+      "kind": "preview",
+      "id": "af990be86916"
+    },
+    {
+      "date": "2026-12-13",
+      "home": "Southampton",
+      "away": "Blackburn Rovers",
+      "league": "Championship",
+      "text": "Southampton vs Blackburn Rovers (Championship): Southampton es claro favorito en casa pese a la reciente goleada sufrida con 10 hombres. Las bajas por sanción y lesión en ambos equipos, sumado al interinato en Blackburn, justifican el favoritismo local. Las cuotas sugieren un partido con goles, respaldado por la necesidad del Southampton de reaccionar. ctx={'injuries': ['Southampton: James Bree (baja por cirugía de rodilla), Flynn Downes (fractura por estrés en el pie)', 'Southampton: Caspar Jander (suspendido tras ser expulsado vs Cardiff City)', 'Blackburn Rovers: Hayden Carter (duda/en fase final de recuperación), Scott Wharton (baja), Mathias Jørgensen (lesión muscular)', 'Blackburn Rovers: Kristi Montgomery (duda tras retirarse con molestias vs Derby County), Sam Morsy (suspensión)'], 'notes': ['Southampton viene de ser goleado 4-1 a domicilio frente a Cardiff City jugando con 10 hombres desde el minuto 24', 'Leo Scienza y Ryan Manning volvieron a estar disponibles para Southampton en la última fecha', 'Blackburn Rovers continúa compitiendo bajo el mando del técnico interino Damien Johnson', \"Partido correspondiente a la jornada 22 de la Championship en St Mary's Stadium\"], 'm",
+      "kind": "preview",
+      "id": "f06a792b2263"
+    },
+    {
+      "date": "2026-12-13",
+      "home": "RB Leipzig",
+      "away": "Shakhtar Donetsk",
+      "league": "UEFA Champions League",
+      "text": "RB Leipzig vs Shakhtar Donetsk (UEFA Champions League): Partido a disputarse en 2027. Las cuotas actuales reflejan un claro favoritismo para el RB Leipzig como local frente al Shakhtar, con alta expectativa de goles. Sin embargo, al faltar años para el encuentro, la incertidumbre sobre plantillas y estado de forma es máxima. Predicciones basadas estrictamente en cuotas de apertura. ctx={'injuries': [], 'notes': ['El partido corresponde a la fase de liga de la UEFA Champions League programado para el 20 de enero de 2027 en el Red Bull Arena.', 'Al no disputarse en los próximos días, no existen reportes médicos ni alineaciones probables confirmadas para la ventana previa al encuentro.'], 'motivation': 'Duelo clave de fase de liga europea en la búsqueda de puntos decisivos para la clasificación a octavos de final o ronda de playoffs.', 'confidence': 0.2}",
+      "kind": "preview",
+      "id": "d5ae48f1eed8"
+    },
+    {
+      "date": "2026-12-13",
+      "home": "RC Lens",
+      "away": "Manchester City",
+      "league": "UEFA Champions League",
+      "text": "RC Lens vs Manchester City (UEFA Champions League): Las cuotas reflejan un claro favoritismo del Manchester City (66%), justificado por su superioridad técnica. La alta probabilidad de más de 2.5 goles (68%) sugiere un partido abierto. La confianza es baja debido a la lejanía del evento (enero 2027) y la falta de información actual sobre plantillas. ctx={'injuries': [], 'notes': ['El partido corresponde a la jornada 7 de la fase de liga de la UEFA Champions League 2026/27 en el Stade Bollaert-Delelis', 'Al estar programado para el 20 de enero de 2027 (a más de un mes de distancia), no existen partes médicos de última hora, alineaciones probables ni reportes meteorológicos fiables disponibles en una ventana de 7-10 días previos'], 'motivation': 'Encuentro de alta exigencia en la penúltima fecha de la fase de liga de Champions League; RC Lens necesita puntuar en casa para mantener vivas sus aspiraciones de playoffs/clasificación, mientras Manchester City buscará consolidar su posición en la tabla alta.', 'confidence': 0.2}",
+      "kind": "preview",
+      "id": "0a405219ec59"
+    }
+  ]
 }
