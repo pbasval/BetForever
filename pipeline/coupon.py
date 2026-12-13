@@ -6,11 +6,12 @@ from typing import Any
 def copy_text(pick: dict[str, Any]) -> str:
     home = pick.get("home") or "Local"
     away = pick.get("away") or "Visita"
-    market = pick.get("market")
-    selection = pick.get("selection")
+    market = pick.get("market") or ""
+    selection = pick.get("selection") or ""
     odds = pick.get("odds")
     stake = pick.get("stake_clp")
-    return f"{home} vs {away} | {market} · {selection} | Cuota {odds} | ${stake}"
+    label = f"{market}: {selection}" if market and selection else (market or selection)
+    return f"{home} vs {away} | {label} | Cuota {odds} | Apostar ${stake}"
 
 
 def build_coupon(
@@ -36,5 +37,8 @@ def build_coupon(
         "warnings": warnings,
         "usage_usd": round(usage_usd, 6),
         "picks": picks,
-        "note": "Cupón de referencia para casas chilenas (Betano, Superbet, Coolbet, Latamwin, etc.). Coloca la apuesta a mano y marca 'colocada' en el admin.",
+        "note": (
+            "Cupón de referencia para casas chilenas (Betano, Superbet, Coolbet, Latamwin, etc.). "
+            "Coloca la apuesta a mano y márcala como apostada aquí cuando la hayas puesto."
+        ),
     }

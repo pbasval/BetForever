@@ -74,7 +74,7 @@ def test_best_value_pick_takes_edge_at_lower_threshold():
     odds = {"h2h": {"home": 2.0, "draw": 3.4, "away": 3.8}}
     pick = best_value_pick(forecast, odds, cfg, 400)
     assert pick is not None
-    assert pick["market"] == "1X2"
+    assert pick["market"] == "Resultado final"
     assert pick["selection"] == "Local"
     assert pick["stake_clp"] >= 50
     assert pick["edge"] > 0.02
@@ -174,9 +174,11 @@ def test_copy_text_chile_format():
             "home": "Colo Colo",
             "away": "U. de Chile",
             "market": "Más/Menos 2.5",
-            "selection": "Más 2.5",
+            "selection": "Más de 2.5 goles",
             "odds": 1.85,
             "stake_clp": 120,
         }
     )
-    assert text == "Colo Colo vs U. de Chile | Más/Menos 2.5 · Más 2.5 | Cuota 1.85 | $120"
+    assert text == (
+        "Colo Colo vs U. de Chile | Más/Menos 2.5: Más de 2.5 goles | Cuota 1.85 | Apostar $120"
+    )

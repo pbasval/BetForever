@@ -5,14 +5,14 @@ from typing import Any
 
 
 MARKET_LABELS = {
-    "1x2_home": ("1X2", "Local"),
-    "1x2_draw": ("1X2", "Empate"),
-    "1x2_away": ("1X2", "Visita"),
-    "dc_1x": ("Doble oportunidad", "1X"),
-    "dc_12": ("Doble oportunidad", "12"),
-    "dc_x2": ("Doble oportunidad", "X2"),
-    "ou_over_2_5": ("Más/Menos 2.5", "Más 2.5"),
-    "ou_under_2_5": ("Más/Menos 2.5", "Menos 2.5"),
+    "1x2_home": ("Resultado final", "Local"),
+    "1x2_draw": ("Resultado final", "Empate"),
+    "1x2_away": ("Resultado final", "Visita"),
+    "dc_1x": ("Doble oportunidad", "Local o empate"),
+    "dc_12": ("Doble oportunidad", "Local o visita"),
+    "dc_x2": ("Doble oportunidad", "Visita o empate"),
+    "ou_over_2_5": ("Más/Menos 2.5", "Más de 2.5 goles"),
+    "ou_under_2_5": ("Más/Menos 2.5", "Menos de 2.5 goles"),
     "btts_yes": ("Ambos marcan", "Sí"),
     "btts_no": ("Ambos marcan", "No"),
     "ah_home": ("Hándicap", "Local"),
