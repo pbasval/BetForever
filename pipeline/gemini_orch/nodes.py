@@ -4,6 +4,7 @@ import json
 from typing import Any
 
 from pipeline.gemini_orch.client import generate
+from pipeline.gemini_orch.pricing import DEFAULT_MODEL
 
 CONTEXT_SYSTEM = """Eres un analista de fútbol conciso. Extrae solo hechos recientes (lesiones, rotaciones, clima, motivación de copa, suspensiones) relevantes para el partido de HOY.
 Responde JSON con claves: injuries (lista corta), notes (lista corta), motivation (string), confidence (0-1).
@@ -40,8 +41,8 @@ def context_brief(match: dict[str, Any]) -> dict[str, Any]:
         f"Kickoff Chile: {match.get('kickoff_chile')}\n"
         "Busca noticias de últimas 7-10 días: bajas, alineación probable, clima, copa vs liga."
     )
-    return generate(
-        model="gemini-2.0-flash",
+    result = generate(
+        model=DEFAULT_MODEL,
         node="context",
         system=CONTEXT_SYSTEM,
         user=user,
@@ -50,6 +51,19 @@ def context_brief(match: dict[str, Any]) -> dict[str, Any]:
         google_search=True,
         json_mode=True,
     )
+    # Free tier may block Google Search grounding; retry without tools.
+    if not result.get("ok"):
+        result = generate(
+            model=DEFAULT_MODEL,
+            node="context",
+            system=CONTEXT_SYSTEM,
+            user=user + "\nSin búsqueda web: responde solo con conocimiento general reciente y marca confidence baja.",
+            temperature=0.2,
+            top_p=0.9,
+            google_search=False,
+            json_mode=True,
+        )
+    return result
 
 
 def forecast_match(
@@ -59,7 +73,6 @@ def forecast_match(
     playbook: dict[str, Any],
     use_pro: bool,
 ) -> dict[str, Any]:
-    model = "gemini-2.5-pro" if use_pro else "gemini-2.5-flash"
     user = json.dumps(
         {
             "match": {
@@ -72,15 +85,16 @@ def forecast_match(
             "context": context,
             "rag": rag_snippets,
             "playbook": playbook,
+            "priority": "high" if use_pro else "standard",
         },
         ensure_ascii=False,
     )
     return generate(
-        model=model,
+        model=DEFAULT_MODEL,
         node="forecast",
         system=FORECAST_SYSTEM,
         user=user,
-        temperature=0.3,
+        temperature=0.25 if use_pro else 0.3,
         top_p=0.9,
         google_search=False,
         json_mode=True,
@@ -90,7 +104,7 @@ def forecast_match(
 def review_pick(pick: dict[str, Any], result: dict[str, Any]) -> dict[str, Any]:
     user = json.dumps({"pick": pick, "result": result}, ensure_ascii=False)
     return generate(
-        model="gemini-2.0-flash",
+        model=DEFAULT_MODEL,
         node="review",
         system=REVIEW_SYSTEM,
         user=user,
@@ -103,7 +117,7 @@ def review_pick(pick: dict[str, Any], result: dict[str, Any]) -> dict[str, Any]:
 def weekly_playbook(metrics: dict[str, Any], lessons: list[str]) -> dict[str, Any]:
     user = json.dumps({"metrics": metrics, "lessons": lessons[-40:]}, ensure_ascii=False)
     return generate(
-        model="gemini-2.5-pro",
+        model=DEFAULT_MODEL,
         node="weekly_playbook",
         system=WEEKLY_SYSTEM,
         user=user,
