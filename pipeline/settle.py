@@ -10,6 +10,7 @@ from pipeline.io_util import read_json, write_json
 from pipeline.manifest import refresh_manifest
 from pipeline.names import similar
 from pipeline.paths import CALIBRATION, COUPONS, LEDGER, PLAYBOOK
+from pipeline.teams import apply_finished_match, load_teams, save_teams
 from pipeline.timeutil import chile_today
 
 
@@ -59,6 +60,7 @@ def run_settle() -> dict[str, Any]:
     ledger = read_json(LEDGER, default={"peak_bankroll_clp": cfg["bankroll_clp"], "entries": []})
     playbook = read_json(PLAYBOOK, default={"rules": [], "biases": []})
     lessons: list[str] = playbook.setdefault("lessons", []) if isinstance(playbook, dict) else []
+    teams_store = load_teams()
     settled = 0
     pnl = 0
     for path in sorted(COUPONS.glob("*.json")):
@@ -83,9 +85,22 @@ def run_settle() -> dict[str, Any]:
             if placed:
                 pick["placed"] = True
                 pick["status"] = outcome
-            elif pick.get("status") == "propuesta":
-                pick["status"] = "no_colocada"
-            if placed:
+                # Historial de apuestas colocadas (antes y después de liquidar)
+                ledger["entries"].append(
+                    {
+                        "date": coupon.get("date"),
+                        "pick_id": pick.get("id"),
+                        "match": f"{pick.get('home')} vs {pick.get('away')}",
+                        "market": pick.get("market"),
+                        "selection": pick.get("selection"),
+                        "odds": pick.get("odds"),
+                        "stake_clp": pick.get("stake_clp"),
+                        "delta_clp": 0,
+                        "outcome": outcome,
+                        "bankroll_after": cfg["bankroll_clp"],
+                        "placed": True,
+                    }
+                )
                 stake = int(pick.get("stake_clp") or 0)
                 odds = float(pick.get("odds") or 0)
                 if outcome == "ganada":
@@ -96,16 +111,19 @@ def run_settle() -> dict[str, Any]:
                     delta = 0
                 cfg["bankroll_clp"] = int(cfg["bankroll_clp"]) + delta
                 pnl += delta
-                ledger["entries"].append(
-                    {
-                        "date": coupon.get("date"),
-                        "pick_id": pick.get("id"),
-                        "match": f"{pick.get('home')} vs {pick.get('away')}",
-                        "delta_clp": delta,
-                        "outcome": outcome,
-                        "bankroll_after": cfg["bankroll_clp"],
-                    }
-                )
+                ledger["entries"][-1]["delta_clp"] = delta
+                ledger["entries"][-1]["bankroll_after"] = cfg["bankroll_clp"]
+            elif pick.get("status") == "propuesta":
+                pick["status"] = "no_colocada"
+            apply_finished_match(
+                teams_store,
+                {
+                    "home": pick.get("home"),
+                    "away": pick.get("away"),
+                    "home_goals": match["home_goals"],
+                    "away_goals": match["away_goals"],
+                },
+            )
             settled += 1
             changed = True
             if has_api_key() and budget_ok(cfg["daily_budget_usd"]):
@@ -122,6 +140,7 @@ def run_settle() -> dict[str, Any]:
         int(cfg.get("starting_bankroll_clp") or 0),
     )
     write_json(LEDGER, ledger)
+    save_teams(teams_store)
     save_config(cfg)
     _update_calibration()
     refresh_manifest()

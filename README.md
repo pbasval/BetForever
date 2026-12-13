@@ -6,9 +6,11 @@ No garantiza ganancias. Solo apuesta cuando hay **valor** vs la cuota; el monto 
 
 ## Qué hace
 
-1. ~07:00 hora Chile: descarga fixtures + cuotas, filtra candidatos, Gemini (Flash/Pro + Google Search) analiza, escribe el cupón en `data/coupons/`.
-2. Cada 4 h: liquida partidos terminados y actualiza bankroll si marcaste la apuesta como **colocada**.
-3. Lunes: compacta el RAG y actualiza el playbook de sesgos.
+Todo es **manual** desde el admin (botones que disparan GitHub Actions):
+
+1. **Pedir cupones**: descarga fixtures + cuotas, analiza hoy + 2 días, escribe `data/coupons/`.
+2. **Liquidar resultados**: cierra picks terminados y actualiza bankroll si marcaste **Ya la aposté**.
+3. **Entrenar semana**: simulación ciega (sin ver marcadores al sugerir) + stats por equipo + playbook.
 
 ## Setup
 
@@ -35,10 +37,12 @@ Bankroll inicial: **$5.000 CLP** en [`data/config.json`](data/config.json). Cám
 ```bash
 python -m pip install -r requirements.txt
 python -m pytest -q
-python -m pipeline analyze
+python -m pipeline analyze --days 3
 python -m pipeline settle
+python -m pipeline train --lookback-days 7
 python -m pipeline learn
 ```
+
 
 Admin:
 

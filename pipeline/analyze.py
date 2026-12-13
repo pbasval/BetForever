@@ -15,7 +15,24 @@ from pipeline.paths import CALIBRATION, COUPONS, LEDGER, MATCHES, PLAYBOOK
 from pipeline.rag.store import retrieve, upsert_chunks
 from pipeline.screen import screen_candidates
 from pipeline.staking import best_edge_candidate, best_value_pick, evaluate_kill_switch, select_relaxed_picks
-from pipeline.timeutil import chile_today
+from pipeline.teams import load_teams, match_team_context
+from pipeline.timeutil import chile_today, kickoff_date_chile
+
+
+def run_analyze_horizon(start: date | None = None, days: int = 3) -> dict[str, Any]:
+    """Analiza `days` jornadas Chile a partir de `start` (default: hoy)."""
+    start = start or chile_today()
+    days = max(1, int(days))
+    coupons: list[dict[str, Any]] = []
+    for i in range(days):
+        day = date.fromordinal(start.toordinal() + i)
+        coupons.append(run_analyze(day))
+    return {
+        "start": start.isoformat(),
+        "days": days,
+        "coupons": [{"date": c.get("date"), "status": c.get("status"), "picks": len(c.get("picks") or [])} for c in coupons],
+        "results": coupons,
+    }
 
 
 def run_analyze(day: date | None = None) -> dict[str, Any]:
@@ -49,7 +66,13 @@ def run_analyze(day: date | None = None) -> dict[str, Any]:
         refresh_manifest()
         return coupon
 
-    matches = bundle.get("matches") or []
+    day_s = day.isoformat()
+    matches = [
+        m
+        for m in (bundle.get("matches") or [])
+        if (m.get("kickoff") or m.get("kickoff_chile"))
+        and kickoff_date_chile(m.get("kickoff") or m.get("kickoff_chile")) == day_s
+    ]
     candidates = screen_candidates(matches, int(cfg["max_candidates"]))
     if not candidates:
         warnings.append("Sin candidatos con cuotas futuras. Cupón vacío.")
@@ -82,6 +105,7 @@ def run_analyze(day: date | None = None) -> dict[str, Any]:
         return coupon
 
     playbook = read_json(PLAYBOOK, default={"rules": [], "biases": []})
+    teams_store = load_teams()
     picks: list[dict[str, Any]] = []
     near_misses: list[dict[str, Any]] = []
     remaining = float(cfg["bankroll_clp"]) * float(cfg["max_daily_exposure_pct"])
@@ -93,8 +117,11 @@ def run_analyze(day: date | None = None) -> dict[str, Any]:
         if not budget_ok(float(cfg["daily_budget_usd"])):
             warnings.append("Presupuesto diario de tokens alcanzado; se detiene el análisis.")
             break
-        ctx_res = context_brief(match)
-        context = ctx_res.get("data") if ctx_res.get("ok") else {}
+        team_stats = match_team_context(teams_store, match)
+        ctx_res = context_brief(match, allow_search=True, team_stats=team_stats)
+        context = ctx_res.get("data") if ctx_res.get("ok") else {"team_stats": team_stats}
+        if isinstance(context, dict) and "team_stats" not in context:
+            context["team_stats"] = team_stats
         snippets = _rag_snippets(match)
         use_pro = _maybe_pro(match)
         if use_pro and not budget_ok(float(cfg["daily_budget_usd"]) * 0.7):

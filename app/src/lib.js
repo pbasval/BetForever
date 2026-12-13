@@ -7,6 +7,22 @@ export function chileDate(d = new Date()) {
   }).format(d);
 }
 
+/** Fecha Chile YYYY-MM-DD desplazada `offsetDays` desde hoy Chile. */
+export function chileDateOffset(offsetDays = 0) {
+  const n = Number(offsetDays) || 0;
+  // Anclar al mediodía UTC evita ambigüedad de medianoche al sumar días.
+  const base = new Date(`${chileDate()}T12:00:00Z`);
+  base.setUTCDate(base.getUTCDate() + n);
+  return chileDate(base);
+}
+
+export function boardLabel(offsetDays) {
+  if (offsetDays === 0) return "Hoy";
+  if (offsetDays === 1) return "Mañana";
+  if (offsetDays === 2) return "Pasado mañana";
+  return chileDateOffset(offsetDays);
+}
+
 export function githubBranch() {
   return import.meta.env.VITE_GITHUB_BRANCH || localStorage.getItem("bf_branch") || "main";
 }

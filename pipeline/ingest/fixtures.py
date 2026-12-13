@@ -21,7 +21,7 @@ def fetch_day_matches(day: date) -> dict[str, Any]:
         fixtures = _football_data_matches(day, warnings)
     odds_events, odds_warn = fetch_soccer_odds()
     warnings.extend(odds_warn)
-    matches = _join_fixtures_odds(fixtures, odds_events)
+    matches = _join_fixtures_odds(fixtures, odds_events, day)
     incomplete = not fixtures or not odds_events
     if incomplete:
         warnings.append("datos_incompletos: faltan fixtures y/o cuotas; no se inventan odds.")
@@ -181,7 +181,13 @@ def _football_data_matches(day: date, warnings: list[str]) -> list[dict[str, Any
         return []
 
 
-def _join_fixtures_odds(fixtures: list[dict[str, Any]], odds_events: list[dict[str, Any]]) -> list[dict[str, Any]]:
+def _join_fixtures_odds(
+    fixtures: list[dict[str, Any]],
+    odds_events: list[dict[str, Any]],
+    day: date,
+) -> list[dict[str, Any]]:
+    """Une fixtures del día con cuotas. Solo agrega odds-only si el kickoff cae en `day` (Chile)."""
+    day_s = day.isoformat()
     used: set[int] = set()
     joined: list[dict[str, Any]] = []
     for fx in fixtures:
@@ -206,6 +212,9 @@ def _join_fixtures_odds(fixtures: list[dict[str, Any]], odds_events: list[dict[s
     for i, ev in enumerate(odds_events):
         if i in used:
             continue
+        kickoff = ev.get("kickoff")
+        if not kickoff or kickoff_date_chile(kickoff) != day_s:
+            continue
         joined.append(
             {
                 "id": f"odds-{ev.get('id')}",
@@ -213,8 +222,8 @@ def _join_fixtures_odds(fixtures: list[dict[str, Any]], odds_events: list[dict[s
                 "away": ev.get("away"),
                 "league": ev.get("sport_title") or ev.get("sport_key"),
                 "country": None,
-                "kickoff": ev.get("kickoff"),
-                "kickoff_chile": to_chile(parse_iso(ev["kickoff"])).isoformat() if ev.get("kickoff") else None,
+                "kickoff": kickoff,
+                "kickoff_chile": to_chile(parse_iso(kickoff)).isoformat(),
                 "status": "NS",
                 "odds": ev.get("odds") or {},
                 "odds_event_id": ev.get("id"),

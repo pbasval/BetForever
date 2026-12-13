@@ -2,8 +2,10 @@ import { NavLink, Route, Routes } from "react-router-dom";
 import { useCallback, useEffect, useState } from "react";
 import {
   advantagePct,
+  boardLabel,
   buildCopyText,
   chileDate,
+  chileDateOffset,
   dataBase,
   describePick,
   detectRepo,
@@ -15,7 +17,12 @@ import {
   moneyUSD,
   statusLabel,
 } from "./lib.js";
-import { putJsonFile } from "./github.js";
+import { dispatchWorkflow, putJsonFile, waitForWorkflow } from "./github.js";
+
+const BOARD_OFFSETS = [0, 1, 2];
+const WF_ANALYZE = "daily-analyze.yml";
+const WF_SETTLE = "settle.yml";
+const WF_LEARN = "weekly-learn.yml";
 
 function useStore() {
   const [repo, setRepo] = useState(detectRepo);
@@ -24,26 +31,32 @@ function useStore() {
   const [loading, setLoading] = useState(true);
   const [config, setConfig] = useState(null);
   const [manifest, setManifest] = useState({ coupons: [] });
-  const [coupon, setCoupon] = useState(null);
+  const [boards, setBoards] = useState({});
   const [ledger, setLedger] = useState({ entries: [] });
+  const [bets, setBets] = useState({ entries: [] });
+  const [teams, setTeams] = useState({ teams: {} });
   const [playbook, setPlaybook] = useState({ rules: [], biases: [] });
   const [calibration, setCalibration] = useState({ by_market: {} });
   const [usage, setUsage] = useState({ by_day: {}, by_month: {}, calls: [] });
   const [coupons, setCoupons] = useState([]);
+  const [job, setJob] = useState(null);
   const base = dataBase(repo);
   const today = chileDate();
+  const boardDates = BOARD_OFFSETS.map((n) => chileDateOffset(n));
 
   const load = useCallback(async () => {
     setLoading(true);
     setErr("");
     try {
-      const [cfg, man, led, pb, cal, usg] = await Promise.all([
+      const [cfg, man, led, pb, cal, usg, betsFile, teamsFile] = await Promise.all([
         getJson(`${base}/config.json`),
         getJson(`${base}/manifest.json`).catch(() => ({ coupons: [] })),
         getJson(`${base}/learning/ledger.json`).catch(() => ({ entries: [] })),
         getJson(`${base}/learning/playbook.json`).catch(() => ({ rules: [] })),
         getJson(`${base}/learning/calibration.json`).catch(() => ({ by_market: {} })),
         getJson(`${base}/usage/summary.json`).catch(() => ({ by_day: {}, by_month: {}, calls: [] })),
+        getJson(`${base}/learning/bets.json`).catch(() => ({ entries: [] })),
+        getJson(`${base}/learning/teams.json`).catch(() => ({ teams: {} })),
       ]);
       setConfig(cfg);
       setManifest(man);
@@ -51,14 +64,22 @@ function useStore() {
       setPlaybook(pb);
       setCalibration(cal);
       setUsage(usg);
+      setBets(betsFile);
+      setTeams(teamsFile);
+
+      const nextBoards = {};
+      await Promise.all(
+        boardDates.map(async (d) => {
+          try {
+            nextBoards[d] = await getJson(`${base}/coupons/${d}.json`);
+          } catch {
+            nextBoards[d] = null;
+          }
+        })
+      );
+      setBoards(nextBoards);
+
       const dates = [...(man.coupons || [])].reverse();
-      const day = dates.includes(today) ? today : dates[0];
-      if (day) {
-        const c = await getJson(`${base}/coupons/${day}.json`);
-        setCoupon(c);
-      } else {
-        setCoupon(null);
-      }
       const hist = [];
       for (const d of dates.slice(0, 40)) {
         try {
@@ -85,6 +106,20 @@ function useStore() {
     setConfig(next);
   };
 
+  const saveBets = async (next, message = "admin: historial de apuestas") => {
+    if (!token || !repo) throw new Error("Configura repo y PAT en Ajustes.");
+    const payload = { ...next, updated_at: new Date().toISOString() };
+    await putJsonFile({
+      repo,
+      token,
+      path: "data/learning/bets.json",
+      content: payload,
+      message,
+      branch: githubBranch(),
+    });
+    setBets(payload);
+  };
+
   const saveCoupon = async (next, message = "admin: actualizar cupón") => {
     if (!token || !repo) throw new Error("Configura repo y PAT en Ajustes.");
     await putJsonFile({
@@ -95,8 +130,63 @@ function useStore() {
       message,
       branch: githubBranch(),
     });
-    setCoupon(next);
-    setCoupons((prev) => prev.map((c) => (c.date === next.date ? next : c)));
+    setBoards((prev) => ({ ...prev, [next.date]: next }));
+    setCoupons((prev) => {
+      const idx = prev.findIndex((c) => c.date === next.date);
+      if (idx < 0) return [next, ...prev];
+      return prev.map((c) => (c.date === next.date ? next : c));
+    });
+  };
+
+  const recordBet = async (pick, couponDate) => {
+    const entry = {
+      id: `${couponDate}-${pick.match_id || pick.id}-${pick.id}`,
+      date: couponDate,
+      recorded_at: new Date().toISOString(),
+      home: pick.home,
+      away: pick.away,
+      league: pick.league,
+      kickoff_chile: pick.kickoff_chile,
+      market: pick.market,
+      selection: pick.selection,
+      pick_id: pick.id,
+      odds: pick.odds,
+      stake_clp: pick.stake_clp,
+      status: "colocada",
+      outcome: null,
+    };
+    const entries = [...(bets.entries || [])];
+    if (entries.some((e) => e.id === entry.id)) return;
+    entries.unshift(entry);
+    await saveBets({ entries: entries.slice(0, 500) }, `admin: apuesta ${pick.home} vs ${pick.away}`);
+  };
+
+  const runWorkflow = async (workflow, label, inputs) => {
+    if (!token || !repo) throw new Error("Configura repo y PAT en Ajustes (Contents + Actions).");
+    const sinceIso = new Date().toISOString();
+    setJob({ label, status: "queued", detail: "Disparando GitHub Actions…" });
+    await dispatchWorkflow({
+      repo,
+      token,
+      workflow,
+      ref: githubBranch(),
+      inputs,
+    });
+    setJob({ label, status: "in_progress", detail: "Workflow en curso… (puede tardar varios minutos)" });
+    const run = await waitForWorkflow({ repo, token, workflow, sinceIso });
+    if (!run) {
+      setJob({ label, status: "unknown", detail: "No se confirmó el run. Revisa Actions en GitHub y pulsa Actualizar." });
+      return null;
+    }
+    const ok = run.conclusion === "success";
+    setJob({
+      label,
+      status: ok ? "success" : "failure",
+      detail: ok ? "Listo. Recargando datos…" : `Terminó con: ${run.conclusion || run.status}`,
+      url: run.html_url,
+    });
+    if (ok) await load();
+    return run;
   };
 
   return {
@@ -107,16 +197,23 @@ function useStore() {
     err,
     loading,
     config,
-    coupon,
+    boards,
+    boardDates,
     ledger,
+    bets,
+    teams,
     playbook,
     calibration,
     usage,
     coupons,
     today,
+    job,
+    setJob,
     load,
     saveConfig,
     saveCoupon,
+    recordBet,
+    runWorkflow,
   };
 }
 
@@ -131,10 +228,11 @@ export default function App() {
         </div>
         <nav>
           <NavLink to="/" end>
-            Hoy
+            Cupones
           </NavLink>
           <NavLink to="/rendimiento">Rendimiento</NavLink>
           <NavLink to="/historial">Historial</NavLink>
+          <NavLink to="/apuestas">Mis apuestas</NavLink>
           <NavLink to="/aprendizaje">Aprendizaje</NavLink>
           <NavLink to="/costos">Costos</NavLink>
           <NavLink to="/ajustes">Ajustes</NavLink>
@@ -147,6 +245,7 @@ export default function App() {
           <Route path="/" element={<Hoy store={store} />} />
           <Route path="/rendimiento" element={<Rendimiento store={store} />} />
           <Route path="/historial" element={<Historial store={store} />} />
+          <Route path="/apuestas" element={<MisApuestas store={store} />} />
           <Route path="/aprendizaje" element={<Aprendizaje store={store} />} />
           <Route path="/costos" element={<Costos store={store} />} />
           <Route path="/ajustes" element={<Ajustes store={store} />} />
@@ -157,21 +256,41 @@ export default function App() {
 }
 
 function Hoy({ store }) {
-  const { coupon, config, saveCoupon, saveConfig } = store;
+  const {
+    boards,
+    boardDates,
+    today,
+    config,
+    saveCoupon,
+    saveConfig,
+    recordBet,
+    runWorkflow,
+    load,
+    job,
+    setJob,
+  } = store;
+  const [activeDate, setActiveDate] = useState(boardDates[0]);
   const [msg, setMsg] = useState("");
-  if (!coupon) {
-    return (
-      <div className="page-head">
-        <h1>Cupón de hoy</h1>
-        <p className="lead">Aún no hay cupón. Se genera cada mañana alrededor de las 07:00 (Chile).</p>
-      </div>
-    );
-  }
+  const busy = job && (job.status === "queued" || job.status === "in_progress");
+
+  useEffect(() => {
+    if (!boardDates.includes(activeDate)) {
+      setActiveDate(boardDates[0]);
+    }
+  }, [activeDate, boardDates, today]);
+
+  const coupon = boards[activeDate] || null;
+  const activeOffset = boardDates.indexOf(activeDate);
 
   const setPick = async (i, patch) => {
-    const next = { ...coupon, picks: coupon.picks.map((p, idx) => (idx === i ? { ...p, ...patch } : p)) };
+    if (!coupon) return;
+    const nextPick = { ...coupon.picks[i], ...patch };
+    const next = { ...coupon, picks: coupon.picks.map((p, idx) => (idx === i ? nextPick : p)) };
     try {
       await saveCoupon(next, `admin: pick ${patch.status || "update"}`);
+      if (patch.status === "colocada" || patch.placed) {
+        await recordBet(nextPick, coupon.date);
+      }
       setMsg("Guardado.");
     } catch (e) {
       setMsg(e.message);
@@ -194,113 +313,210 @@ function Hoy({ store }) {
     }
   };
 
+  const requestCoupons = async () => {
+    try {
+      setMsg("");
+      await runWorkflow(WF_ANALYZE, "Pedir cupones", {});
+      setMsg("Cupones actualizados.");
+    } catch (e) {
+      setMsg(e.message);
+      setJob({ label: "Pedir cupones", status: "failure", detail: e.message });
+    }
+  };
+
+  const requestSettle = async () => {
+    try {
+      setMsg("");
+      await runWorkflow(WF_SETTLE, "Liquidar", {});
+      setMsg("Liquidación lista.");
+    } catch (e) {
+      setMsg(e.message);
+      setJob({ label: "Liquidar", status: "failure", detail: e.message });
+    }
+  };
+
+  const requestTrain = async () => {
+    try {
+      setMsg("");
+      await runWorkflow(WF_LEARN, "Entrenar semana", {});
+      setMsg("Entrenamiento semanal listo.");
+    } catch (e) {
+      setMsg(e.message);
+      setJob({ label: "Entrenar semana", status: "failure", detail: e.message });
+    }
+  };
+
   return (
     <>
       <div className="page-head">
-        <h1>Cupón {coupon.date}</h1>
-        <div className="meta">
-          <span className={`badge ${coupon.status === "ok" ? "ok" : "accent"}`}>
-            {statusLabel(coupon.status)}
-          </span>
-          {coupon.kill_switch && <span className="badge">Pausado</span>}
-        </div>
+        <h1>Cupones</h1>
         <p className="lead">
-          Revisa cada propuesta, coloca la apuesta en tu casa favorita y márcala como apostada aquí.
+          Solo se generan cuando tú lo pides. Tres tableros Chile: hoy y los dos días siguientes.
         </p>
       </div>
-      {coupon.kill_switch_reason && <p className="warn">{coupon.kill_switch_reason}</p>}
-      {(coupon.warnings || []).map((w) => (
-        <p key={w} className="warn">
-          {w}
-        </p>
-      ))}
+
       <div className="actions" style={{ marginBottom: "1.1rem" }}>
+        <button disabled={busy} onClick={requestCoupons}>
+          Pedir cupones
+        </button>
+        <button className="ghost" disabled={busy} onClick={requestSettle}>
+          Liquidar resultados
+        </button>
+        <button className="ghost" disabled={busy} onClick={requestTrain}>
+          Entrenar semana
+        </button>
+        <button className="ghost" disabled={busy} onClick={() => load()}>
+          Actualizar datos
+        </button>
         <button className="ghost" onClick={() => pause(true)}>
-          Pausar propuestas
+          Pausar
         </button>
         <button className="ghost" onClick={() => pause(false)}>
           Reactivar
         </button>
       </div>
-      {msg && <p className="lead">{msg}</p>}
-      {(!coupon.picks || coupon.picks.length === 0) && (
-        <div className="card empty-card">Hoy no hay propuestas. No apostar también es una decisión válida.</div>
+      {job && (
+        <p className={job.status === "failure" ? "warn" : "lead"}>
+          {job.label}: {job.detail}
+          {job.url ? (
+            <>
+              {" "}
+              <a href={job.url} target="_blank" rel="noreferrer">
+                ver run
+              </a>
+            </>
+          ) : null}
+        </p>
       )}
-      {(coupon.picks || []).map((p, i) => {
-        const slip = buildCopyText(p);
-        const adv = advantagePct(p);
-        const kickoff = formatKickoff(p.kickoff_chile);
-        return (
-          <article className="card pick" key={`${p.match_id}-${i}`}>
-            <div className="pick-top">
-              <div>
-                <div className="pick-match">
-                  {p.home} vs {p.away}
-                </div>
-                <div className="pick-meta">
-                  {p.league && <span className="badge">{p.league}</span>}
-                  {kickoff && <span className="badge">{kickoff}</span>}
-                </div>
-              </div>
-              <span className={`badge ${p.status === "colocada" || p.status === "ganada" ? "ok" : "accent"}`}>
-                {statusLabel(p.status)}
-              </span>
-            </div>
+      {msg && <p className="lead">{msg}</p>}
 
-            <p className="pick-instruction">{describePick(p)}</p>
-            <p className="hint" style={{ marginTop: "-0.35rem" }}>
-              Mercado: {marketLabel(p)}
+      <div className="day-tabs" role="tablist" aria-label="Día del cupón">
+        {BOARD_OFFSETS.map((offset) => {
+          const d = boardDates[offset];
+          const board = boards[d];
+          const n = board?.picks?.length || 0;
+          const active = d === activeDate;
+          return (
+            <button
+              key={d}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              className={`day-tab${active ? " active" : ""}`}
+              onClick={() => {
+                setActiveDate(d);
+                setMsg("");
+              }}
+            >
+              <span className="day-tab-label">{boardLabel(offset)}</span>
+              <span className="day-tab-date">{d}</span>
+              <span className="day-tab-count">{n ? `${n} pick${n === 1 ? "" : "s"}` : "sin picks"}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      {!coupon ? (
+        <div className="card empty-card">
+          Aún no hay cupón para {boardLabel(activeOffset)} ({activeDate}). Pulsa <strong>Pedir cupones</strong> para
+          lanzar el análisis en GitHub (hoy + 2 días).
+        </div>
+      ) : (
+        <>
+          <div className="meta" style={{ marginBottom: "0.85rem" }}>
+            <span className={`badge ${coupon.status === "ok" ? "ok" : "accent"}`}>
+              {statusLabel(coupon.status)}
+            </span>
+            {coupon.kill_switch && <span className="badge">Pausado</span>}
+          </div>
+          {coupon.kill_switch_reason && <p className="warn">{coupon.kill_switch_reason}</p>}
+          {(coupon.warnings || []).map((w) => (
+            <p key={w} className="warn">
+              {w}
             </p>
-
-            <div className="pick-strip">
-              <div className="cell">
-                <span className="lbl">Cuota</span>
-                <span className="val">{p.odds}</span>
-              </div>
-              <div className="cell">
-                <span className="lbl">Apostar</span>
-                <span className="val">{moneyCLP(p.stake_clp)}</span>
-              </div>
-              <div className="cell">
-                <span className="lbl">Ventaja estimada</span>
-                <span className="val">{adv != null ? `${adv}%` : "—"}</span>
-              </div>
+          ))}
+          {(!coupon.picks || coupon.picks.length === 0) && (
+            <div className="card empty-card">
+              {boardLabel(activeOffset)} no tiene propuestas. No apostar también es una decisión válida.
             </div>
-            {adv != null && (
-              <p className="advantage-note">
-                El modelo ve más probabilidad de acierto de la que implica la cuota.
-              </p>
-            )}
+          )}
+          {(coupon.picks || []).map((p, i) => {
+            const slip = buildCopyText(p);
+            const adv = advantagePct(p);
+            const kickoff = formatKickoff(p.kickoff_chile);
+            return (
+              <article className="card pick" key={`${p.match_id}-${i}`}>
+                <div className="pick-top">
+                  <div>
+                    <div className="pick-match">
+                      {p.home} vs {p.away}
+                    </div>
+                    <div className="pick-meta">
+                      {p.league && <span className="badge">{p.league}</span>}
+                      {kickoff && <span className="badge">{kickoff}</span>}
+                    </div>
+                  </div>
+                  <span className={`badge ${p.status === "colocada" || p.status === "ganada" ? "ok" : "accent"}`}>
+                    {statusLabel(p.status)}
+                  </span>
+                </div>
 
-            {p.rationale && <p className="pick-why">{p.rationale}</p>}
+                <p className="pick-instruction">{describePick(p)}</p>
+                <p className="hint" style={{ marginTop: "-0.35rem" }}>
+                  Mercado: {marketLabel(p)}
+                </p>
 
-            <div className="slip">
-              <span className="lbl">Para buscar en la casa</span>
-              <div className="text">{slip}</div>
-            </div>
+                <div className="pick-strip">
+                  <div className="cell">
+                    <span className="lbl">Cuota</span>
+                    <span className="val">{p.odds}</span>
+                  </div>
+                  <div className="cell">
+                    <span className="lbl">Apostar</span>
+                    <span className="val">{moneyCLP(p.stake_clp)}</span>
+                  </div>
+                  <div className="cell">
+                    <span className="lbl">Ventaja estimada</span>
+                    <span className="val">{adv != null ? `${adv}%` : "—"}</span>
+                  </div>
+                </div>
+                {adv != null && (
+                  <p className="advantage-note">
+                    El modelo ve más probabilidad de acierto de la que implica la cuota.
+                  </p>
+                )}
 
-            <div className="actions">
-              <button className="ghost" onClick={() => navigator.clipboard.writeText(slip)}>
-                Copiar
-              </button>
-              <button onClick={() => setPick(i, { status: "colocada", placed: true })}>Ya la aposté</button>
-              <button className="ghost" onClick={() => setPick(i, { status: "omitida" })}>
-                Omitir
-              </button>
-            </div>
-          </article>
-        );
-      })}
-      <p className="footnote">
-        {coupon.note ||
-          "Cupón de referencia para casas chilenas (Betano, Superbet, Coolbet, Latamwin, etc.). Coloca la apuesta a mano y márcala aquí cuando la hayas puesto."}
-        {coupon.usage_usd != null && coupon.usage_usd > 0 ? (
-          <>
-            {" "}
-            Costo del análisis de hoy: {moneyUSD(coupon.usage_usd)} (detalle en Costos).
-          </>
-        ) : null}
-      </p>
+                {p.rationale && <p className="pick-why">{p.rationale}</p>}
+
+                <div className="slip">
+                  <span className="lbl">Para buscar en la casa</span>
+                  <div className="text">{slip}</div>
+                </div>
+
+                <div className="actions">
+                  <button className="ghost" onClick={() => navigator.clipboard.writeText(slip)}>
+                    Copiar
+                  </button>
+                  <button onClick={() => setPick(i, { status: "colocada", placed: true })}>Ya la aposté</button>
+                  <button className="ghost" onClick={() => setPick(i, { status: "omitida" })}>
+                    Omitir
+                  </button>
+                </div>
+              </article>
+            );
+          })}
+          <p className="footnote">
+            {coupon.note ||
+              "Cupón de referencia para casas chilenas (Betano, Superbet, Coolbet, Latamwin, etc.). Coloca la apuesta a mano y márcala aquí cuando la hayas puesto."}
+            {coupon.usage_usd != null && coupon.usage_usd > 0 ? (
+              <>
+                {" "}
+                Costo del análisis de este día: {moneyUSD(coupon.usage_usd)} (detalle en Costos).
+              </>
+            ) : null}
+          </p>
+        </>
+      )}
     </>
   );
 }
@@ -379,6 +595,77 @@ function Rendimiento({ store }) {
   );
 }
 
+function MisApuestas({ store }) {
+  const { bets, coupons } = store;
+  const fromFile = bets.entries || [];
+  const fromCoupons = coupons.flatMap((c) =>
+    (c.picks || [])
+      .filter((p) => p.placed || p.status === "colocada" || ["ganada", "perdida", "nula"].includes(p.status))
+      .map((p) => ({
+        id: `${c.date}-${p.match_id || p.id}-${p.id}`,
+        date: c.date,
+        home: p.home,
+        away: p.away,
+        league: p.league,
+        market: p.market,
+        selection: p.selection,
+        pick_id: p.id,
+        odds: p.odds,
+        stake_clp: p.stake_clp,
+        status: p.status,
+        outcome: p.outcome || null,
+      }))
+  );
+  const byId = new Map();
+  for (const row of [...fromCoupons, ...fromFile]) {
+    byId.set(row.id, { ...byId.get(row.id), ...row });
+  }
+  const rows = [...byId.values()].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+
+  return (
+    <>
+      <div className="page-head">
+        <h1>Mis apuestas</h1>
+        <p className="lead">
+          Historial de lo que marcaste como apostado. Se guarda al pulsar «Ya la aposté» y se actualiza al liquidar.
+        </p>
+      </div>
+      <div className="card">
+        {rows.length === 0 ? (
+          <p className="lead">Todavía no registraste apuestas.</p>
+        ) : (
+          <table>
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Partido</th>
+                <th>Apuesta</th>
+                <th>Cuota</th>
+                <th>Monto</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((p) => (
+                <tr key={p.id}>
+                  <td>{p.date}</td>
+                  <td>
+                    {p.home} vs {p.away}
+                  </td>
+                  <td>{describePick(p)}</td>
+                  <td>{p.odds}</td>
+                  <td>{moneyCLP(p.stake_clp)}</td>
+                  <td>{statusLabel(p.outcome || p.status)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </div>
+    </>
+  );
+}
+
 function Historial({ store }) {
   const rows = store.coupons.flatMap((c) =>
     (c.picks || []).map((p) => ({ ...p, date: c.date }))
@@ -387,7 +674,7 @@ function Historial({ store }) {
     <>
       <div className="page-head">
         <h1>Historial</h1>
-        <p className="lead">Todas las propuestas recientes y qué debías apostar.</p>
+        <p className="lead">Todas las propuestas recientes (apostadas o no).</p>
       </div>
       <div className="card">
         {rows.length === 0 ? (
@@ -426,19 +713,31 @@ function Historial({ store }) {
 }
 
 function Aprendizaje({ store }) {
-  const { playbook, calibration } = store;
+  const { playbook, calibration, teams } = store;
   const markets = Object.entries(calibration.by_market || {});
+  const teamRows = Object.values(teams.teams || {})
+    .filter((t) => (t.matches || 0) > 0)
+    .sort((a, b) => (b.matches || 0) - (a.matches || 0))
+    .slice(0, 40);
   return (
     <>
       <div className="page-head">
         <h1>Aprendizaje</h1>
-        <p className="lead">Reglas que el sistema va afinando con el tiempo.</p>
+        <p className="lead">
+          Playbook y propiedades estadísticas por equipo (se actualizan con «Entrenar semana», sin filtrar resultados al
+          sugerir).
+        </p>
       </div>
       <div className="row">
         <div className="card kpi">
           <div className="lbl">Precisión del modelo</div>
           <div className="val">{calibration.brier ?? "—"}</div>
           <p className="hint">Número bajo = predicciones más acertadas (puntuación Brier).</p>
+        </div>
+        <div className="card kpi">
+          <div className="lbl">Equipos con stats</div>
+          <div className="val">{Object.keys(teams.teams || {}).length}</div>
+          <p className="hint">Actualizado: {teams.updated_at || "nunca"}</p>
         </div>
       </div>
       <div className="card" style={{ marginTop: "1rem" }}>
@@ -479,6 +778,35 @@ function Aprendizaje({ store }) {
                   <td>{k}</td>
                   <td>{v.n}</td>
                   <td>{v.won}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+      </div>
+      <div className="card" style={{ marginTop: "1rem" }}>
+        <h2>Propiedades por equipo</h2>
+        {teamRows.length === 0 ? (
+          <p className="lead">Sin estadísticas aún. Pulsa «Entrenar semana» en Cupones.</p>
+        ) : (
+          <table>
+            <thead>
+              <tr>
+                <th>Equipo</th>
+                <th>PJ</th>
+                <th>GF</th>
+                <th>GC</th>
+                <th>Forma</th>
+              </tr>
+            </thead>
+            <tbody>
+              {teamRows.map((t) => (
+                <tr key={t.name}>
+                  <td>{t.name}</td>
+                  <td>{t.matches}</td>
+                  <td>{t.gf}</td>
+                  <td>{t.ga}</td>
+                  <td>{(t.form || []).slice(-5).join(" ")}</td>
                 </tr>
               ))}
             </tbody>
@@ -594,8 +922,9 @@ function Ajustes({ store }) {
       </div>
       <div className="card">
         <p className="lead">
-          El token no se sube al repositorio. Usa un token fine-grained con Contents: Read and write solo
-          para este repo.
+          El token no se sube al repositorio. Usa un PAT fine-grained para este repo con:{" "}
+          <strong>Contents: Read and write</strong> y <strong>Actions: Read and write</strong> (para Pedir
+          cupones / Liquidar / Entrenar).
         </p>
         <label>
           GitHub owner/repo

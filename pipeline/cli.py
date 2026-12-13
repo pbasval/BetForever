@@ -4,11 +4,12 @@ import argparse
 import json
 from datetime import date
 
-from pipeline.analyze import run_analyze
+from pipeline.analyze import run_analyze, run_analyze_horizon
 from pipeline.learn import run_learn
 from pipeline.rag.store import compact
 from pipeline.settle import run_settle
 from pipeline.timeutil import chile_today
+from pipeline.train import run_train
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -17,19 +18,34 @@ def main(argv: list[str] | None = None) -> int:
 
     p_an = sub.add_parser("analyze", help="Analiza partidos del día y genera cupón")
     p_an.add_argument("--date", help="YYYY-MM-DD (Chile). Default: hoy Chile")
+    p_an.add_argument(
+        "--days",
+        type=int,
+        default=1,
+        help="Horizonte en días Chile desde --date (default 1). Ej: 3 = hoy + 2 siguientes",
+    )
 
     sub.add_parser("settle", help="Liquida cupones con resultados")
     sub.add_parser("learn", help="Playbook semanal + compactación RAG")
+    p_tr = sub.add_parser("train", help="Train semanal ciego + stats por equipo")
+    p_tr.add_argument("--lookback-days", type=int, default=7)
+    p_tr.add_argument("--max-matches", type=int, default=24)
     sub.add_parser("compact-rag", help="Archiva chunks viejos del índice RAG")
 
     args = parser.parse_args(argv)
     if args.cmd == "analyze":
         day = date.fromisoformat(args.date) if args.date else chile_today()
-        result = run_analyze(day)
+        days = max(1, int(args.days or 1))
+        if days > 1:
+            result = run_analyze_horizon(day, days)
+        else:
+            result = run_analyze(day)
     elif args.cmd == "settle":
         result = run_settle()
     elif args.cmd == "learn":
         result = run_learn()
+    elif args.cmd == "train":
+        result = run_train(lookback_days=args.lookback_days, max_matches=args.max_matches)
     else:
         result = compact()
     print(json.dumps(result, ensure_ascii=False, indent=2, default=str))

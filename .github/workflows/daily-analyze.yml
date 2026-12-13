@@ -1,8 +1,6 @@
 name: Daily analyze
 
 on:
-  schedule:
-    - cron: "0 10 * * *"
   workflow_dispatch:
     inputs:
       date:
@@ -31,11 +29,11 @@ jobs:
           TZ: America/Santiago
         run: |
           if [ -n "${{ github.event.inputs.date }}" ]; then
-            python -m pipeline analyze --date "${{ github.event.inputs.date }}"
+            python -m pipeline analyze --date "${{ github.event.inputs.date }}" --days 3
           else
-            python -m pipeline analyze
+            python -m pipeline analyze --days 3
           fi
       - uses: stefanzweifel/git-auto-commit-action@v5
         with:
-          commit_message: "data: cupón y análisis diario"
+          commit_message: "data: cupones hoy + 2 días"
           file_pattern: data/**

@@ -1,8 +1,6 @@
 name: Weekly learn
 
 on:
-  schedule:
-    - cron: "0 12 * * 1"
   workflow_dispatch:
 
 permissions:
@@ -18,12 +16,16 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - name: Learn
+      - name: Train and learn
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FOOTBALL_API_KEY: ${{ secrets.FOOTBALL_API_KEY }}
+          FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
           TZ: America/Santiago
-        run: python -m pipeline learn
+        run: |
+          python -m pipeline train --lookback-days 7
+          python -m pipeline learn
       - uses: stefanzweifel/git-auto-commit-action@v5
         with:
-          commit_message: "data: playbook semanal y compactación RAG"
+          commit_message: "data: train semanal, teams y playbook"
           file_pattern: data/**
