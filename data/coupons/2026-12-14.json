@@ -1,28 +1,35 @@
 {
   "date": "2026-12-14",
-  "status": "datos_incompletos",
-  "incomplete": true,
+  "status": "ok",
+  "incomplete": false,
   "kill_switch": false,
   "kill_switch_reason": "",
   "warnings": [
-    "odds soccer_epl: HTTP Error 401: Unauthorized",
-    "odds soccer_spain_la_liga: HTTP Error 401: Unauthorized",
-    "odds soccer_italy_serie_a: HTTP Error 401: Unauthorized",
-    "odds soccer_germany_bundesliga: HTTP Error 401: Unauthorized",
-    "odds soccer_france_ligue_one: HTTP Error 401: Unauthorized",
-    "odds soccer_uefa_champs_league: HTTP Error 401: Unauthorized",
-    "odds soccer_uefa_europa_league: HTTP Error 401: Unauthorized",
-    "odds soccer_conmebol_copa_libertadores: HTTP Error 401: Unauthorized",
-    "odds soccer_conmebol_copa_sudamericana: HTTP Error 401: Unauthorized",
-    "odds soccer_brazil_campeonato: HTTP Error 401: Unauthorized",
-    "odds soccer_argentina_primera_division: HTTP Error 401: Unauthorized",
-    "odds soccer_usa_mls: HTTP Error 401: Unauthorized",
-    "odds soccer_efl_champ: HTTP Error 401: Unauthorized",
-    "odds soccer_spl: HTTP Error 401: Unauthorized",
-    "datos_incompletos: faltan fixtures y/o cuotas; no se inventan odds.",
-    "Sin candidatos con cuotas futuras. Cupón vacío."
+    "bsd: ningún filtro de liga coincidió; se usan todos los eventos del día."
   ],
-  "usage_usd": 0.258782,
-  "picks": [],
+  "usage_usd": 0.322433,
+  "picks": [
+    {
+      "id": "dc_1x",
+      "market": "Doble oportunidad",
+      "selection": "Local o empate",
+      "odds": 1.986,
+      "model_prob": 0.53,
+      "implied_prob": 0.5035,
+      "edge": 0.0265,
+      "stake_clp": 66,
+      "confidence": 0.45,
+      "match_id": "1557512",
+      "bsd_event_id": 642951,
+      "home": "Hull City",
+      "away": "Tottenham",
+      "league": "Premier League",
+      "kickoff_chile": "2026-12-14T17:00:00-03:00",
+      "rationale": "Hull City se mantiene invicto en casa con alta tendencia al empate. Tottenham sufre bajas ofensivas importantes y podría rotar en defensa. La paridad en la tabla y la solidez local sugieren un duelo cerrado, dándole valor a la doble oportunidad local y al Under 2.5.",
+      "status": "propuesta",
+      "model": "gemini-3.1-pro-preview",
+      "copy_text": "Hull City vs Tottenham | Doble oportunidad: Local o empate | Cuota 1.986 | Apostar $66"
+    }
+  ],
   "note": "Cupón de referencia para casas chilenas (Betano, Superbet, Coolbet, Latamwin, etc.). Coloca la apuesta a mano y márcala como apostada aquí cuando la hayas puesto."
 }

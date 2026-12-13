@@ -2,26 +2,350 @@
   "date": "2026-12-15",
   "source": {
     "fixtures": "none",
-    "odds": "none"
+    "odds": "bsd"
   },
   "incomplete": true,
   "warnings": [
     "Sin FOOTBALL_DATA_TOKEN; no hay fixtures.",
-    "odds soccer_epl: HTTP Error 401: Unauthorized",
-    "odds soccer_spain_la_liga: HTTP Error 401: Unauthorized",
-    "odds soccer_italy_serie_a: HTTP Error 401: Unauthorized",
-    "odds soccer_germany_bundesliga: HTTP Error 401: Unauthorized",
-    "odds soccer_france_ligue_one: HTTP Error 401: Unauthorized",
-    "odds soccer_uefa_champs_league: HTTP Error 401: Unauthorized",
-    "odds soccer_uefa_europa_league: HTTP Error 401: Unauthorized",
-    "odds soccer_conmebol_copa_libertadores: HTTP Error 401: Unauthorized",
-    "odds soccer_conmebol_copa_sudamericana: HTTP Error 401: Unauthorized",
-    "odds soccer_brazil_campeonato: HTTP Error 401: Unauthorized",
-    "odds soccer_argentina_primera_division: HTTP Error 401: Unauthorized",
-    "odds soccer_usa_mls: HTTP Error 401: Unauthorized",
-    "odds soccer_efl_champ: HTTP Error 401: Unauthorized",
-    "odds soccer_spl: HTTP Error 401: Unauthorized",
+    "bsd: ningún filtro de liga coincidió; se usan todos los eventos del día.",
     "datos_incompletos: faltan fixtures y/o cuotas; no se inventan odds."
   ],
-  "matches": []
+  "matches": [
+    {
+      "id": "odds-657148",
+      "home": "América de Cali",
+      "away": "Once Caldas",
+      "league": null,
+      "country": null,
+      "kickoff": "2026-12-16T00:30:00+00:00",
+      "kickoff_chile": "2026-12-15T21:30:00-03:00",
+      "status": "NS",
+      "odds": {
+        "h2h": {
+          "home": 1.87,
+          "draw": 3.19,
+          "away": 4.05
+        },
+        "totals": {
+          "Over:2.5": 2.0,
+          "Under:2.5": 1.71
+        },
+        "btts": {
+          "yes": 1.81,
+          "no": 1.86
+        },
+        "spreads": {}
+      },
+      "bsd_event_id": 657148,
+      "odds_event_id": 657148
+    },
+    {
+      "id": "odds-656648",
+      "home": "Real Zaragoza",
+      "away": "FC Barcelona",
+      "league": null,
+      "country": null,
+      "kickoff": "2026-12-15T20:00:00+00:00",
+      "kickoff_chile": "2026-12-15T17:00:00-03:00",
+      "status": "NS",
+      "odds": {
+        "h2h": {
+          "home": 15.16,
+          "draw": 8.88,
+          "away": 1.1
+        },
+        "totals": {
+          "Over:2.5": 1.2,
+          "Under:2.5": 3.88
+        },
+        "btts": {
+          "yes": 1.78,
+          "no": 1.88
+        },
+        "spreads": {}
+      },
+      "bsd_event_id": 656648,
+      "odds_event_id": 656648
+    },
+    {
+      "id": "odds-649358",
+      "home": "Manchester City",
+      "away": "Bradford City",
+      "league": null,
+      "country": null,
+      "kickoff": "2026-12-15T20:00:00+00:00",
+      "kickoff_chile": "2026-12-15T17:00:00-03:00",
+      "status": "NS",
+      "odds": {
+        "h2h": {
+          "home": 1.1,
+          "draw": 10.02,
+          "away": 18.46
+        },
+        "totals": {
+          "Over:2.5": 1.22,
+          "Under:2.5": 3.87
+        },
+        "btts": {
+          "yes": 1.93,
+          "no": 1.78
+        },
+        "spreads": {}
+      },
+      "bsd_event_id": 649358,
+      "odds_event_id": 649358
+    },
+    {
+      "id": "odds-604410",
+      "home": "Bologna",
+      "away": "Palermo",
+      "league": null,
+      "country": null,
+      "kickoff": "2026-12-15T20:00:00+00:00",
+      "kickoff_chile": "2026-12-15T17:00:00-03:00",
+      "status": "NS",
+      "odds": {
+        "h2h": {
+          "home": 1.52,
+          "draw": 4.14,
+          "away": 5.62
+        },
+        "totals": {
+          "Over:2.5": 1.76,
+          "Under:2.5": 1.95
+        },
+        "btts": {
+          "yes": 1.85,
+          "no": 1.84
+        },
+        "spreads": {}
+      },
+      "bsd_event_id": 604410,
+      "odds_event_id": 604410
+    },
+    {
+      "id": "odds-649888",
+      "home": "Peterborough United",
+      "away": "Notts County",
+      "league": null,
+      "country": null,
+      "kickoff": "2026-12-15T19:45:00+00:00",
+      "kickoff_chile": "2026-12-15T16:45:00-03:00",
+      "status": "NS",
+      "odds": {
+        "h2h": {
+          "home": 2.14,
+          "draw": 3.57,
+          "away": 3.0
+        },
+        "totals": {
+          "Over:2.5": 1.77,
+          "Under:2.5": 1.95
+        },
+        "btts": {
+          "yes": 1.65,
+          "no": 2.08
+        },
+        "spreads": {}
+      },
+      "bsd_event_id": 649888,
+      "odds_event_id": 649888
+    },
+    {
+      "id": "odds-649791",
+      "home": "Barrow AFC",
+      "away": "Forest Green Rovers",
+      "league": null,
+      "country": null,
+      "kickoff": "2026-12-15T19:45:00+00:00",
+      "kickoff_chile": "2026-12-15T16:45:00-03:00",
+      "status": "NS",
+      "odds": {
+        "h2h": {
+          "home": 2.01,
+          "draw": 3.54,
+          "away": 3.2
+        },
+        "totals": {
+          "Over:2.5": 1.62,
+          "Under:2.5": 2.16
+        },
+        "btts": {
+          "yes": 1.54,
+          "no": 2.28
+        },
+        "spreads": {}
+      },
+      "bsd_event_id": 649791,
+      "odds_event_id": 649791
+    },
+    {
+      "id": "odds-649366",
+      "home": "Barnsley",
+      "away": "Milton Keynes Dons",
+      "league": null,
+      "country": null,
+      "kickoff": "2026-12-15T19:45:00+00:00",
+      "kickoff_chile": "2026-12-15T16:45:00-03:00",
+      "status": "NS",
+      "odds": {
+        "h2h": {
+          "home": 2.62,
+          "draw": 3.65,
+          "away": 2.34
+        },
+        "totals": {
+          "Over:2.5": 1.47,
+          "Under:2.5": 2.48
+        },
+        "btts": {
+          "yes": 1.41,
+          "no": 2.65
+        },
+        "spreads": {}
+      },
+      "bsd_event_id": 649366,
+      "odds_event_id": 649366
+    },
+    {
+      "id": "odds-606188",
+      "home": "Colchester United",
+      "away": "Port Vale",
+      "league": null,
+      "country": null,
+      "kickoff": "2026-12-15T19:45:00+00:00",
+      "kickoff_chile": "2026-12-15T16:45:00-03:00",
+      "status": "NS",
+      "odds": {
+        "h2h": {
+          "home": 2.84,
+          "draw": 3.22,
+          "away": 2.35
+        },
+        "totals": {
+          "Over:2.5": 1.96,
+          "Under:2.5": 1.76
+        },
+        "btts": {
+          "yes": 1.75,
+          "no": 1.94
+        },
+        "spreads": {}
+      },
+      "bsd_event_id": 606188,
+      "odds_event_id": 606188
+    },
+    {
+      "id": "odds-604471",
+      "home": "Doncaster Rovers",
+      "away": "Oxford United",
+      "league": null,
+      "country": null,
+      "kickoff": "2026-12-15T19:45:00+00:00",
+      "kickoff_chile": "2026-12-15T16:45:00-03:00",
+      "status": "NS",
+      "odds": {
+        "h2h": {
+          "home": 2.84,
+          "draw": 3.55,
+          "away": 2.23
+        },
+        "totals": {
+          "Over:2.5": 1.61,
+          "Under:2.5": 2.16
+        },
+        "btts": {
+          "yes": 1.51,
+          "no": 2.33
+        },
+        "spreads": {}
+      },
+      "bsd_event_id": 604471,
+      "odds_event_id": 604471
+    },
+    {
+      "id": "odds-654227",
+      "home": "Al-Ahli",
+      "away": "Al-Ettifaq",
+      "league": null,
+      "country": null,
+      "kickoff": "2026-12-15T17:30:00+00:00",
+      "kickoff_chile": "2026-12-15T14:30:00-03:00",
+      "status": "NS",
+      "odds": {
+        "h2h": {
+          "home": 1.28,
+          "draw": 5.51,
+          "away": 7.75
+        },
+        "totals": {
+          "Over:2.5": 1.36,
+          "Under:2.5": 2.82
+        },
+        "btts": {
+          "yes": 1.66,
+          "no": 2.06
+        },
+        "spreads": {}
+      },
+      "bsd_event_id": 654227,
+      "odds_event_id": 654227
+    },
+    {
+      "id": "odds-654226",
+      "home": "Al-Hazem",
+      "away": "Al-Qadsiah",
+      "league": null,
+      "country": null,
+      "kickoff": "2026-12-15T14:50:00+00:00",
+      "kickoff_chile": "2026-12-15T11:50:00-03:00",
+      "status": "NS",
+      "odds": {
+        "h2h": {
+          "home": 6.7,
+          "draw": 5.26,
+          "away": 1.33
+        },
+        "totals": {
+          "Over:2.5": 1.39,
+          "Under:2.5": 2.72
+        },
+        "btts": {
+          "yes": 1.62,
+          "no": 2.12
+        },
+        "spreads": {}
+      },
+      "bsd_event_id": 654226,
+      "odds_event_id": 654226
+    },
+    {
+      "id": "odds-607445",
+      "home": "Adelaide United",
+      "away": "Brisbane Roar",
+      "league": null,
+      "country": null,
+      "kickoff": "2026-12-15T08:30:00+00:00",
+      "kickoff_chile": "2026-12-15T05:30:00-03:00",
+      "status": "NS",
+      "odds": {
+        "h2h": {
+          "home": 2.11,
+          "draw": 3.7,
+          "away": 2.97
+        },
+        "totals": {
+          "Over:2.5": 1.5,
+          "Under:2.5": 2.37
+        },
+        "btts": {
+          "yes": 1.45,
+          "no": 2.53
+        },
+        "spreads": {}
+      },
+      "bsd_event_id": 607445,
+      "odds_event_id": 607445
+    }
+  ]
 }

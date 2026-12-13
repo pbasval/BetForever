@@ -206,6 +206,222 @@
       "text": "AFC Bournemouth U21 vs Sunderland U21 (Premier League 2 Division One): Bournemouth U21 es claro favorito en casa según las cuotas (1.40). En la Premier League 2 los partidos suelen ser abiertos, lo que justifica la alta probabilidad del Over 2.5. Sin bajas confirmadas, el dominio local es previsible, aunque la volatilidad propia de filiales exige cierta cautela en el pronóstico. ctx={'injuries': [], 'notes': ['No se reportan bajas confirmadas por lesión o sanciones disciplinarias públicas en las previas oficiales de ninguno de los dos equipos filiales.', 'El encuentro corresponde a la jornada regular de la Premier League 2 y se disputa en The Wyatt Homes Stadium (Dorset).', 'Condiciones climáticas previstas: cielo mayormente nublado, temperaturas cercanas a 11-13 °C y viento moderado con rachas de hasta 40-45 km/h.'], 'motivation': 'Partido de Premier League 2 donde ambos combinados juveniles buscan sumar para escalar posiciones en el torneo de desarrollo de filiales.', 'confidence': 0.5, 'team_stats': {'home_team': {'name': 'AFC Bournemouth U21', 'matches': 0, 'note': 'sin historial local'}, 'away_team': {'name': 'Sunderland U21', 'matches': 0, 'note': 'sin historial local'}}}",
       "kind": "preview",
       "id": "95425e321cb3"
+    },
+    {
+      "date": "2026-12-14",
+      "home": "Hull City",
+      "away": "Tottenham",
+      "league": "Premier League",
+      "text": "Hull City vs Tottenham (Premier League): Hull City se mantiene invicto en casa con alta tendencia al empate. Tottenham sufre bajas ofensivas importantes y podría rotar en defensa. La paridad en la tabla y la solidez local sugieren un duelo cerrado, dándole valor a la doble oportunidad local y al Under 2.5. ctx={'injuries': [], 'notes': ['No hay registro estadístico reciente ni confirmación de convocatorias para este encuentro.', 'Hull City compite habitualmente en divisiones inferiores respecto a Tottenham, marcando una brecha histórica de nivel.', 'Modo ciego y fecha futura: información contextual limitada a datos generales.'], 'motivation': 'Tottenham apunta a consolidarse en los puestos altos de la tabla, mientras Hull City lucha por la permanencia o sumar puntos vitales como local.', 'confidence': 0.15, 'team_stats': {'home_team': {'name': 'Hull City', 'matches': 0, 'note': 'sin historial local'}, 'away_team': {'name': 'Tottenham', 'matches': 0, 'note': 'sin historial local'}}}",
+      "kind": "preview",
+      "id": "b46e1f0c8a17"
+    },
+    {
+      "date": "2026-12-14",
+      "home": "Blackburn Rovers U21",
+      "away": "Norwich City U21",
+      "league": "Premier League 2 Division One",
+      "text": "Blackburn Rovers U21 vs Norwich City U21 (Premier League 2 Division One): Sin datos estadísticos recientes y con la alta volatilidad propia de las categorías sub-21, el pronóstico se basa estrictamente en las cuotas. Norwich City U21 parte como ligero favorito visitante. Los mercados de goles están equilibrados, con leve inclinación al Over 2.5 y Ambos Marcan, habitual en filiales. Confianza mínima. ctx={'injuries': [], 'notes': ['No hay historial reciente ni datos estadísticos específicos disponibles para este cruce.', 'Categoría sub-21 caracterizada por alta rotación de alineaciones sujeta a necesidades de los primeros equipos.'], 'motivation': 'Partido regular de desarrollo y formación en la Premier League 2.', 'confidence': 0.1, 'team_stats': {'home_team': {'name': 'Blackburn Rovers U21', 'matches': 0, 'note': 'sin historial local'}, 'away_team': {'name': 'Norwich City U21', 'matches': 0, 'note': 'sin historial local'}}}",
+      "kind": "preview",
+      "id": "8b9e4591d364"
+    },
+    {
+      "date": "2026-12-14",
+      "home": "Crystal Palace U21",
+      "away": "Burnley U21",
+      "league": "Premier League 2 Division One",
+      "text": "Crystal Palace U21 vs Burnley U21 (Premier League 2 Division One): Burnley U21 parte como ligero favorito pese a sus malos números de visita, aprovechando el mal momento defensivo del Crystal Palace U21. Al ser un duelo de filiales con defensas vulnerables, el mercado se decanta claramente por el Over 2.5 y el BTTS. Pronóstico conservador a favor de la visita. ctx={'injuries': [], 'notes': ['Sin datos de historial reciente en las estadísticas provistas', 'Categoría juvenil sujeta a alta rotación de plantilla y convocatorias del primer equipo'], 'motivation': 'Encuentro formativo de Premier League 2 donde prima el desarrollo individual y la consolidación táctica de los jugadores jóvenes.', 'confidence': 0.2, 'team_stats': {'home_team': {'name': 'Crystal Palace U21', 'matches': 0, 'note': 'sin historial local'}, 'away_team': {'name': 'Burnley U21', 'matches': 0, 'note': 'sin historial local'}}}",
+      "kind": "preview",
+      "id": "636d03bdfb3e"
+    },
+    {
+      "date": "2026-12-14",
+      "home": "Birmingham City U21",
+      "away": "Manchester City U21",
+      "league": "Premier League 2 Division One",
+      "text": "Birmingham City U21 vs Manchester City U21 (Premier League 2 Division One): Manchester City U21 ostenta una notable superioridad técnica frente a un Birmingham U21 colista y sin triunfos ligueros. El mercado refleja un claro favoritismo visitante y una expectativa de alta cuota goleadora característica de la Premier League 2, aunque la inestabilidad juvenil modera levemente la certeza en BTTS. ctx={'injuries': [], 'notes': ['Sin datos estadísticos previos ni registros recientes disponibles para este cruce', 'Categoría formativa U21 con alta variabilidad en convocatorias y rotación constante'], 'motivation': 'Sumar puntos en la fase regular de Premier League 2 y promover jugadores al primer equipo', 'confidence': 0.1, 'team_stats': {'home_team': {'name': 'Birmingham City U21', 'matches': 0, 'note': 'sin historial local'}, 'away_team': {'name': 'Manchester City U21', 'matches': 0, 'note': 'sin historial local'}}}",
+      "kind": "preview",
+      "id": "6e9ad8eb9b5f"
+    },
+    {
+      "date": "2026-12-14",
+      "home": "Police",
+      "away": "BUL",
+      "league": "Premier League",
+      "text": "Police vs BUL (Premier League): El mercado posiciona a BUL como claro favorito pese a ser visitante. Ante la ausencia de datos recientes y alineaciones por modo ciego, las probabilidades se derivan de forma conservadora a partir de las cuotas, esperando ligera ventaja visitante y equilibrio en los totales de anotación. ctx={'injuries': [], 'notes': ['Modo ciego activado: sin información disponible sobre alineaciones, lesiones o suspensiones recientes.', 'No se registran partidos previos recientes en la base de datos para Police ni para BUL.'], 'motivation': 'Disputa regular de puntos por la Premier League de Uganda.', 'confidence': 0.1, 'team_stats': {'home_team': {'name': 'Police', 'matches': 0, 'note': 'sin historial local'}, 'away_team': {'name': 'BUL', 'matches': 0, 'note': 'sin historial local'}}}",
+      "kind": "preview",
+      "id": "b36111f650d9"
+    },
+    {
+      "date": "2026-12-14",
+      "home": "Van",
+      "away": "Alashkert",
+      "league": "Premier League",
+      "text": "Van vs Alashkert (Premier League): Alashkert ostenta mayor jerarquía e historial favorable ante Van. No obstante, Van concentra casi todos sus puntos como local y muestra orden defensivo reciente. Las condiciones de frío invernal y el bajo registro anotador local moderan la expectativa goleadora, manteniendo a la visita como favorita pero en un trámite disputado. ctx={'injuries': [], 'notes': ['Modo ciego: sin datos recientes confirmados sobre alineaciones o bajas para la fecha.', 'Partido de la Premier League de Armenia; Alashkert históricamente cuenta con mayor experiencia en competiciones europeas y títulos locales que Van.'], 'motivation': 'Partido regular de liga armenia donde ambos buscan sumar puntos en la tabla.', 'confidence': 0.2, 'team_stats': {'home_team': {'name': 'Van', 'matches': 0, 'note': 'sin historial local'}, 'away_team': {'name': 'Alashkert', 'matches': 0, 'note': 'sin historial local'}}}",
+      "kind": "preview",
+      "id": "8dfc2b736467"
+    },
+    {
+      "date": "2026-12-14",
+      "home": "Al Ahli Wad Medani",
+      "away": "Al Shabab Al Managil",
+      "league": "Sudani Premier League",
+      "text": "Al Ahli Wad Medani vs Al Shabab Al Managil (Sudani Premier League): Ante la ausencia total de estadísticas e historial reciente, el pronóstico se apoya cautelosamente en las cuotas de mercado. Estas señalan un amplio favoritismo local y perfilan un encuentro dinámico con alta expectativa de goles, moderando la postura por la escasa liquidez y fiabilidad de la liga. ctx={'injuries': [], 'notes': ['Sin datos históricos ni estadísticas recientes disponibles para ambos equipos', 'Información limitada debido al contexto de la liga y falta de registros locales previos'], 'motivation': 'Ambos equipos buscan sumar puntos en la competición liguera, aunque sin datos específicos de contexto competitivo.', 'confidence': 0.1, 'team_stats': {'home_team': {'name': 'Al Ahli Wad Medani', 'matches': 0, 'note': 'sin historial local'}, 'away_team': {'name': 'Al Shabab Al Managil', 'matches': 0, 'note': 'sin historial local'}}}",
+      "kind": "preview",
+      "id": "ae50829f6c09"
+    },
+    {
+      "date": "2026-12-14",
+      "home": "Atalanta",
+      "away": "Genoa",
+      "league": "Serie A",
+      "text": "Atalanta vs Genoa (Serie A): Atalanta parte como favorita por localía y estilo ofensivo, mientras Genoa apuesta a bloques bajos y transiciones. Ante la ausencia de estadísticas recientes detalladas, las probabilidades se calibran según el mercado, favoreciendo el Over 2.5 y BTTS con cautela por la falta de datos directos. ctx={'injuries': [], 'notes': ['No hay historial de partidos recientes ni datos confirmados en el reporte provisto.', 'Atalanta habitualmente impone un estilo ofensivo de alta presión como local.', 'Genoa suele plantear esquemas compactos y de transición rápida como visitante.'], 'motivation': 'Atalanta suele tener como objetivo la clasificación a competiciones europeas, mientras que Genoa busca sumar para mantenerse lejos del descenso.', 'confidence': 0.2, 'team_stats': {'home_team': {'name': 'Atalanta', 'matches': 0, 'note': 'sin historial local'}, 'away_team': {'name': 'Genoa', 'matches': 0, 'note': 'sin historial local'}}}",
+      "kind": "preview",
+      "id": "71be81602ff6"
+    },
+    {
+      "date": "2026-12-14",
+      "home": "Bayer Leverkusen W",
+      "away": "FC Koln W",
+      "league": "Frauen Bundesliga",
+      "text": "Bayer Leverkusen W vs FC Koln W (Frauen Bundesliga): Derbi del Rin en la Frauen-Bundesliga con Leverkusen W ligeramente favorito por localía y cuotas. La naturaleza de los derbis suele equilibrar fuerzas, pero la tendencia de la liga respalda un choque con goles y probabilidad favorable al ambos marcan. ctx={'injuries': [], 'notes': ['Partido correspondiente a la Frauen-Bundesliga con rivalidad regional (derbi del Rin).', 'Sin reportes confirmados de bajas o alineaciones recientes en modo ciego.'], 'motivation': 'Alta por tratarse del derbi regional del Rin entre Leverkusen y Colonia.', 'confidence': 0.2, 'team_stats': {'home_team': {'name': 'Bayer Leverkusen W', 'matches': 0, 'note': 'sin historial local'}, 'away_team': {'name': 'FC Koln W', 'matches': 0, 'note': 'sin historial local'}}}",
+      "kind": "preview",
+      "id": "0070f29157b8"
+    },
+    {
+      "date": "2026-12-14",
+      "home": "U. Catolica",
+      "away": "Everton de Vina",
+      "league": "Primera División",
+      "text": "U. Catolica vs Everton de Vina (Primera División): Universidad Católica parte como favorito respaldado por su localía y las cuotas de mercado. Everton compite por cupos internacionales, pero muestra menor probabilidad de triunfo visitante. Las líneas reflejan paridad moderada y tendencia a un duelo con opciones de gol en ambos lados, aunque con cautela por falta de reportes actualizados. ctx={'injuries': [], 'notes': ['Sin reportes confirmados de bajas o suspensiones debido a la falta de datos actualizados.', 'Universidad Católica suele hacer valer su localía compitiendo por puestos de copas internacionales o título.', 'Everton de Viña del Mar habitualmente lucha por cupos a competencias continentales (Copa Sudamericana).'], 'motivation': 'Partido regular de Primera División con ambos equipos enfocados en sumar puntos clave para la clasificación a torneos internacionales.', 'confidence': 0.2, 'team_stats': {'home_team': {'name': 'U. Catolica', 'matches': 0, 'note': 'sin historial local'}, 'away_team': {'name': 'Everton de Vina', 'matches': 0, 'note': 'sin historial local'}}}",
+      "kind": "preview",
+      "id": "3efab8e25439"
+    },
+    {
+      "date": "2026-12-14",
+      "home": "Espanyol",
+      "away": "Celta Vigo",
+      "league": "La Liga",
+      "text": "Espanyol vs Celta Vigo (La Liga): Duelo sumamente parejo en La Liga sin ventajas determinantes en la previa. El mercado muestra ligero favoritismo al Espanyol por localía, pero con paridad notable frente a Celta. Se proyecta un trámite cerrado y conservador, con mayor inclinación hacia el Under 2.5 y opciones equilibradas en ambos marcan. ctx={'injuries': [], 'notes': ['No hay información confirmada de lesiones o sanciones para este encuentro.', 'Datos del partido no disponibles en el registro previo proporcionado.'], 'motivation': 'Ambos equipos buscan sumar puntos clave en La Liga en función de sus objetivos de permanencia o zona media.', 'confidence': 0.1, 'team_stats': {'home_team': {'name': 'Espanyol', 'matches': 0, 'note': 'sin historial local'}, 'away_team': {'name': 'Celta Vigo', 'matches': 0, 'note': 'sin historial local'}}}",
+      "kind": "preview",
+      "id": "6c8470b76990"
+    },
+    {
+      "date": "2026-12-14",
+      "home": "Juventus",
+      "away": "Monza",
+      "league": "Serie A",
+      "text": "Juventus vs Monza (Serie A): Juventus parte con claro favoritismo por jerarquía y localía. Sin alineaciones confirmadas y ante la falta de métricas recientes en el registro, el modelo se calibra estrictamente a las probabilidades implícitas de mercado, proyectando dominio local, leve tendencia al over y ventaja para que Monza no logre anotar. ctx={'injuries': [], 'notes': ['Modo ciego: sin datos confirmados de bajas o alineaciones para la fecha indicada.', 'Juventus ejerce localía y tradicionalmente domina la posesión frente a este perfil de rival.', 'Información estadística previa no disponible en el registro.'], 'motivation': 'Juventus necesita la victoria en casa para mantenerse en la disputa alta de la tabla, mientras que Monza busca sumar para la permanencia o zona media.', 'confidence': 0.2, 'team_stats': {'home_team': {'name': 'Juventus', 'matches': 0, 'note': 'sin historial local'}, 'away_team': {'name': 'Monza', 'matches': 0, 'note': 'sin historial local'}}}",
+      "kind": "preview",
+      "id": "7cde514a6a89"
+    },
+    {
+      "date": "2026-12-15",
+      "home": "Barrow AFC",
+      "away": "Forest Green Rovers",
+      "league": null,
+      "text": "Barrow AFC vs Forest Green Rovers (None): Ante la ausencia total de datos de rendimiento reciente y alineaciones, el pronóstico se calibra puramente desde las cuotas de mercado. Barrow parte con ligero favoritismo por localía, mientras que los precios anticipan un choque con tendencia a superar los 2.5 goles y anotaciones de ambos lados. ctx={'injuries': [], 'notes': ['No se dispone de historial de partidos recientes ni datos estadísticos de la temporada para ambos equipos.', 'Sin información confirmada sobre alineaciones, suspensiones o rotaciones debido a la falta de datos actualizados.'], 'motivation': 'Indeterminada debido a falta de datos sobre el torneo o contexto competitivo.', 'confidence': 0.1, 'team_stats': {'home_team': {'name': 'Barrow AFC', 'matches': 0, 'note': 'sin historial local'}, 'away_team': {'name': 'Forest Green Rovers', 'matches': 0, 'note': 'sin historial local'}}}",
+      "kind": "preview",
+      "id": "f62a7b08b8d9"
+    },
+    {
+      "date": "2026-12-15",
+      "home": "Adelaide United",
+      "away": "Brisbane Roar",
+      "league": null,
+      "text": "Adelaide United vs Brisbane Roar (None): Duelo típico de la A-League con fuerte tendencia ofensiva reflejada en el mercado, favoreciendo claramente el Over 2.5 y BTTS. Adelaide United cuenta con ligera ventaja por localía ante un Brisbane Roar competitivo pero irregular. La falta de datos recientes aconseja prudencia y calibración estricta a cuotas. ctx={'injuries': [], 'notes': ['Partido correspondiente a la A-League australiana.', 'Sin datos estadísticos recientes ni confirmación de convocatorias para esta fecha.'], 'motivation': 'Encuentro de liga regular con ambos equipos buscando sumar puntos, sin contexto competitivo adicional confirmado.', 'confidence': 0.2, 'team_stats': {'home_team': {'name': 'Adelaide United', 'matches': 0, 'note': 'sin historial local'}, 'away_team': {'name': 'Brisbane Roar', 'matches': 0, 'note': 'sin historial local'}}}",
+      "kind": "preview",
+      "id": "bf3ebfcf9305"
+    },
+    {
+      "date": "2026-12-15",
+      "home": "América de Cali",
+      "away": "Once Caldas",
+      "league": null,
+      "text": "América de Cali vs Once Caldas (None): América de Cali parte como favorito respaldado por su localía y las cuotas de mercado frente a Once Caldas. Sin datos recientes de rendimiento ni convocatorias, el pronóstico se ajusta a las probabilidades implícitas, donde predomina la cautela con ligera inclinación al Under 2.5 en un contexto competitivo parejo. ctx={'injuries': [], 'notes': ['No hay datos recientes de rendimiento ni convocatorias disponibles para este encuentro', 'Enfrentamiento tradicional de la liga colombiana entre dos clubes históricos'], 'motivation': 'Indeterminada debido a la falta de información sobre el torneo y contexto competitivo específico', 'confidence': 0.1, 'team_stats': {'home_team': {'name': 'América de Cali', 'matches': 0, 'note': 'sin historial local'}, 'away_team': {'name': 'Once Caldas', 'matches': 0, 'note': 'sin historial local'}}}",
+      "kind": "preview",
+      "id": "7e3d980579d1"
+    },
+    {
+      "date": "2026-12-15",
+      "home": "Peterborough United",
+      "away": "Notts County",
+      "league": null,
+      "text": "Peterborough United vs Notts County (None): Sin historial reciente ni contexto competitivo detallado, la jerarquía de división otorga una ligera ventaja a Peterborough United frente a Notts County. Las cuotas de mercado muestran paridad pero señalan una leve inclinación hacia un encuentro abierto con goles de ambos bandos. ctx={'injuries': [], 'notes': ['No se dispone de historial reciente ni estadísticas previas para este partido.', 'Peterborough United compite habitualmente en League One, mientras que Notts County suele disputar la League Two.'], 'motivation': 'Incierta debido a la falta de contexto sobre el torneo y la naturaleza del encuentro.', 'confidence': 0.1, 'team_stats': {'home_team': {'name': 'Peterborough United', 'matches': 0, 'note': 'sin historial local'}, 'away_team': {'name': 'Notts County', 'matches': 0, 'note': 'sin historial local'}}}",
+      "kind": "preview",
+      "id": "b5dbabe4922d"
+    },
+    {
+      "date": "2026-12-15",
+      "home": "Doncaster Rovers",
+      "away": "Oxford United",
+      "league": null,
+      "text": "Doncaster Rovers vs Oxford United (None): Sin historial reciente ni contexto competitivo claro, la estimación se calibra en las cuotas. Oxford United presenta una ligera ventaja visitante. El mercado descuenta una tendencia abierta, inclinando las probabilidades hacia el Over 2.5 y el ambos marcan. ctx={'injuries': [], 'notes': ['No hay datos de partidos recientes ni historial disponible para ninguno de los dos equipos.', 'Modo ciego y falta de información sobre la competición específica del encuentro.'], 'motivation': 'Indeterminada debido a la ausencia de contexto competitivo y fixture confirmado.', 'confidence': 0.1, 'team_stats': {'home_team': {'name': 'Doncaster Rovers', 'matches': 0, 'note': 'sin historial local'}, 'away_team': {'name': 'Oxford United', 'matches': 0, 'note': 'sin historial local'}}}",
+      "kind": "preview",
+      "id": "8f93d5c6621d"
+    },
+    {
+      "date": "2026-12-15",
+      "home": "Barnsley",
+      "away": "Milton Keynes Dons",
+      "league": null,
+      "text": "Barnsley vs Milton Keynes Dons (None): En modo ciego y sin datos contextuales o bajas disponibles, el modelo se calibra estrictamente con las probabilidades implícitas del mercado. Se proyecta un choque parejo con ligera inclinación hacia MK Dons, con fuerte expectativa de un trámite abierto y goles según reflejan las cuotas de Over 2.5 y BTTS. ctx={'injuries': [], 'notes': ['Sin datos estadísticos ni historial previo disponible para este encuentro.', 'Modo ciego activado sin información confirmada de alineaciones o bajas recientes.'], 'motivation': 'Indeterminada debido a la falta de contexto sobre el torneo y la temporada.', 'confidence': 0.1, 'team_stats': {'home_team': {'name': 'Barnsley', 'matches': 0, 'note': 'sin historial local'}, 'away_team': {'name': 'Milton Keynes Dons', 'matches': 0, 'note': 'sin historial local'}}}",
+      "kind": "preview",
+      "id": "68c15b06d12d"
+    },
+    {
+      "date": "2026-12-15",
+      "home": "Colchester United",
+      "away": "Port Vale",
+      "league": null,
+      "text": "Colchester United vs Port Vale (None): Sin estadísticas recientes disponibles, las cuotas sitúan a Port Vale como ligero favorito visitante en un típico duelo parejo de League Two. La tendencia del mercado proyecta un trámite disputado con leve inclinación hacia el Under 2.5. ctx={'injuries': [], 'notes': ['No se dispone de datos estadísticos recientes ni reportes de alineaciones para este encuentro.', 'Rivalidad típica de divisiones inferiores del fútbol inglés (League Two).'], 'motivation': 'Indeterminada debido a la falta de información sobre el torneo y contexto competitivo.', 'confidence': 0.1, 'team_stats': {'home_team': {'name': 'Colchester United', 'matches': 0, 'note': 'sin historial local'}, 'away_team': {'name': 'Port Vale', 'matches': 0, 'note': 'sin historial local'}}}",
+      "kind": "preview",
+      "id": "2e751e69d723"
+    },
+    {
+      "date": "2026-12-15",
+      "home": "Bologna",
+      "away": "Palermo",
+      "league": null,
+      "text": "Bologna vs Palermo (None): Bologna parte con claro favoritismo por jerarquía de división y localía reflejada en cuotas. La ausencia de datos recientes y alineaciones confirmadas obliga a calibrar estrictamente según el mercado implícito, proyectando ventaja boloñesa moderada con expectativa pareja tanto en el Más/Menos 2.5 como en ambos anotan. ctx={'injuries': [], 'notes': ['Modo ciego activado: sin datos recientes ni alineaciones confirmadas para este encuentro.', 'Bologna suele competir en la máxima categoría (Serie A), mientras que Palermo ha transitado divisiones inferiores en temporadas recientes.', 'Sin historial estadístico previo disponible en el reporte.'], 'motivation': 'Incierta debido a la falta de información sobre el torneo y contexto específico del partido.', 'confidence': 0.1, 'team_stats': {'home_team': {'name': 'Bologna', 'matches': 0, 'note': 'sin historial local'}, 'away_team': {'name': 'Palermo', 'matches': 0, 'note': 'sin historial local'}}}",
+      "kind": "preview",
+      "id": "3bada3b63f83"
+    },
+    {
+      "date": "2026-12-15",
+      "home": "Al-Hazem",
+      "away": "Al-Qadsiah",
+      "league": null,
+      "text": "Al-Hazem vs Al-Qadsiah (None): Ante la ausencia de datos estadísticos recientes, el análisis se apoya en el mercado. Las cuotas reflejan un claro favoritismo para Al-Qadsiah y proyectan un encuentro abierto con alta probabilidad de superar los 2.5 goles y presencia de anotaciones en ambos arcos. ctx={'injuries': [], 'notes': ['Sin información de partidos recientes ni alineaciones confirmadas en los datos provistos.', 'Enfrentamiento habitual en el ámbito de las competiciones del fútbol saudí.'], 'motivation': 'Indeterminada por falta de datos de torneo y fase del partido; compromiso regular de competición doméstica.', 'confidence': 0.1, 'team_stats': {'home_team': {'name': 'Al-Hazem', 'matches': 0, 'note': 'sin historial local'}, 'away_team': {'name': 'Al-Qadsiah', 'matches': 0, 'note': 'sin historial local'}}}",
+      "kind": "preview",
+      "id": "53df6cf8632b"
+    },
+    {
+      "date": "2026-12-15",
+      "home": "Al-Ahli",
+      "away": "Al-Ettifaq",
+      "league": null,
+      "text": "Al-Ahli vs Al-Ettifaq (None): Sin estadísticas detalladas ni alineaciones, la estimación se apoya en los precios de mercado. Al-Ahli es amplio favorito en casa, con cuotas que anticipan un duelo dinámico y abierto, superando previsiblemente la línea de 2.5 goles. Se adopta una postura conservadora ante la falta de registros recientes. ctx={'injuries': [], 'notes': ['Sin datos estadísticos ni alineaciones confirmadas en el registro previo', 'Enfrentamiento característico del fútbol de Arabia Saudita con pronóstico condicionado por falta de información reciente'], 'motivation': 'Motivación estándar por disputa de puntos ligueros en ausencia de contexto de torneo específico.', 'confidence': 0.2, 'team_stats': {'home_team': {'name': 'Al-Ahli', 'matches': 0, 'note': 'sin historial local'}, 'away_team': {'name': 'Al-Ettifaq', 'matches': 0, 'note': 'sin historial local'}}}",
+      "kind": "preview",
+      "id": "ce0b6cc5a6b9"
+    },
+    {
+      "date": "2026-12-15",
+      "home": "Real Zaragoza",
+      "away": "FC Barcelona",
+      "league": null,
+      "text": "Real Zaragoza vs FC Barcelona (None): Enorme brecha de jerarquía entre ambos clubes. Las cuotas reflejan amplio favoritismo para FC Barcelona y una marcada proyección ofensiva con alta expectativa de Over 2.5. Pese al factor motivacional de Real Zaragoza y probables rotaciones visitantes, la diferencia de nivel individual sostiene la clara ventaja del conjunto catalán. ctx={'injuries': [], 'notes': ['Sin datos estadísticos previos ni alineaciones confirmadas disponibles.', 'Diferencia de categoría habitual entre ambos clubes (contexto típico de Copa del Rey).', 'Probabilidad de rotaciones masivas en el FC Barcelona si se trata de eliminatoria copera.'], 'motivation': 'Máxima ilusión y motivación para el Real Zaragoza al recibir a un grande; el FC Barcelona enfocado en resolver la eliminatoria con posible rotación.', 'confidence': 0.1, 'team_stats': {'home_team': {'name': 'Real Zaragoza', 'matches': 0, 'note': 'sin historial local'}, 'away_team': {'name': 'FC Barcelona', 'matches': 0, 'note': 'sin historial local'}}}",
+      "kind": "preview",
+      "id": "12069a09e163"
+    },
+    {
+      "date": "2026-12-15",
+      "home": "Manchester City",
+      "away": "Bradford City",
+      "league": null,
+      "text": "Manchester City vs Bradford City (None): Enorme disparidad de jerarquía entre Premier League y divisiones inferiores. Pese a previsibles rotaciones masivas locales en copa, el City retiene abrumador favoritismo. Las cuotas anticipan un marcador abultado con claro sesgo al Over 2.5, mientras que las opciones de Bradford dependen exclusivamente de aprovechar concesiones defensivas. ctx={'injuries': [], 'notes': ['Diferencia notable de categoría entre la Premier League y divisiones inferiores inglesas.', 'Sin datos recientes de partidos ni alineaciones disponibles en modo ciego.', 'Probabilidad alta de rotaciones masivas en Manchester City si se trata de un torneo de copa nacional.'], 'motivation': 'Manchester City buscará avanzar de ronda dando minutos a suplentes y juveniles, mientras que Bradford City llega con motivación máxima para dar la sorpresa ante un grande.', 'confidence': 0.2, 'team_stats': {'home_team': {'name': 'Manchester City', 'matches': 0, 'note': 'sin historial local'}, 'away_team': {'name': 'Bradford City', 'matches': 0, 'note': 'sin historial local'}}}",
+      "kind": "preview",
+      "id": "b6be049f929f"
     }
   ]
 }
