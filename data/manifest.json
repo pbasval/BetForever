@@ -1,6 +1,10 @@
 {
-  "updated_at": null,
-  "coupons": [],
-  "matches": [],
+  "updated_at": "2026-12-13T17:27:06.052328-03:00",
+  "coupons": [
+    "2026-12-13"
+  ],
+  "matches": [
+    "2026-12-13"
+  ],
   "usage": true
 }

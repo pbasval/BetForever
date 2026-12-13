@@ -1,5 +1,196 @@
 {
-  "by_day": {},
-  "by_month": {},
-  "calls": []
+  "by_day": {
+    "2026-12-13": {
+      "usd": 0.0,
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "calls": 16
+    }
+  },
+  "by_month": {
+    "2026-12": {
+      "usd": 0.0,
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "calls": 16
+    }
+  },
+  "calls": [
+    {
+      "ts": "2026-12-13T20:27:03.473007+00:00",
+      "day": "2026-12-13",
+      "model": "gemini-2.0-flash",
+      "node": "context",
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "usd": 0.0,
+      "ok": false,
+      "error": "404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.0-flash is no longer available. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}"
+    },
+    {
+      "ts": "2026-12-13T20:27:03.700275+00:00",
+      "day": "2026-12-13",
+      "model": "gemini-2.5-pro",
+      "node": "forecast",
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "usd": 0.0,
+      "ok": false,
+      "error": "404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-pro is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}"
+    },
+    {
+      "ts": "2026-12-13T20:27:03.831276+00:00",
+      "day": "2026-12-13",
+      "model": "gemini-2.0-flash",
+      "node": "context",
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "usd": 0.0,
+      "ok": false,
+      "error": "404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.0-flash is no longer available. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}"
+    },
+    {
+      "ts": "2026-12-13T20:27:04.084127+00:00",
+      "day": "2026-12-13",
+      "model": "gemini-2.5-pro",
+      "node": "forecast",
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "usd": 0.0,
+      "ok": false,
+      "error": "404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-pro is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}"
+    },
+    {
+      "ts": "2026-12-13T20:27:04.187363+00:00",
+      "day": "2026-12-13",
+      "model": "gemini-2.0-flash",
+      "node": "context",
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "usd": 0.0,
+      "ok": false,
+      "error": "404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.0-flash is no longer available. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}"
+    },
+    {
+      "ts": "2026-12-13T20:27:04.414600+00:00",
+      "day": "2026-12-13",
+      "model": "gemini-2.5-pro",
+      "node": "forecast",
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "usd": 0.0,
+      "ok": false,
+      "error": "404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-pro is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}"
+    },
+    {
+      "ts": "2026-12-13T20:27:04.515192+00:00",
+      "day": "2026-12-13",
+      "model": "gemini-2.0-flash",
+      "node": "context",
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "usd": 0.0,
+      "ok": false,
+      "error": "404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.0-flash is no longer available. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}"
+    },
+    {
+      "ts": "2026-12-13T20:27:04.721998+00:00",
+      "day": "2026-12-13",
+      "model": "gemini-2.5-pro",
+      "node": "forecast",
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "usd": 0.0,
+      "ok": false,
+      "error": "404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-pro is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}"
+    },
+    {
+      "ts": "2026-12-13T20:27:04.836759+00:00",
+      "day": "2026-12-13",
+      "model": "gemini-2.0-flash",
+      "node": "context",
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "usd": 0.0,
+      "ok": false,
+      "error": "404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.0-flash is no longer available. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}"
+    },
+    {
+      "ts": "2026-12-13T20:27:05.038728+00:00",
+      "day": "2026-12-13",
+      "model": "gemini-2.5-pro",
+      "node": "forecast",
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "usd": 0.0,
+      "ok": false,
+      "error": "404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-pro is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}"
+    },
+    {
+      "ts": "2026-12-13T20:27:05.141752+00:00",
+      "day": "2026-12-13",
+      "model": "gemini-2.0-flash",
+      "node": "context",
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "usd": 0.0,
+      "ok": false,
+      "error": "404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.0-flash is no longer available. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}"
+    },
+    {
+      "ts": "2026-12-13T20:27:05.349195+00:00",
+      "day": "2026-12-13",
+      "model": "gemini-2.5-pro",
+      "node": "forecast",
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "usd": 0.0,
+      "ok": false,
+      "error": "404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-pro is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}"
+    },
+    {
+      "ts": "2026-12-13T20:27:05.474325+00:00",
+      "day": "2026-12-13",
+      "model": "gemini-2.0-flash",
+      "node": "context",
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "usd": 0.0,
+      "ok": false,
+      "error": "404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.0-flash is no longer available. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}"
+    },
+    {
+      "ts": "2026-12-13T20:27:05.701861+00:00",
+      "day": "2026-12-13",
+      "model": "gemini-2.5-pro",
+      "node": "forecast",
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "usd": 0.0,
+      "ok": false,
+      "error": "404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-pro is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}"
+    },
+    {
+      "ts": "2026-12-13T20:27:05.815011+00:00",
+      "day": "2026-12-13",
+      "model": "gemini-2.0-flash",
+      "node": "context",
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "usd": 0.0,
+      "ok": false,
+      "error": "404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.0-flash is no longer available. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}"
+    },
+    {
+      "ts": "2026-12-13T20:27:06.051287+00:00",
+      "day": "2026-12-13",
+      "model": "gemini-2.5-pro",
+      "node": "forecast",
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "usd": 0.0,
+      "ok": false,
+      "error": "404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-pro is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).', 'status': 'NOT_FOUND'}}"
+    }
+  ]
 }
