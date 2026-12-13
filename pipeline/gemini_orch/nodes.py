@@ -73,7 +73,6 @@ def forecast_match(
     playbook: dict[str, Any],
     use_pro: bool,
 ) -> dict[str, Any]:
-    model = PRO_MODEL if use_pro else DEFAULT_MODEL
     user = json.dumps(
         {
             "match": {
@@ -89,8 +88,10 @@ def forecast_match(
         },
         ensure_ascii=False,
     )
-    return generate(
-        model=model,
+    # Pro 3.1 for top leagues; free-tier often has quota 0 → fallback to Flash 3.8.
+    preferred = PRO_MODEL if use_pro else DEFAULT_MODEL
+    result = generate(
+        model=preferred,
         node="forecast",
         system=FORECAST_SYSTEM,
         user=user,
@@ -99,6 +100,18 @@ def forecast_match(
         google_search=False,
         json_mode=True,
     )
+    if not result.get("ok") and preferred != DEFAULT_MODEL and _quota_or_not_found(result.get("error")):
+        result = generate(
+            model=DEFAULT_MODEL,
+            node="forecast",
+            system=FORECAST_SYSTEM,
+            user=user,
+            temperature=0.3,
+            top_p=0.9,
+            google_search=False,
+            json_mode=True,
+        )
+    return result
 
 
 def review_pick(pick: dict[str, Any], result: dict[str, Any]) -> dict[str, Any]:
@@ -116,7 +129,7 @@ def review_pick(pick: dict[str, Any], result: dict[str, Any]) -> dict[str, Any]:
 
 def weekly_playbook(metrics: dict[str, Any], lessons: list[str]) -> dict[str, Any]:
     user = json.dumps({"metrics": metrics, "lessons": lessons[-40:]}, ensure_ascii=False)
-    return generate(
+    result = generate(
         model=PRO_MODEL,
         node="weekly_playbook",
         system=WEEKLY_SYSTEM,
@@ -125,3 +138,19 @@ def weekly_playbook(metrics: dict[str, Any], lessons: list[str]) -> dict[str, An
         top_p=0.9,
         json_mode=True,
     )
+    if not result.get("ok") and _quota_or_not_found(result.get("error")):
+        result = generate(
+            model=DEFAULT_MODEL,
+            node="weekly_playbook",
+            system=WEEKLY_SYSTEM,
+            user=user,
+            temperature=0.2,
+            top_p=0.9,
+            json_mode=True,
+        )
+    return result
+
+
+def _quota_or_not_found(error: str | None) -> bool:
+    text = (error or "").lower()
+    return any(x in text for x in ("429", "resource_exhausted", "404", "not_found", "quota"))
