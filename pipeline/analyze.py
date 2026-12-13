@@ -14,7 +14,7 @@ from pipeline.manifest import refresh_manifest
 from pipeline.paths import CALIBRATION, COUPONS, LEDGER, MATCHES, PLAYBOOK
 from pipeline.rag.store import retrieve, upsert_chunks
 from pipeline.screen import screen_candidates
-from pipeline.staking import best_value_pick, evaluate_kill_switch
+from pipeline.staking import best_edge_candidate, best_value_pick, evaluate_kill_switch, select_relaxed_picks
 from pipeline.timeutil import chile_today
 
 
@@ -83,7 +83,9 @@ def run_analyze(day: date | None = None) -> dict[str, Any]:
 
     playbook = read_json(PLAYBOOK, default={"rules": [], "biases": []})
     picks: list[dict[str, Any]] = []
+    near_misses: list[dict[str, Any]] = []
     remaining = float(cfg["bankroll_clp"]) * float(cfg["max_daily_exposure_pct"])
+    daily_cap = remaining
     rag_chunks_to_add: list[dict[str, Any]] = []
     rag_texts: list[str] = []
 
@@ -103,7 +105,8 @@ def run_analyze(day: date | None = None) -> dict[str, Any]:
             continue
         data = fc["data"]
         _normalize_probs(data)
-        pick = best_value_pick(data, match.get("odds") or {}, cfg, remaining)
+        match_odds = match.get("odds") or {}
+        pick = best_value_pick(data, match_odds, cfg, remaining)
         rationale = data.get("rationale")
         text = (
             f"{match.get('home')} vs {match.get('away')} ({match.get('league')}): "
@@ -120,22 +123,29 @@ def run_analyze(day: date | None = None) -> dict[str, Any]:
             }
         )
         rag_texts.append(text)
+        meta = {
+            "match_id": match.get("id"),
+            "home": match.get("home"),
+            "away": match.get("away"),
+            "league": match.get("league"),
+            "kickoff_chile": match.get("kickoff_chile"),
+            "rationale": rationale,
+            "status": "propuesta",
+            "model": fc.get("model"),
+        }
         if not pick:
+            near = best_edge_candidate(data, match_odds)
+            if near is not None:
+                near_misses.append({**near, **meta})
             continue
         remaining -= pick["stake_clp"]
-        picks.append(
-            {
-                **pick,
-                "match_id": match.get("id"),
-                "home": match.get("home"),
-                "away": match.get("away"),
-                "league": match.get("league"),
-                "kickoff_chile": match.get("kickoff_chile"),
-                "rationale": rationale,
-                "status": "propuesta",
-                "model": fc.get("model"),
-            }
-        )
+        picks.append({**pick, **meta})
+
+    if not picks and near_misses:
+        relaxed = select_relaxed_picks(near_misses, cfg, daily_cap, max_n=2)
+        if relaxed:
+            picks.extend(relaxed)
+            warnings.append(f"Cupón rellenado con {len(relaxed)} picks bajo umbral (relaxed).")
 
     if rag_texts and has_api_key() and budget_ok(float(cfg["daily_budget_usd"])):
         try:

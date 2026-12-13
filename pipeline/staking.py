@@ -126,6 +126,44 @@ def extract_market_odds(match_odds: dict[str, Any]) -> list[dict[str, Any]]:
     return unique
 
 
+def _resolve_prob(probs: dict[str, float], market_id: str) -> float | None:
+    p = probs.get(market_id)
+    if p is not None:
+        return float(p)
+    # allow prefix for asian handicap ids
+    for k, v in probs.items():
+        if market_id.startswith(k):
+            return float(v)
+    return None
+
+
+def best_edge_candidate(
+    forecast: dict[str, Any],
+    match_odds: dict[str, Any],
+) -> dict[str, Any] | None:
+    """Best market by raw edge (model_prob - implied), even if below threshold."""
+    probs: dict[str, float] = forecast.get("probs") or {}
+    markets = extract_market_odds(match_odds)
+    best: dict[str, Any] | None = None
+    best_edge = float("-inf")
+    for mkt in markets:
+        p = _resolve_prob(probs, mkt["id"])
+        if p is None:
+            continue
+        implied = implied_prob(mkt["odds"])
+        edge = float(p) - implied
+        if edge > best_edge or best is None:
+            best_edge = edge
+            best = {
+                **mkt,
+                "model_prob": round(float(p), 4),
+                "implied_prob": round(implied, 4),
+                "edge": round(edge, 4),
+                "confidence": forecast.get("confidence"),
+            }
+    return best
+
+
 def best_value_pick(
     forecast: dict[str, Any],
     match_odds: dict[str, Any],
@@ -137,10 +175,7 @@ def best_value_pick(
     best: dict[str, Any] | None = None
     best_edge = cfg["edge_threshold"]
     for mkt in markets:
-        p = probs.get(mkt["id"])
-        if p is None:
-            # allow prefix for asian handicap ids
-            p = next((v for k, v in probs.items() if mkt["id"].startswith(k)), None)
+        p = _resolve_prob(probs, mkt["id"])
         if p is None:
             continue
         implied = implied_prob(mkt["odds"])
@@ -169,6 +204,42 @@ def best_value_pick(
                 "confidence": forecast.get("confidence"),
             }
     return best
+
+
+def select_relaxed_picks(
+    candidates: list[dict[str, Any]],
+    cfg: dict[str, Any],
+    remaining_daily: float,
+    *,
+    max_n: int = 2,
+) -> list[dict[str, Any]]:
+    """Top near-misses by edge when strict value picks are empty.
+
+    Stake uses Kelly; if Kelly yields 0, falls back to min_stake_clp (capped by remaining).
+    """
+    ranked = sorted(candidates, key=lambda c: float(c.get("edge") or 0), reverse=True)
+    out: list[dict[str, Any]] = []
+    remaining = float(remaining_daily)
+    min_stake = int(cfg["min_stake_clp"])
+    for cand in ranked:
+        if len(out) >= max_n or remaining < min_stake:
+            break
+        stake = stake_clp(
+            bankroll=cfg["bankroll_clp"],
+            prob=float(cand["model_prob"]),
+            decimal_odds=float(cand["odds"]),
+            kelly_frac=cfg["kelly_fraction"],
+            max_stake_pct=cfg["max_stake_pct"],
+            min_stake=min_stake,
+            remaining_daily=remaining,
+        )
+        if stake <= 0:
+            stake = min(min_stake, int(math.floor(remaining)))
+        if stake < min_stake:
+            continue
+        remaining -= stake
+        out.append({**cand, "stake_clp": stake, "relaxed": True})
+    return out
 
 
 def evaluate_kill_switch(cfg: dict[str, Any], ledger: dict[str, Any], yield_30d: float | None) -> tuple[bool, str]:

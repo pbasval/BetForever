@@ -1,9 +1,11 @@
 from pipeline.coupon import copy_text
 from pipeline.staking import (
+    best_edge_candidate,
     best_value_pick,
     evaluate_kill_switch,
     implied_prob,
     kelly_fraction,
+    select_relaxed_picks,
     stake_clp,
 )
 
@@ -51,30 +53,106 @@ def test_best_value_pick_skips_without_edge():
         "bankroll_clp": 5000,
         "kelly_fraction": 0.25,
         "max_stake_pct": 0.03,
-        "min_stake_clp": 100,
-        "edge_threshold": 0.04,
+        "min_stake_clp": 50,
+        "edge_threshold": 0.02,
     }
     forecast = {"probs": {"1x2_home": 0.50}, "confidence": 0.5}
     odds = {"h2h": {"home": 2.0, "draw": 3.4, "away": 3.8}}
     assert best_value_pick(forecast, odds, cfg, 400) is None
 
 
-def test_best_value_pick_takes_edge():
+def test_best_value_pick_takes_edge_at_lower_threshold():
     cfg = {
         "bankroll_clp": 5000,
         "kelly_fraction": 0.25,
         "max_stake_pct": 0.03,
-        "min_stake_clp": 100,
-        "edge_threshold": 0.04,
+        "min_stake_clp": 50,
+        "edge_threshold": 0.02,
     }
-    forecast = {"probs": {"1x2_home": 0.58}, "confidence": 0.6}
+    # implied 0.5 → edge 0.03 passes 0.02 but would fail old 0.04
+    forecast = {"probs": {"1x2_home": 0.53}, "confidence": 0.6}
     odds = {"h2h": {"home": 2.0, "draw": 3.4, "away": 3.8}}
     pick = best_value_pick(forecast, odds, cfg, 400)
     assert pick is not None
     assert pick["market"] == "1X2"
     assert pick["selection"] == "Local"
-    assert pick["stake_clp"] >= 100
+    assert pick["stake_clp"] >= 50
+    assert pick["edge"] > 0.02
+
+
+def test_best_value_pick_takes_strong_edge():
+    cfg = {
+        "bankroll_clp": 5000,
+        "kelly_fraction": 0.25,
+        "max_stake_pct": 0.03,
+        "min_stake_clp": 50,
+        "edge_threshold": 0.02,
+    }
+    forecast = {"probs": {"1x2_home": 0.58}, "confidence": 0.6}
+    odds = {"h2h": {"home": 2.0, "draw": 3.4, "away": 3.8}}
+    pick = best_value_pick(forecast, odds, cfg, 400)
+    assert pick is not None
     assert pick["edge"] > 0.04
+
+
+def test_best_edge_candidate_ignores_threshold():
+    # home edge 0.01; away 0.40-1/3.8≈0.137 — picks best raw edge, not threshold
+    forecast = {"probs": {"1x2_home": 0.51, "1x2_away": 0.22}, "confidence": 0.4}
+    odds = {"h2h": {"home": 2.0, "draw": 3.4, "away": 3.8}}
+    near = best_edge_candidate(forecast, odds)
+    assert near is not None
+    assert near["id"] == "1x2_home"
+    assert abs(near["edge"] - 0.01) < 1e-3
+
+
+def test_select_relaxed_picks_top_two_by_edge():
+    cfg = {
+        "bankroll_clp": 5000,
+        "kelly_fraction": 0.25,
+        "max_stake_pct": 0.03,
+        "min_stake_clp": 50,
+    }
+    candidates = [
+        {
+            "id": "1x2_home",
+            "market": "1X2",
+            "selection": "Local",
+            "odds": 2.0,
+            "model_prob": 0.505,
+            "implied_prob": 0.5,
+            "edge": 0.005,
+            "home": "A",
+            "away": "B",
+        },
+        {
+            "id": "1x2_away",
+            "market": "1X2",
+            "selection": "Visita",
+            "odds": 3.0,
+            "model_prob": 0.35,
+            "implied_prob": 1 / 3,
+            "edge": 0.0167,
+            "home": "C",
+            "away": "D",
+        },
+        {
+            "id": "btts_yes",
+            "market": "Ambos marcan",
+            "selection": "Sí",
+            "odds": 1.9,
+            "model_prob": 0.52,
+            "implied_prob": 1 / 1.9,
+            "edge": 0.0,
+            "home": "E",
+            "away": "F",
+        },
+    ]
+    picks = select_relaxed_picks(candidates, cfg, remaining_daily=400, max_n=2)
+    assert len(picks) == 2
+    assert picks[0]["home"] == "C"
+    assert picks[1]["home"] == "A"
+    assert all(p["relaxed"] is True for p in picks)
+    assert all(p["stake_clp"] >= 50 for p in picks)
 
 
 def test_kill_switch_drawdown():
