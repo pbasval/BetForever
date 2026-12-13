@@ -107,6 +107,105 @@
       "text": "RC Lens vs Manchester City (UEFA Champions League): Las cuotas reflejan un claro favoritismo del Manchester City (66%), justificado por su superioridad técnica. La alta probabilidad de más de 2.5 goles (68%) sugiere un partido abierto. La confianza es baja debido a la lejanía del evento (enero 2027) y la falta de información actual sobre plantillas. ctx={'injuries': [], 'notes': ['El partido corresponde a la jornada 7 de la fase de liga de la UEFA Champions League 2026/27 en el Stade Bollaert-Delelis', 'Al estar programado para el 20 de enero de 2027 (a más de un mes de distancia), no existen partes médicos de última hora, alineaciones probables ni reportes meteorológicos fiables disponibles en una ventana de 7-10 días previos'], 'motivation': 'Encuentro de alta exigencia en la penúltima fecha de la fase de liga de Champions League; RC Lens necesita puntuar en casa para mantener vivas sus aspiraciones de playoffs/clasificación, mientras Manchester City buscará consolidar su posición en la tabla alta.', 'confidence': 0.2}",
       "kind": "preview",
       "id": "0a405219ec59"
+    },
+    {
+      "date": "2026-12-14",
+      "home": "Ararat-Armenia",
+      "away": "Ararat",
+      "league": "Premier League",
+      "text": "Ararat-Armenia vs Ararat (Premier League): Aunque Ararat-Armenia domina ampliamente en la tabla, las cuotas favorecen a la visita. Esto responde al desgaste local por su reciente compromiso europeo y probables rotaciones bajo un frío extremo en Ereván. El derbi se perfila equilibrado; las urgencias de Ararat y el cansancio local justifican el ligero favoritismo visitante. ctx={'injuries': [], 'notes': ['Condiciones climáticas de frío intenso en Ereván, con temperaturas cercanas a los 1 °C y cielos nublados para la jornada.', 'Ararat-Armenia llega con poco descanso tras su exigente compromiso europeo disputado el jueves 10 de diciembre, lo que podría obligar a ciertas rotaciones en el once.', 'Marcado desbalance en la tabla: Ararat-Armenia ocupa la 3.ª posición (36 pts) peleando en la zona alta, mientras que Ararat Yerevan se encuentra comprometido en la parte baja (11.ª posición con 12 pts).'], 'motivation': 'Clásico derbi de Ereván: Ararat-Armenia busca los tres puntos para no perder terreno en la lucha por los primeros puestos, mientras Ararat Yerevan necesita sumar con urgencia para alejarse de la zona de descenso.', 'confidence': 0.75, 'team_stats': {'home_team': {'name': 'Arar",
+      "kind": "preview",
+      "id": "30d80079a30f"
+    },
+    {
+      "date": "2026-12-14",
+      "home": "Chelsea U21",
+      "away": "Wolves U21",
+      "league": "Premier League 2 Division One",
+      "text": "Chelsea U21 vs Wolves U21 (Premier League 2 Division One): Chelsea U21 es favorito para recuperar el liderato en PL2, donde mantiene un largo invicto. Wolves U21 también arrastra una sólida racha de 9 juegos sin perder. Las cuotas reflejan paridad pero con ventaja local. Se espera un duelo abierto y con goles, típico de la categoría juvenil. ctx={'injuries': ['Alfie White (Wolves U21): salió con molestias físicas en la primera mitad ante Fleetwood Town (Premier League Cup) y es duda para este encuentro.', 'Chelsea U21 no reporta bajas de gravedad ni suspensiones confirmadas de última hora en su plantilla habitual de PL2.'], 'notes': ['Chelsea U21 busca reponerse tras caer 4-1 frente al primer equipo de MK Dons en el EFL Trophy, manteniendo un invicto en Premier League 2 que se extiende desde agosto.', 'Wolves U21 llega en un sólido momento con una racha de 9 partidos consecutivos sin perder en todas las competiciones tras empatar 2-2 con Fleetwood.', 'El encuentro se disputa en Kingsmeadow (Londres), donde Chelsea U21 es escolta del torneo sólo por diferencia de gol y una victoria lo coloca en la cima.'], 'motivation': 'Muy alta para ambos equipos: Chelsea U21 necesita ganar para r",
+      "kind": "preview",
+      "id": "5dbadedf157d"
+    },
+    {
+      "date": "2026-12-14",
+      "home": "West Bromwich Albion U21",
+      "away": "Brighton U21",
+      "league": "Premier League 2 Division One",
+      "text": "West Bromwich Albion U21 vs Brighton U21 (Premier League 2 Division One): Aunque el mercado favorece a WBA U21, Brighton U21 llega con una racha de 5 victorias y domina ampliamente el historial reciente (4-0 y 4-0). El valor recae en el visitante (X2). Pese a la tendencia goleadora juvenil, el mercado se inclina al Under 2.5, por lo que somos conservadores. ctx={'injuries': [], 'notes': ['West Bromwich Albion U21 llega tras vencer 2-0 a Ipswich Town en la Premier League Cup, pero encajó una dura derrota 6-3 ante Manchester City U21 en su último partido por Premier League 2.', 'Brighton U21 mantiene una racha dominante con 5 victorias consecutivas en todas las competiciones, venciendo recientemente 1-2 a Sheffield United U21 en copa.', 'En los enfrentamientos directos recientes de la categoría, Brighton U21 superó con claridad a los Baggies (victorias 4-0 en agosto de 2025 y 4-0 en agosto de 2024).', 'No se reportan suspensiones oficiales ni bajas por lesión confirmadas en los reportes de las plantillas juveniles.'], 'motivation': 'Es el último partido en casa de 2026 para West Brom U21, que busca trasladar a la liga el impulso ganador de la PL Cup, mientras Brighton U21 apunta a ex",
+      "kind": "preview",
+      "id": "c30425e25338"
+    },
+    {
+      "date": "2026-12-14",
+      "home": "Hull City",
+      "away": "Tottenham",
+      "league": "Premier League",
+      "text": "Hull City vs Tottenham (Premier League): Hull City marcha invicto en casa con alta tendencia al empate. Tottenham es favorito, pero sufre bajas ofensivas y podría rotar a Van de Ven en defensa. La paridad en la tabla y la solidez local sugieren un duelo cerrado, dándole valor al Under 2.5 y a la doble oportunidad local. ctx={'injuries': ['Hull City: Elliot Stroud, Hidemasa Morita, Matt Targett, Tim Iroegbunam y Eliot Matazo son bajas confirmadas; Joe Gelhardt es duda por lesión en el muslo', 'Hull City: Oli McBurnie regresa tras cumplir un partido de suspensión', 'Tottenham: Xavi Simons, Wilson Odobert, Mykhailo Mudryk y Savio continúan de baja', 'Tottenham: Mathys Tel y Destiny Udogie vuelven a estar disponibles tras superar sus molestias físicas'], 'notes': ['Hull City marcha invicto como local en la presente Premier League (2 victorias y 5 empates en el MKM Stadium)', 'El capitán de Tottenham, Micky van de Ven, está a una tarjeta amarilla de la suspensión y Roberto De Zerbi evalúa rotarlo de cara a la visita a Anfield', 'Ambos equipos están separados por un solo punto en la mitad de tabla (Hull City 10.º con 21 pts, Tottenham 11.º con 20 pts)'], 'motivation': 'Duelo directo por ",
+      "kind": "preview",
+      "id": "a0097706e9cc"
+    },
+    {
+      "date": "2026-12-14",
+      "home": "Derby County U21",
+      "away": "Fulham U21",
+      "league": "Premier League 2 Division One",
+      "text": "Derby County U21 vs Fulham U21 (Premier League 2 Division One): Derby County U21 es favorito según las cuotas, pero llega con solo 72 horas de descanso, lo que podría forzar rotaciones. Fulham U21 tuvo una semana completa para preparar el duelo y busca afianzarse en playoffs. Pese al favoritismo local, la fatiga equilibra el partido. Se proyecta un duelo disputado. ctx={'injuries': [], 'notes': ['Derby County U21 llega con solo 72 horas de descanso tras haber jugado el viernes 11 de diciembre por la Premier League Cup (victoria 2-1 ante Brentford U21), lo que podría forzar rotaciones.', 'Fulham U21 contó con casi una semana completa de descanso tras su último compromiso el 8 de diciembre en la Premier League International Cup (empate 3-3 ante Brøndby U21).', 'El encuentro se disputa en Grange Park (Long Eaton) bajo cielo nublado, temperaturas cercanas a 10-12 °C y probabilidad de lloviznas dispersas.', 'No se registran suspensiones ni reportes públicos de bajas médicas de última hora en las academias.'], 'motivation': 'Partido de liga regular (Premier League 2): Fulham U21 busca sumar para afianzarse en puestos de playoffs en la parte alta de la tabla, mientras que Derby County U21",
+      "kind": "preview",
+      "id": "9ffc95af7ffc"
+    },
+    {
+      "date": "2026-12-14",
+      "home": "Birmingham City U21",
+      "away": "Manchester City U21",
+      "league": "Premier League 2 Division One",
+      "text": "Birmingham City U21 vs Manchester City U21 (Premier League 2 Division One): Manchester City U21 parte como favorito ante el colista Birmingham, que aún no conoce la victoria. Aunque los locales urgen sumar, la superioridad técnica visitante justifica su favoritismo. Las ligas juveniles suelen tener alta producción goleadora, respaldando el Over 2.5 y el BTTS, pese a los fuertes vientos pronosticados. ctx={'injuries': [], 'notes': ['Birmingham City U21 marcha 30.º (colista) con 3 puntos (0-3-4) y busca su primera victoria de la temporada en Premier League 2 tras caer 0-3 ante Liverpool U21.', 'Manchester City U21 ocupa el puesto 16 con 9 unidades en 8 presentaciones (4 derrotas), mostrando un rendimiento irregular.', 'El compromiso se disputa en Damson Park.', 'Clima: Condiciones nubladas y templadas para la época en Birmingham (~11-12 °C), con rachas de viento cercanas a los 40 km/h.'], 'motivation': 'Alta urgencia para Birmingham City U21 en salir del fondo de la tabla de Premier League 2, mientras que Manchester City U21 necesita sumar para acercarse a la zona de playoffs.', 'confidence': 0.65, 'team_stats': {'home_team': {'name': 'Birmingham City U21', 'matches': 0, 'note': 'sin",
+      "kind": "preview",
+      "id": "5c9dd011d9e2"
+    },
+    {
+      "date": "2026-12-14",
+      "home": "Van",
+      "away": "Alashkert",
+      "league": "Premier League",
+      "text": "Van vs Alashkert (Premier League): Van depende de su localía pero sufre de falta de gol. Alashkert domina el historial reciente y pelea en la parte alta. El clima gélido y la solidez defensiva mostrada por Van recientemente invitan a un duelo cerrado, de pocos tantos, donde el empate o una victoria ajustada tienen valor. ctx={'injuries': [], 'notes': ['Van ha sumado 10 de sus 12 puntos de la temporada en condición de local en Charentsavan, aunque arrastra déficit ofensivo con 13 goles en 16 jornadas.', 'Van viene de cortar una racha de derrotas al empatar 0-0 como visitante ante Shirak, con destacada labor defensiva del arquero Danila Bokov.', 'Alashkert mantiene una marcada hegemonía reciente sobre Van, incluyendo una victoria 4-0 en el cruce liguero de la primera rueda.', 'Condiciones climáticas de frío invernal riguroso en Charentsavan, con temperaturas entre 0 °C y 3 °C y cielo totalmente cubierto.'], 'motivation': 'Encuentro de Premier League armenia; Van necesita sumar para alejarse de los últimos puestos aprovechando su localía, mientras Alashkert busca los tres puntos para mantenerse en la pelea de la parte alta de la tabla.', 'confidence': 0.65, 'team_stats': {'home_team':",
+      "kind": "preview",
+      "id": "036320a9f7cf"
+    },
+    {
+      "date": "2026-12-14",
+      "home": "Reading U21",
+      "away": "West Ham United U21",
+      "league": "Premier League 2 Division One",
+      "text": "Reading U21 vs West Ham United U21 (Premier League 2 Division One): West Ham U21 llega en buena dinámica y es ligeramente favorito en las cuotas. Al ser un duelo parejo en la Premier League 2 entre equipos con los mismos puntos, se espera un trámite disputado. Las probabilidades apuntan a un partido con goles, tendencia habitual en categorías juveniles. ctx={'injuries': [], 'notes': ['El encuentro se disputa en el Saunders Transport Community Stadium (Farnborough).', 'West Ham U21 llega invicto en sus últimos 3 juegos de Premier League 2 y tras superar 4-1 a Jong Genk en la PL International Cup el 9 de diciembre.', 'Reading U21 viene de igualar 2-2 ante Holmer Green en copa regional (Berks & Bucks Senior Cup); el extremo Torin Ntege es su máximo goleador con 5 tantos.', 'Condiciones climáticas frías y cielo cubierto en Farnborough, con temperaturas cercanas a los 4-5 °C a la hora del partido.', 'No se reportan jugadores suspendidos de relevancia para este cruce.'], 'motivation': 'Alta: duelo directo por la zona media-alta de la tabla, con ambos equipos empatados con 12 puntos (3 victorias, 3 empates y 2 derrotas en 8 fechas) en puestos contiguos (8.º vs 9.º) buscando afianzarse en ",
+      "kind": "preview",
+      "id": "31ba48ecb1dd"
+    },
+    {
+      "date": "2026-12-14",
+      "home": "Hong Kong Rangers U22",
+      "away": "North District U22",
+      "league": "Premier League U22",
+      "text": "Hong Kong Rangers U22 vs North District U22 (Premier League U22): Hong Kong Rangers U22 es claro favorito tras golear 6-1, enfrentando a un North District U22 que viene de recibir seis goles. Las cuotas respaldan un dominio local y un partido abierto. La fragilidad defensiva visitante sugiere goles, justificando el favoritismo del Rangers y la alta probabilidad de superar la línea de 2.5 tantos. ctx={'injuries': [], 'notes': ['Hong Kong Rangers U22 marcha en la 2.ª posición y llega con impulso tras golear 6-1 a Eastern District U22 el 9 de diciembre', 'North District U22 ocupa el 6.º puesto y viene de sufrir una derrota abultada por 1-6 frente a Kitchee U22 en la fecha previa', 'No existen reportes médicos ni listas de bajas oficiales difundidas para el torneo de reservas/U22 de Hong Kong', 'Condiciones climáticas templadas en Hong Kong, con intervalos nubosos y temperaturas entre 18°C y 23°C sin alerta de precipitaciones significativas'], 'motivation': 'Encuentro de Premier League U22 donde Rangers U22 busca ratificar su candidatura en los puestos de vanguardia, mientras que North District U22 necesita corregir falencias defensivas tras recibir seis goles en su último compromiso.'",
+      "kind": "preview",
+      "id": "527149bffcc9"
+    },
+    {
+      "date": "2026-12-14",
+      "home": "Crystal Palace U21",
+      "away": "Burnley U21",
+      "league": "Premier League 2 Division One",
+      "text": "Crystal Palace U21 vs Burnley U21 (Premier League 2 Division One): Aunque Burnley U21 ha sufrido a domicilio, el mercado lo sitúa como claro favorito (1.44), sugiriendo posibles refuerzos o bajas sensibles en el local, que viene de ser goleado. En el contexto de filiales, las defensas vulnerables y la necesidad de ambos por salir del fondo respaldan la victoria visitante y el Over 2.5. ctx={'injuries': [], 'notes': ['Partido correspondiente a la jornada 9 de la Premier League 2 en el VBS Community Stadium (Sutton, Londres).', 'Crystal Palace U21 suma 8 puntos en 7 partidos (2V-2E-3D) y viene de caer 0-4 ante Manchester United U21 en su anterior presentación liguera.', 'Burnley U21 se ubica en los puestos bajos de la tabla con 4 puntos (1V-1E-5D) y ha perdido sus tres encuentros como visitante en la Premier League 2 esta temporada.', 'Burnley U21 llega tras superar 2-1 a Preston North End U21 el 7 de diciembre en la Premier League Cup.', 'Condiciones meteorológicas en el área de Londres con cielo cubierto y temperaturas inusualmente templadas para diciembre (en torno a 10-12 °C).'], 'motivation': 'Ambos filiales buscan salir de la parte baja de la Premier League 2: Crystal Palace U2",
+      "kind": "preview",
+      "id": "dfed1fe563f3"
+    },
+    {
+      "date": "2026-12-14",
+      "home": "AFC Bournemouth U21",
+      "away": "Sunderland U21",
+      "league": "Premier League 2 Division One",
+      "text": "AFC Bournemouth U21 vs Sunderland U21 (Premier League 2 Division One): Bournemouth U21 es claro favorito en casa según las cuotas (1.40). En la Premier League 2 los partidos suelen ser abiertos, lo que justifica la alta probabilidad del Over 2.5. Sin bajas confirmadas, el dominio local es previsible, aunque la volatilidad propia de filiales exige cierta cautela en el pronóstico. ctx={'injuries': [], 'notes': ['No se reportan bajas confirmadas por lesión o sanciones disciplinarias públicas en las previas oficiales de ninguno de los dos equipos filiales.', 'El encuentro corresponde a la jornada regular de la Premier League 2 y se disputa en The Wyatt Homes Stadium (Dorset).', 'Condiciones climáticas previstas: cielo mayormente nublado, temperaturas cercanas a 11-13 °C y viento moderado con rachas de hasta 40-45 km/h.'], 'motivation': 'Partido de Premier League 2 donde ambos combinados juveniles buscan sumar para escalar posiciones en el torneo de desarrollo de filiales.', 'confidence': 0.5, 'team_stats': {'home_team': {'name': 'AFC Bournemouth U21', 'matches': 0, 'note': 'sin historial local'}, 'away_team': {'name': 'Sunderland U21', 'matches': 0, 'note': 'sin historial local'}}}",
+      "kind": "preview",
+      "id": "95425e321cb3"
     }
   ]
 }

@@ -1,0 +1,1864 @@
+{
+  "date": "2026-12-14",
+  "source": {
+    "fixtures": "api-sports",
+    "odds": "the-odds-api"
+  },
+  "incomplete": false,
+  "warnings": [],
+  "matches": [
+    {
+      "id": "1646230",
+      "home": "New Jack",
+      "away": "Maniema Union",
+      "league": "Ligue 1",
+      "country": "Congo-DR",
+      "kickoff": "2026-12-14T07:30:00+00:00",
+      "kickoff_chile": "2026-12-14T04:30:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1622876",
+      "home": "Persita",
+      "away": "Bhayangkara FC",
+      "league": "Liga 1",
+      "country": "Indonesia",
+      "kickoff": "2026-12-14T08:30:00+00:00",
+      "kickoff_chile": "2026-12-14T05:30:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1622877",
+      "home": "PSIM Yogyakarta",
+      "away": "Arema FC",
+      "league": "Liga 1",
+      "country": "Indonesia",
+      "kickoff": "2026-12-14T08:30:00+00:00",
+      "kickoff_chile": "2026-12-14T05:30:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1634878",
+      "home": "Thitsar Arman",
+      "away": "GFA",
+      "league": "National League",
+      "country": "Myanmar",
+      "kickoff": "2026-12-14T09:00:00+00:00",
+      "kickoff_chile": "2026-12-14T06:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1634881",
+      "home": "Myawady",
+      "away": "I.S.P.E",
+      "league": "National League",
+      "country": "Myanmar",
+      "kickoff": "2026-12-14T09:00:00+00:00",
+      "kickoff_chile": "2026-12-14T06:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1634882",
+      "home": "Yangon United",
+      "away": "Shan United",
+      "league": "National League",
+      "country": "Myanmar",
+      "kickoff": "2026-12-14T09:00:00+00:00",
+      "kickoff_chile": "2026-12-14T06:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1646649",
+      "home": "Rajasthan United",
+      "away": "Bengaluru United",
+      "league": "I-League",
+      "country": "India",
+      "kickoff": "2026-12-14T09:30:00+00:00",
+      "kickoff_chile": "2026-12-14T06:30:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1629514",
+      "home": "Gaziantep U19",
+      "away": "Beşiktaş U19",
+      "league": "U19 league",
+      "country": "Turkey",
+      "kickoff": "2026-12-14T10:00:00+00:00",
+      "kickoff_chile": "2026-12-14T07:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1654612",
+      "home": "Soy United",
+      "away": "Gucha Stars",
+      "league": "Super League",
+      "country": "Kenya",
+      "kickoff": "2026-12-14T10:00:00+00:00",
+      "kickoff_chile": "2026-12-14T07:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1581586",
+      "home": "Van",
+      "away": "Alashkert",
+      "league": "Premier League",
+      "country": "Armenia",
+      "kickoff": "2026-12-14T10:30:00+00:00",
+      "kickoff_chile": "2026-12-14T07:30:00-03:00",
+      "status": "NS",
+      "odds": {
+        "h2h": {
+          "home": 2.35,
+          "away": 2.8,
+          "draw": 3.3
+        },
+        "totals": {
+          "Over:2.5": 1.88,
+          "Under:2.5": 1.86
+        },
+        "spreads": {
+          "home:0.0": 1.78,
+          "away:0.0": 2.21,
+          "home:-0.25": 2.1,
+          "away:0.25": 1.75
+        },
+        "bookmaker_count": 22
+      },
+      "odds_event_id": "c2478bdbc2c0590f4acf60d1cc4c0f04"
+    },
+    {
+      "id": "1650661",
+      "home": "Hong Kong Rangers U22",
+      "away": "North District U22",
+      "league": "Premier League U22",
+      "country": "Hong-Kong",
+      "kickoff": "2026-12-14T10:45:00+00:00",
+      "kickoff_chile": "2026-12-14T07:45:00-03:00",
+      "status": "NS",
+      "odds": {
+        "h2h": {
+          "away": 5.5,
+          "home": 1.455,
+          "draw": 4.5
+        },
+        "totals": {
+          "Over:3.5": 2.17,
+          "Under:3.5": 1.595,
+          "Over:2.5": 1.52,
+          "Under:2.5": 2.42,
+          "Over:3.0": 1.785,
+          "Under:3.0": 1.905
+        },
+        "spreads": {
+          "away:1.5": 1.52,
+          "home:-1.5": 2.24,
+          "away:1.0": 1.93,
+          "home:-1.0": 1.8,
+          "away:1.25": 1.81,
+          "home:-1.25": 2.05
+        },
+        "bookmaker_count": 30
+      },
+      "odds_event_id": "73ed939a2476928463f2dbd7c2d133b1"
+    },
+    {
+      "id": "1565557",
+      "home": "Obolon'-Brovar",
+      "away": "Epitsentr Dunayivtsi",
+      "league": "Premier League",
+      "country": "Ukraine",
+      "kickoff": "2026-12-14T11:00:00+00:00",
+      "kickoff_chile": "2026-12-14T08:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1581581",
+      "home": "Ararat-Armenia",
+      "away": "Ararat",
+      "league": "Premier League",
+      "country": "Armenia",
+      "kickoff": "2026-12-14T11:00:00+00:00",
+      "kickoff_chile": "2026-12-14T08:00:00-03:00",
+      "status": "NS",
+      "odds": {
+        "h2h": {
+          "home": 3.3,
+          "away": 2.06,
+          "draw": 3.45
+        },
+        "totals": {
+          "Over:2.5": 1.83,
+          "Under:2.5": 1.92
+        },
+        "spreads": {
+          "home:0.0": 2.665,
+          "away:0.0": 1.515
+        },
+        "bookmaker_count": 11
+      },
+      "odds_event_id": "7deb5885f29dac231660d6828c7cc9fe"
+    },
+    {
+      "id": "1634482",
+      "home": "Al Safa",
+      "away": "Arar",
+      "league": "Division 2",
+      "country": "Saudi-Arabia",
+      "kickoff": "2026-12-14T11:50:00+00:00",
+      "kickoff_chile": "2026-12-14T08:50:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1634483",
+      "home": "Al Taraji",
+      "away": "Hetten FC",
+      "league": "Division 2",
+      "country": "Saudi-Arabia",
+      "kickoff": "2026-12-14T11:50:00+00:00",
+      "kickoff_chile": "2026-12-14T08:50:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1554241",
+      "home": "Loznica",
+      "away": "Metalac GM",
+      "league": "Prva Liga",
+      "country": "Serbia",
+      "kickoff": "2026-12-14T12:00:00+00:00",
+      "kickoff_chile": "2026-12-14T09:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1602780",
+      "home": "Police Tero",
+      "away": "Chiangmai United",
+      "league": "Thai League 2",
+      "country": "Thailand",
+      "kickoff": "2026-12-14T12:00:00+00:00",
+      "kickoff_chile": "2026-12-14T09:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1622878",
+      "home": "Persib Bandung",
+      "away": "PSS Sleman",
+      "league": "Liga 1",
+      "country": "Indonesia",
+      "kickoff": "2026-12-14T12:00:00+00:00",
+      "kickoff_chile": "2026-12-14T09:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1622879",
+      "home": "Persik Kediri",
+      "away": "Persijap",
+      "league": "Liga 1",
+      "country": "Indonesia",
+      "kickoff": "2026-12-14T12:00:00+00:00",
+      "kickoff_chile": "2026-12-14T09:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1650662",
+      "home": "Hong Kong FC U22",
+      "away": "Shatin U22",
+      "league": "Premier League U22",
+      "country": "Hong-Kong",
+      "kickoff": "2026-12-14T12:00:00+00:00",
+      "kickoff_chile": "2026-12-14T09:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1654611",
+      "home": "Equity Bank",
+      "away": "Mfalme",
+      "league": "Super League",
+      "country": "Kenya",
+      "kickoff": "2026-12-14T12:00:00+00:00",
+      "kickoff_chile": "2026-12-14T09:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1634484",
+      "home": "Al Baten",
+      "away": "Al Sahel",
+      "league": "Division 2",
+      "country": "Saudi-Arabia",
+      "kickoff": "2026-12-14T12:05:00+00:00",
+      "kickoff_chile": "2026-12-14T09:05:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1604098",
+      "home": "Al Saqer",
+      "away": "Al Zulfi",
+      "league": "Division 1",
+      "country": "Saudi-Arabia",
+      "kickoff": "2026-12-14T12:15:00+00:00",
+      "kickoff_chile": "2026-12-14T09:15:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1642096",
+      "home": "Tripoli SC",
+      "away": "Al Nejmeh",
+      "league": "Premier League",
+      "country": "Lebanon",
+      "kickoff": "2026-12-14T12:15:00+00:00",
+      "kickoff_chile": "2026-12-14T09:15:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1642097",
+      "home": "Al Ansar",
+      "away": "Shabab Al Ghazieh",
+      "league": "Premier League",
+      "country": "Lebanon",
+      "kickoff": "2026-12-14T12:15:00+00:00",
+      "kickoff_chile": "2026-12-14T09:15:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1604095",
+      "home": "Al Taee",
+      "away": "Al Najma",
+      "league": "Division 1",
+      "country": "Saudi-Arabia",
+      "kickoff": "2026-12-14T12:20:00+00:00",
+      "kickoff_chile": "2026-12-14T09:20:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1634485",
+      "home": "Afif",
+      "away": "Al-Wajj",
+      "league": "Division 2",
+      "country": "Saudi-Arabia",
+      "kickoff": "2026-12-14T12:25:00+00:00",
+      "kickoff_chile": "2026-12-14T09:25:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1634486",
+      "home": "Al Qalah",
+      "away": "Al Gottah",
+      "league": "Division 2",
+      "country": "Saudi-Arabia",
+      "kickoff": "2026-12-14T12:25:00+00:00",
+      "kickoff_chile": "2026-12-14T09:25:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1634487",
+      "home": "Al Rayan",
+      "away": "Al Qwarah",
+      "league": "Division 2",
+      "country": "Saudi-Arabia",
+      "kickoff": "2026-12-14T12:25:00+00:00",
+      "kickoff_chile": "2026-12-14T09:25:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1641377",
+      "home": "Ethiopian Medhin",
+      "away": "Hadiya Hosaena",
+      "league": "Premier League",
+      "country": "Ethiopia",
+      "kickoff": "2026-12-14T12:30:00+00:00",
+      "kickoff_chile": "2026-12-14T09:30:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1654610",
+      "home": "Kiminini Combined",
+      "away": "Kibera Soccer",
+      "league": "Super League",
+      "country": "Kenya",
+      "kickoff": "2026-12-14T12:30:00+00:00",
+      "kickoff_chile": "2026-12-14T09:30:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1634488",
+      "home": "Al-Ain",
+      "away": "Mudhar Club",
+      "league": "Division 2",
+      "country": "Saudi-Arabia",
+      "kickoff": "2026-12-14T12:35:00+00:00",
+      "kickoff_chile": "2026-12-14T09:35:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1634489",
+      "home": "Baish",
+      "away": "Al Nairyah",
+      "league": "Division 2",
+      "country": "Saudi-Arabia",
+      "kickoff": "2026-12-14T12:35:00+00:00",
+      "kickoff_chile": "2026-12-14T09:35:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1643148",
+      "home": "Ajman U23",
+      "away": "Khorfakkan U23",
+      "league": "Pro League U23",
+      "country": "United-Arab-Emirates",
+      "kickoff": "2026-12-14T12:45:00+00:00",
+      "kickoff_chile": "2026-12-14T09:45:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1643149",
+      "home": "Al Jazira U23",
+      "away": "United FC U23",
+      "league": "Pro League U23",
+      "country": "United-Arab-Emirates",
+      "kickoff": "2026-12-14T12:45:00+00:00",
+      "kickoff_chile": "2026-12-14T09:45:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1643150",
+      "home": "Al Nasr U23",
+      "away": "Al Dhafra U23",
+      "league": "Pro League U23",
+      "country": "United-Arab-Emirates",
+      "kickoff": "2026-12-14T12:45:00+00:00",
+      "kickoff_chile": "2026-12-14T09:45:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1643151",
+      "home": "Al Wahda U23",
+      "away": "Ittihad Kalba U23",
+      "league": "Pro League U23",
+      "country": "United-Arab-Emirates",
+      "kickoff": "2026-12-14T12:45:00+00:00",
+      "kickoff_chile": "2026-12-14T09:45:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1650663",
+      "home": "Eastern AA U22",
+      "away": "Eastern District U22",
+      "league": "Premier League U22",
+      "country": "Hong-Kong",
+      "kickoff": "2026-12-14T12:45:00+00:00",
+      "kickoff_chile": "2026-12-14T09:45:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1600845",
+      "home": "Mbeya City",
+      "away": "Coastal Union",
+      "league": "Ligi kuu Bara",
+      "country": "Tanzania",
+      "kickoff": "2026-12-14T13:00:00+00:00",
+      "kickoff_chile": "2026-12-14T10:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1601956",
+      "home": "Turan",
+      "away": "Araz",
+      "league": "Premyer Liqa",
+      "country": "Azerbaijan",
+      "kickoff": "2026-12-14T13:00:00+00:00",
+      "kickoff_chile": "2026-12-14T10:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1635361",
+      "home": "KCCA",
+      "away": "Entebbe UPPC",
+      "league": "Premier League",
+      "country": "Uganda",
+      "kickoff": "2026-12-14T13:00:00+00:00",
+      "kickoff_chile": "2026-12-14T10:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1635362",
+      "home": "Kataka",
+      "away": "Ntugasaze",
+      "league": "Premier League",
+      "country": "Uganda",
+      "kickoff": "2026-12-14T13:00:00+00:00",
+      "kickoff_chile": "2026-12-14T10:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1635363",
+      "home": "Police",
+      "away": "BUL",
+      "league": "Premier League",
+      "country": "Uganda",
+      "kickoff": "2026-12-14T13:00:00+00:00",
+      "kickoff_chile": "2026-12-14T10:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1637016",
+      "home": "Anagennisi Karditsas",
+      "away": "Nestos Chrisoupolis",
+      "league": "Super League 2",
+      "country": "Greece",
+      "kickoff": "2026-12-14T13:00:00+00:00",
+      "kickoff_chile": "2026-12-14T10:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1639679",
+      "home": "Sanat Naft",
+      "away": "Gol Gohar",
+      "league": "Persian Gulf Pro League",
+      "country": "Iran",
+      "kickoff": "2026-12-14T13:00:00+00:00",
+      "kickoff_chile": "2026-12-14T10:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1646650",
+      "home": "Real Kashmir",
+      "away": "Mohammedan",
+      "league": "I-League",
+      "country": "India",
+      "kickoff": "2026-12-14T13:00:00+00:00",
+      "kickoff_chile": "2026-12-14T10:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1655357",
+      "home": "AS Gabes",
+      "away": "US Tataouine",
+      "league": "Ligue 2",
+      "country": "Tunisia",
+      "kickoff": "2026-12-14T13:00:00+00:00",
+      "kickoff_chile": "2026-12-14T10:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1655358",
+      "home": "CS Chebba",
+      "away": "BS Bouhajla",
+      "league": "Ligue 2",
+      "country": "Tunisia",
+      "kickoff": "2026-12-14T13:00:00+00:00",
+      "kickoff_chile": "2026-12-14T10:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1655359",
+      "home": "Béni-Khalled",
+      "away": "AS Agareb",
+      "league": "Ligue 2",
+      "country": "Tunisia",
+      "kickoff": "2026-12-14T13:00:00+00:00",
+      "kickoff_chile": "2026-12-14T10:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1655360",
+      "home": "Sfax Railways",
+      "away": "Mégrine",
+      "league": "Ligue 2",
+      "country": "Tunisia",
+      "kickoff": "2026-12-14T13:00:00+00:00",
+      "kickoff_chile": "2026-12-14T10:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1655361",
+      "home": "AS Soliman",
+      "away": "EM Mahdia",
+      "league": "Ligue 2",
+      "country": "Tunisia",
+      "kickoff": "2026-12-14T13:00:00+00:00",
+      "kickoff_chile": "2026-12-14T10:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1655362",
+      "home": "Sporting Ben Arous",
+      "away": "M'saken",
+      "league": "Ligue 2",
+      "country": "Tunisia",
+      "kickoff": "2026-12-14T13:00:00+00:00",
+      "kickoff_chile": "2026-12-14T10:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1655363",
+      "home": "Stade Soussien",
+      "away": "Kerkennah",
+      "league": "Ligue 2",
+      "country": "Tunisia",
+      "kickoff": "2026-12-14T13:00:00+00:00",
+      "kickoff_chile": "2026-12-14T10:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1624440",
+      "home": "Chievo",
+      "away": "Villa Valle",
+      "league": "Serie D - Girone B",
+      "country": "Italy",
+      "kickoff": "2026-12-14T13:30:00+00:00",
+      "kickoff_chile": "2026-12-14T10:30:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1649305",
+      "home": "Asswehly",
+      "away": "Al Shomooa SC",
+      "league": "Premier League",
+      "country": "Libya",
+      "kickoff": "2026-12-14T13:30:00+00:00",
+      "kickoff_chile": "2026-12-14T10:30:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1611475",
+      "home": "Ben Aknoun",
+      "away": "MC Alger",
+      "league": "Ligue 1",
+      "country": "Algeria",
+      "kickoff": "2026-12-14T14:00:00+00:00",
+      "kickoff_chile": "2026-12-14T11:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1642219",
+      "home": "Kerala Blasters",
+      "away": "Minerva Punjab",
+      "league": "Indian Super League",
+      "country": "India",
+      "kickoff": "2026-12-14T14:00:00+00:00",
+      "kickoff_chile": "2026-12-14T11:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1644964",
+      "home": "Tanganyika",
+      "away": "CS Manika",
+      "league": "Ligue 1",
+      "country": "Congo-DR",
+      "kickoff": "2026-12-14T14:00:00+00:00",
+      "kickoff_chile": "2026-12-14T11:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1646235",
+      "home": "Vita Club",
+      "away": "Etoile de Kivu",
+      "league": "Ligue 1",
+      "country": "Congo-DR",
+      "kickoff": "2026-12-14T14:00:00+00:00",
+      "kickoff_chile": "2026-12-14T11:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1653289",
+      "home": "Al Ahli Wad Medani",
+      "away": "Al Shabab Al Managil",
+      "league": "Sudani Premier League",
+      "country": "Sudan",
+      "kickoff": "2026-12-14T14:00:00+00:00",
+      "kickoff_chile": "2026-12-14T11:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1653290",
+      "home": "Al Rabta Kosti",
+      "away": "Umm Mughad",
+      "league": "Sudani Premier League",
+      "country": "Sudan",
+      "kickoff": "2026-12-14T14:00:00+00:00",
+      "kickoff_chile": "2026-12-14T11:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1622675",
+      "home": "Al Kuwait",
+      "away": "Al Fahaheel",
+      "league": "Premier League",
+      "country": "Kuwait",
+      "kickoff": "2026-12-14T14:20:00+00:00",
+      "kickoff_chile": "2026-12-14T11:20:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1645907",
+      "home": "Union Abong-Mbang",
+      "away": "Panthère",
+      "league": "Elite One",
+      "country": "Cameroon",
+      "kickoff": "2026-12-14T14:30:00+00:00",
+      "kickoff_chile": "2026-12-14T11:30:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1598776",
+      "home": "União Leiria U23",
+      "away": "Sporting Braga U23",
+      "league": "Liga Revelação U23",
+      "country": "Portugal",
+      "kickoff": "2026-12-14T15:00:00+00:00",
+      "kickoff_chile": "2026-12-14T12:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1612299",
+      "home": "Smouha SC",
+      "away": "Zamalek SC",
+      "league": "Premier League",
+      "country": "Egypt",
+      "kickoff": "2026-12-14T15:00:00+00:00",
+      "kickoff_chile": "2026-12-14T12:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1612301",
+      "home": "Masr",
+      "away": "Petrojet",
+      "league": "Premier League",
+      "country": "Egypt",
+      "kickoff": "2026-12-14T15:00:00+00:00",
+      "kickoff_chile": "2026-12-14T12:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1628633",
+      "home": "Inter Lagos",
+      "away": "Rivers United",
+      "league": "NPFL",
+      "country": "Nigeria",
+      "kickoff": "2026-12-14T15:00:00+00:00",
+      "kickoff_chile": "2026-12-14T12:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1628639",
+      "home": "Shooting Stars",
+      "away": "Niger Tornadoes",
+      "league": "NPFL",
+      "country": "Nigeria",
+      "kickoff": "2026-12-14T15:00:00+00:00",
+      "kickoff_chile": "2026-12-14T12:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1631027",
+      "home": "Inter Allies",
+      "away": "WAFA",
+      "league": "Division One League",
+      "country": "Ghana",
+      "kickoff": "2026-12-14T15:00:00+00:00",
+      "kickoff_chile": "2026-12-14T12:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1631042",
+      "home": "Tamale City",
+      "away": "Sankara Nationals",
+      "league": "Division One League",
+      "country": "Ghana",
+      "kickoff": "2026-12-14T15:00:00+00:00",
+      "kickoff_chile": "2026-12-14T12:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1601952",
+      "home": "Neftchi Baku",
+      "away": "Imisli FK",
+      "league": "Premyer Liqa",
+      "country": "Azerbaijan",
+      "kickoff": "2026-12-14T15:15:00+00:00",
+      "kickoff_chile": "2026-12-14T12:15:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1560104",
+      "home": "Zlin",
+      "away": "Plzen",
+      "league": "Czech Liga",
+      "country": "Czech-Republic",
+      "kickoff": "2026-12-14T16:00:00+00:00",
+      "kickoff_chile": "2026-12-14T13:00:00-03:00",
+      "status": "NS",
+      "odds": {
+        "h2h": {
+          "home": 1.45,
+          "away": 6.25,
+          "draw": 4.6
+        },
+        "totals": {
+          "Over:3.5": 2.23,
+          "Under:3.5": 1.62,
+          "Over:3.0": 1.8,
+          "Under:3.0": 1.95
+        },
+        "spreads": {
+          "home:-1.5": 2.205,
+          "away:1.5": 1.715
+        },
+        "bookmaker_count": 11
+      },
+      "odds_event_id": "3d7f46a3238b880eb18f378d5de75b48"
+    },
+    {
+      "id": "1565553",
+      "home": "Karpaty",
+      "away": "Kryvbas KR",
+      "league": "Premier League",
+      "country": "Ukraine",
+      "kickoff": "2026-12-14T16:00:00+00:00",
+      "kickoff_chile": "2026-12-14T13:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1600849",
+      "home": "Azam",
+      "away": "Dodoma Jiji",
+      "league": "Ligi kuu Bara",
+      "country": "Tanzania",
+      "kickoff": "2026-12-14T16:00:00+00:00",
+      "kickoff_chile": "2026-12-14T13:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1632578",
+      "home": "Police",
+      "away": "Gasogi United",
+      "league": "National Soccer League",
+      "country": "Rwanda",
+      "kickoff": "2026-12-14T16:00:00+00:00",
+      "kickoff_chile": "2026-12-14T13:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1637925",
+      "home": "Al Sadd",
+      "away": "Al-Rayyan SC",
+      "league": "Qatar Cup",
+      "country": "Qatar",
+      "kickoff": "2026-12-14T16:00:00+00:00",
+      "kickoff_chile": "2026-12-14T13:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1648216",
+      "home": "Slavia Sofia",
+      "away": "CSKA Sofia",
+      "league": "Cup",
+      "country": "Bulgaria",
+      "kickoff": "2026-12-14T16:00:00+00:00",
+      "kickoff_chile": "2026-12-14T13:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1657013",
+      "home": "Black Man Warrior",
+      "away": "Gardnersville",
+      "league": "LFA First Division",
+      "country": "Liberia",
+      "kickoff": "2026-12-14T16:00:00+00:00",
+      "kickoff_chile": "2026-12-14T13:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1634799",
+      "home": "Al Sahel",
+      "away": "Al Jahra",
+      "league": "Premier League",
+      "country": "Kuwait",
+      "kickoff": "2026-12-14T16:35:00+00:00",
+      "kickoff_chile": "2026-12-14T13:35:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1548579",
+      "home": "NK Lokomotiva Zagreb",
+      "away": "Dinamo Zagreb",
+      "league": "HNL",
+      "country": "Croatia",
+      "kickoff": "2026-12-14T17:00:00+00:00",
+      "kickoff_chile": "2026-12-14T14:00:00-03:00",
+      "status": "NS",
+      "odds": {
+        "h2h": {
+          "home": 1.65,
+          "away": 4.8,
+          "draw": 3.95
+        },
+        "totals": {
+          "Over:2.5": 1.71,
+          "Under:2.5": 2.07
+        },
+        "spreads": {
+          "home:-1.0": 2.1,
+          "away:1.0": 1.74,
+          "home:-1.5": 2.82,
+          "away:1.5": 1.5
+        },
+        "bookmaker_count": 11
+      },
+      "odds_event_id": "0dae293c27d52cab0b5166102e11d6f9"
+    },
+    {
+      "id": "1555227",
+      "home": "Bnei Yehuda",
+      "away": "Maccabi Bnei Raina",
+      "league": "Liga Leumit",
+      "country": "Israel",
+      "kickoff": "2026-12-14T17:00:00+00:00",
+      "kickoff_chile": "2026-12-14T14:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1555231",
+      "home": "Maccabi Herzliya",
+      "away": "Ironi Modi'in",
+      "league": "Liga Leumit",
+      "country": "Israel",
+      "kickoff": "2026-12-14T17:00:00+00:00",
+      "kickoff_chile": "2026-12-14T14:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1555232",
+      "home": "Maccabi Ahi Nazareth",
+      "away": "Hapoel Ra'anana",
+      "league": "Liga Leumit",
+      "country": "Israel",
+      "kickoff": "2026-12-14T17:00:00+00:00",
+      "kickoff_chile": "2026-12-14T14:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1558303",
+      "home": "Chrobry Głogów",
+      "away": "Stal Rzeszów",
+      "league": "I Liga",
+      "country": "Poland",
+      "kickoff": "2026-12-14T17:00:00+00:00",
+      "kickoff_chile": "2026-12-14T14:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1584498",
+      "home": "Gaziantep FK",
+      "away": "Beşiktaş",
+      "league": "Süper Lig",
+      "country": "Turkey",
+      "kickoff": "2026-12-14T17:00:00+00:00",
+      "kickoff_chile": "2026-12-14T14:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1585868",
+      "home": "Vanspor FK",
+      "away": "Esenler Erokspor",
+      "league": "1. Lig",
+      "country": "Turkey",
+      "kickoff": "2026-12-14T17:00:00+00:00",
+      "kickoff_chile": "2026-12-14T14:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1593184",
+      "home": "Bayer Leverkusen W",
+      "away": "FC Koln W",
+      "league": "Frauen Bundesliga",
+      "country": "Germany",
+      "kickoff": "2026-12-14T17:00:00+00:00",
+      "kickoff_chile": "2026-12-14T14:00:00-03:00",
+      "status": "NS",
+      "odds": {
+        "h2h": {
+          "away": 3.9,
+          "home": 1.8,
+          "draw": 3.9
+        },
+        "totals": {
+          "Over:3.0": 1.85,
+          "Under:3.0": 1.95,
+          "Over:3.5": 2.31,
+          "Under:3.5": 1.57,
+          "Over:2.5": 1.55,
+          "Under:2.5": 2.465
+        },
+        "spreads": {
+          "away:1.0": 1.595,
+          "home:-1.0": 2.35,
+          "away:0.75": 1.81,
+          "home:-0.75": 2.045,
+          "away:1.5": 1.44,
+          "home:-1.5": 3.13,
+          "away:0.5": 2.005,
+          "home:-0.5": 1.81
+        },
+        "bookmaker_count": 41
+      },
+      "odds_event_id": "592b678b0f51776333175cc4990ca4fd"
+    },
+    {
+      "id": "1593384",
+      "home": "Kifisia",
+      "away": "OFI",
+      "league": "Super League 1",
+      "country": "Greece",
+      "kickoff": "2026-12-14T17:00:00+00:00",
+      "kickoff_chile": "2026-12-14T14:00:00-03:00",
+      "status": "NS",
+      "odds": {
+        "h2h": {
+          "away": 4.7,
+          "home": 1.68,
+          "draw": 3.9
+        },
+        "totals": {
+          "Over:2.5": 1.68,
+          "Under:2.5": 2.1,
+          "Over:3.0": 2.1,
+          "Under:3.0": 1.7
+        },
+        "spreads": {
+          "away:1.0": 1.74,
+          "home:-1.0": 2.1,
+          "away:1.5": 1.51,
+          "home:-1.5": 2.77
+        },
+        "bookmaker_count": 11
+      },
+      "odds_event_id": "ef988481edaa11ddaaeb90e59eb49b87"
+    },
+    {
+      "id": "1603640",
+      "home": "Pafos",
+      "away": "Karmiotissa",
+      "league": "1. Division",
+      "country": "Cyprus",
+      "kickoff": "2026-12-14T17:00:00+00:00",
+      "kickoff_chile": "2026-12-14T14:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1656693",
+      "home": "Gendrim",
+      "away": "Police",
+      "league": "Premier League",
+      "country": "Mauritania",
+      "kickoff": "2026-12-14T17:00:00+00:00",
+      "kickoff_chile": "2026-12-14T14:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1550227",
+      "home": "Atalanta",
+      "away": "Genoa",
+      "league": "Serie A",
+      "country": "Italy",
+      "kickoff": "2026-12-14T17:30:00+00:00",
+      "kickoff_chile": "2026-12-14T14:30:00-03:00",
+      "status": "NS",
+      "odds": {
+        "h2h": {
+          "home": 1.82,
+          "away": 4.0,
+          "draw": 3.75
+        },
+        "totals": {
+          "Over:2.75": 1.89,
+          "Under:2.75": 1.9,
+          "Over:2.5": 1.7,
+          "Under:2.5": 2.13,
+          "Over:3.0": 2.15,
+          "Under:3.0": 1.71
+        },
+        "spreads": {
+          "home:-0.75": 2.14,
+          "away:0.75": 1.79,
+          "home:-1.0": 2.47,
+          "away:1.0": 1.56,
+          "home:0.0": 1.36,
+          "away:0.0": 3.04,
+          "home:-0.5": 1.835,
+          "away:0.5": 1.98
+        },
+        "bookmaker_count": 42
+      },
+      "odds_event_id": "782e788027c3b83404872cc28710d661"
+    },
+    {
+      "id": "1565333",
+      "home": "Oţelul",
+      "away": "Petrolul Ploiesti",
+      "league": "Liga I",
+      "country": "Romania",
+      "kickoff": "2026-12-14T17:30:00+00:00",
+      "kickoff_chile": "2026-12-14T14:30:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1553259",
+      "home": "Piast Gliwice",
+      "away": "Zaglebie Lubin",
+      "league": "Ekstraklasa",
+      "country": "Poland",
+      "kickoff": "2026-12-14T18:00:00+00:00",
+      "kickoff_chile": "2026-12-14T15:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1555571",
+      "home": "Hapoel Haifa",
+      "away": "Hapoel Beer Sheva",
+      "league": "Ligat Ha'al",
+      "country": "Israel",
+      "kickoff": "2026-12-14T18:00:00+00:00",
+      "kickoff_chile": "2026-12-14T15:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1560103",
+      "home": "Teplice",
+      "away": "Sparta Praha",
+      "league": "Czech Liga",
+      "country": "Czech-Republic",
+      "kickoff": "2026-12-14T18:00:00+00:00",
+      "kickoff_chile": "2026-12-14T15:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1576558",
+      "home": "Benfica B",
+      "away": "Vizela",
+      "league": "Segunda Liga",
+      "country": "Portugal",
+      "kickoff": "2026-12-14T18:00:00+00:00",
+      "kickoff_chile": "2026-12-14T15:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1612300",
+      "home": "Pyramids FC",
+      "away": "National Bank of Egypt",
+      "league": "Premier League",
+      "country": "Egypt",
+      "kickoff": "2026-12-14T18:00:00+00:00",
+      "kickoff_chile": "2026-12-14T15:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1612302",
+      "home": "Al Ahly",
+      "away": "Asyut Petrol",
+      "league": "Premier League",
+      "country": "Egypt",
+      "kickoff": "2026-12-14T18:00:00+00:00",
+      "kickoff_chile": "2026-12-14T15:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1648693",
+      "home": "FC Nordsjaelland",
+      "away": "Lyngby",
+      "league": "DBU Pokalen",
+      "country": "Denmark",
+      "kickoff": "2026-12-14T18:00:00+00:00",
+      "kickoff_chile": "2026-12-14T15:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1555570",
+      "home": "Beitar Jerusalem",
+      "away": "Hapoel Tel Aviv",
+      "league": "Ligat Ha'al",
+      "country": "Israel",
+      "kickoff": "2026-12-14T18:30:00+00:00",
+      "kickoff_chile": "2026-12-14T15:30:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1560297",
+      "home": "Ferencvarosi TC",
+      "away": "Puskas Academy",
+      "league": "NB I",
+      "country": "Hungary",
+      "kickoff": "2026-12-14T18:30:00+00:00",
+      "kickoff_chile": "2026-12-14T15:30:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1576561",
+      "home": "Felgueiras 1932",
+      "away": "Torreense",
+      "league": "Segunda Liga",
+      "country": "Portugal",
+      "kickoff": "2026-12-14T18:45:00+00:00",
+      "kickoff_chile": "2026-12-14T15:45:00-03:00",
+      "status": "NS",
+      "odds": {
+        "h2h": {
+          "home": 1.6,
+          "away": 5.25,
+          "draw": 4.0
+        },
+        "totals": {
+          "Over:2.5": 1.56,
+          "Under:2.5": 2.35,
+          "Over:3.5": 2.345,
+          "Under:3.5": 1.645,
+          "Over:3.0": 1.83,
+          "Under:3.0": 1.95
+        },
+        "spreads": {
+          "home:-1.0": 1.97,
+          "away:1.0": 1.84,
+          "home:-1.5": 2.58,
+          "away:1.5": 1.58
+        },
+        "bookmaker_count": 11
+      },
+      "odds_event_id": "8996f0a1fd2be4c9e1ff8ab9f41d1122"
+    },
+    {
+      "id": "1551904",
+      "home": "Emmen",
+      "away": "Helmond Sport",
+      "league": "Eerste Divisie",
+      "country": "Netherlands",
+      "kickoff": "2026-12-14T19:00:00+00:00",
+      "kickoff_chile": "2026-12-14T16:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1551905",
+      "home": "FC Volendam",
+      "away": "FC Eindhoven",
+      "league": "Eerste Divisie",
+      "country": "Netherlands",
+      "kickoff": "2026-12-14T19:00:00+00:00",
+      "kickoff_chile": "2026-12-14T16:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1621104",
+      "home": "Chelsea U21",
+      "away": "Wolves U21",
+      "league": "Premier League 2 Division One",
+      "country": "England",
+      "kickoff": "2026-12-14T19:00:00+00:00",
+      "kickoff_chile": "2026-12-14T16:00:00-03:00",
+      "status": "NS",
+      "odds": {
+        "h2h": {
+          "away": 3.55,
+          "home": 1.91,
+          "draw": 3.8
+        },
+        "totals": {
+          "Over:3.0": 1.88,
+          "Under:3.0": 1.98,
+          "Over:3.5": 2.25,
+          "Under:3.5": 1.63,
+          "Over:2.5": 1.555,
+          "Under:2.5": 2.45
+        },
+        "spreads": {
+          "away:0.5": 1.88,
+          "home:-0.5": 1.915,
+          "away:0.0": 2.79,
+          "home:0.0": 1.52,
+          "away:1.0": 1.505,
+          "home:-1.0": 2.66
+        },
+        "bookmaker_count": 36
+      },
+      "odds_event_id": "99bda48fd8bed04e7157ac15a1b50a9a"
+    },
+    {
+      "id": "1621107",
+      "home": "West Bromwich Albion U21",
+      "away": "Brighton U21",
+      "league": "Premier League 2 Division One",
+      "country": "England",
+      "kickoff": "2026-12-14T19:00:00+00:00",
+      "kickoff_chile": "2026-12-14T16:00:00-03:00",
+      "status": "NS",
+      "odds": {
+        "h2h": {
+          "away": 3.95,
+          "home": 1.89,
+          "draw": 3.4
+        },
+        "totals": {
+          "Over:2.5": 2.01,
+          "Under:2.5": 1.75,
+          "Over:2.25": 1.77,
+          "Under:2.25": 1.99
+        },
+        "spreads": {
+          "away:0.0": 2.78,
+          "home:0.0": 1.34,
+          "away:0.5": 1.89,
+          "home:-0.5": 1.89,
+          "away:1.0": 1.445,
+          "home:-1.0": 2.665
+        },
+        "bookmaker_count": 39
+      },
+      "odds_event_id": "96cbc54c1ea6c6e96fbd93cfab86b736"
+    },
+    {
+      "id": "1621111",
+      "home": "Birmingham City U21",
+      "away": "Manchester City U21",
+      "league": "Premier League 2 Division One",
+      "country": "England",
+      "kickoff": "2026-12-14T19:00:00+00:00",
+      "kickoff_chile": "2026-12-14T16:00:00-03:00",
+      "status": "NS",
+      "odds": {
+        "h2h": {
+          "away": 1.77,
+          "home": 3.7,
+          "draw": 3.9
+        },
+        "totals": {
+          "Over:3.0": 1.78,
+          "Under:3.0": 1.98,
+          "Over:3.5": 2.23,
+          "Under:3.5": 1.62
+        },
+        "spreads": {
+          "away:-0.5": 1.785,
+          "home:0.5": 2.005,
+          "away:0.0": 1.46,
+          "home:0.0": 3.02,
+          "away:-1.0": 2.49,
+          "home:1.0": 1.55
+        },
+        "bookmaker_count": 23
+      },
+      "odds_event_id": "ea74062cacb8d0c5b9267b578f2c63db"
+    },
+    {
+      "id": "1621112",
+      "home": "Blackburn Rovers U21",
+      "away": "Norwich City U21",
+      "league": "Premier League 2 Division One",
+      "country": "England",
+      "kickoff": "2026-12-14T19:00:00+00:00",
+      "kickoff_chile": "2026-12-14T16:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1621113",
+      "home": "AFC Bournemouth U21",
+      "away": "Sunderland U21",
+      "league": "Premier League 2 Division One",
+      "country": "England",
+      "kickoff": "2026-12-14T19:00:00+00:00",
+      "kickoff_chile": "2026-12-14T16:00:00-03:00",
+      "status": "NS",
+      "odds": {
+        "h2h": {
+          "home": 1.4,
+          "away": 7.0,
+          "draw": 4.835
+        },
+        "totals": {
+          "Over:3.0": 1.9,
+          "Under:3.0": 1.925,
+          "Over:3.5": 2.335,
+          "Under:3.5": 1.57,
+          "Over:2.5": 1.53,
+          "Under:2.5": 2.45
+        },
+        "spreads": {
+          "home:-1.0": 1.63,
+          "away:1.0": 2.31,
+          "home:-1.5": 2.1,
+          "away:1.5": 1.78,
+          "home:-1.25": 1.885,
+          "away:1.25": 2.025
+        },
+        "bookmaker_count": 42
+      },
+      "odds_event_id": "f5e520d67f4c776f3b24ba967e835d4c"
+    },
+    {
+      "id": "1621114",
+      "home": "Crystal Palace U21",
+      "away": "Burnley U21",
+      "league": "Premier League 2 Division One",
+      "country": "England",
+      "kickoff": "2026-12-14T19:00:00+00:00",
+      "kickoff_chile": "2026-12-14T16:00:00-03:00",
+      "status": "NS",
+      "odds": {
+        "h2h": {
+          "away": 1.44,
+          "home": 6.0,
+          "draw": 4.5
+        },
+        "totals": {
+          "Over:2.75": 1.79,
+          "Under:2.75": 2.06,
+          "Over:2.5": 1.6,
+          "Under:2.5": 2.245,
+          "Over:3.5": 2.51,
+          "Under:3.5": 1.54,
+          "Over:3.0": 1.91,
+          "Under:3.0": 1.75
+        },
+        "spreads": {
+          "away:-1.25": 2.01,
+          "home:1.25": 1.85,
+          "away:-1.5": 2.2,
+          "home:1.5": 1.69
+        },
+        "bookmaker_count": 20
+      },
+      "odds_event_id": "66cb0f1b125af7ca4659af3183762b24"
+    },
+    {
+      "id": "1621115",
+      "home": "Derby County U21",
+      "away": "Fulham U21",
+      "league": "Premier League 2 Division One",
+      "country": "England",
+      "kickoff": "2026-12-14T19:00:00+00:00",
+      "kickoff_chile": "2026-12-14T16:00:00-03:00",
+      "status": "NS",
+      "odds": {
+        "h2h": {
+          "away": 4.305,
+          "home": 1.795,
+          "draw": 3.6
+        },
+        "totals": {
+          "Over:2.5": 1.95,
+          "Under:2.5": 1.85
+        },
+        "spreads": {
+          "away:0.0": 3.41,
+          "home:0.0": 1.39,
+          "away:1.0": 1.53,
+          "home:-1.0": 2.585,
+          "away:0.5": 2.0,
+          "home:-0.5": 1.805,
+          "away:0.75": 1.86,
+          "home:-0.75": 2.08
+        },
+        "bookmaker_count": 42
+      },
+      "odds_event_id": "66284619d2539becc21eabc92bcfdc67"
+    },
+    {
+      "id": "1621116",
+      "home": "Leeds United U21",
+      "away": "Brentford U21",
+      "league": "Premier League 2 Division One",
+      "country": "England",
+      "kickoff": "2026-12-14T19:00:00+00:00",
+      "kickoff_chile": "2026-12-14T16:00:00-03:00",
+      "status": "NS",
+      "odds": {
+        "h2h": {
+          "away": 1.8,
+          "home": 3.75,
+          "draw": 3.8
+        },
+        "totals": {
+          "Over:2.5": 1.61,
+          "Under:2.5": 2.27,
+          "Over:3.0": 1.91,
+          "Under:3.0": 1.75,
+          "Over:2.75": 1.81,
+          "Under:2.75": 2.03
+        },
+        "spreads": {
+          "away:-0.5": 1.81,
+          "home:0.5": 1.975,
+          "away:0.0": 1.44,
+          "home:0.0": 3.1,
+          "away:-1.0": 2.54,
+          "home:1.0": 1.53
+        },
+        "bookmaker_count": 23
+      },
+      "odds_event_id": "a9308d139486c3c9767c76add61aada4"
+    },
+    {
+      "id": "1621117",
+      "home": "Reading U21",
+      "away": "West Ham United U21",
+      "league": "Premier League 2 Division One",
+      "country": "England",
+      "kickoff": "2026-12-14T19:00:00+00:00",
+      "kickoff_chile": "2026-12-14T16:00:00-03:00",
+      "status": "NS",
+      "odds": {
+        "h2h": {
+          "home": 2.75,
+          "away": 2.37,
+          "draw": 3.5
+        },
+        "totals": {
+          "Over:2.5": 1.68,
+          "Under:2.5": 2.1,
+          "Over:2.75": 1.82,
+          "Under:2.75": 1.925
+        },
+        "spreads": {
+          "home:0.0": 2.03,
+          "away:0.0": 1.75,
+          "away:-0.0": 1.79,
+          "home:0.5": 1.63,
+          "away:-0.5": 2.23
+        },
+        "bookmaker_count": 37
+      },
+      "odds_event_id": "b2f32707c4c710e7e6990083eb43f6c4"
+    },
+    {
+      "id": "1570062",
+      "home": "Eldense",
+      "away": "FC Andorra",
+      "league": "Segunda División",
+      "country": "Spain",
+      "kickoff": "2026-12-14T19:30:00+00:00",
+      "kickoff_chile": "2026-12-14T16:30:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1609162",
+      "home": "Barletta",
+      "away": "Sorrento",
+      "league": "Serie C - Girone C",
+      "country": "Italy",
+      "kickoff": "2026-12-14T19:30:00+00:00",
+      "kickoff_chile": "2026-12-14T16:30:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1550231",
+      "home": "Juventus",
+      "away": "Monza",
+      "league": "Serie A",
+      "country": "Italy",
+      "kickoff": "2026-12-14T19:45:00+00:00",
+      "kickoff_chile": "2026-12-14T16:45:00-03:00",
+      "status": "NS",
+      "odds": {
+        "h2h": {
+          "home": 1.37,
+          "away": 7.55,
+          "draw": 4.925
+        },
+        "totals": {
+          "Over:2.75": 1.88,
+          "Under:2.75": 1.915,
+          "Over:2.5": 1.68,
+          "Under:2.5": 2.16
+        },
+        "spreads": {
+          "home:-1.25": 1.93,
+          "away:1.25": 2.015,
+          "home:-1.5": 2.125,
+          "away:1.5": 1.74
+        },
+        "bookmaker_count": 42
+      },
+      "odds_event_id": "69e8360e54f526b39c6a48eb5082592d"
+    },
+    {
+      "id": "1552557",
+      "home": "Sochaux",
+      "away": "Montpellier",
+      "league": "Ligue 2",
+      "country": "France",
+      "kickoff": "2026-12-14T19:45:00+00:00",
+      "kickoff_chile": "2026-12-14T16:45:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1585297",
+      "home": "Barrow",
+      "away": "Forest Green",
+      "league": "National League",
+      "country": "England",
+      "kickoff": "2026-12-14T19:45:00+00:00",
+      "kickoff_chile": "2026-12-14T16:45:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1596067",
+      "home": "Aveley",
+      "away": "Enfield Town",
+      "league": "Non League Premier - Isthmian",
+      "country": "England",
+      "kickoff": "2026-12-14T19:45:00+00:00",
+      "kickoff_chile": "2026-12-14T16:45:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1608784",
+      "home": "Latina",
+      "away": "Livorno",
+      "league": "Serie C - Girone B",
+      "country": "Italy",
+      "kickoff": "2026-12-14T19:45:00+00:00",
+      "kickoff_chile": "2026-12-14T16:45:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1656694",
+      "home": "AC Douane",
+      "away": "Pompiers",
+      "league": "Premier League",
+      "country": "Mauritania",
+      "kickoff": "2026-12-14T19:50:00+00:00",
+      "kickoff_chile": "2026-12-14T16:50:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1557512",
+      "home": "Hull City",
+      "away": "Tottenham",
+      "league": "Premier League",
+      "country": "England",
+      "kickoff": "2026-12-14T20:00:00+00:00",
+      "kickoff_chile": "2026-12-14T17:00:00-03:00",
+      "status": "NS",
+      "odds": {
+        "h2h": {
+          "home": 4.4,
+          "away": 1.8,
+          "draw": 3.6
+        },
+        "totals": {
+          "Over:2.5": 1.93,
+          "Under:2.5": 1.86
+        },
+        "spreads": {
+          "home:0.75": 1.81,
+          "away:-0.75": 2.12,
+          "home:1.5": 1.36,
+          "away:-1.5": 3.55,
+          "home:0.5": 2.0,
+          "away:-0.5": 1.815,
+          "home:1.0": 1.57,
+          "away:-1.0": 2.46
+        },
+        "bookmaker_count": 42
+      },
+      "odds_event_id": "3687b7421ae896a7d4f204ac3a424207"
+    },
+    {
+      "id": "1570487",
+      "home": "Espanyol",
+      "away": "Celta Vigo",
+      "league": "La Liga",
+      "country": "Spain",
+      "kickoff": "2026-12-14T20:00:00+00:00",
+      "kickoff_chile": "2026-12-14T17:00:00-03:00",
+      "status": "NS",
+      "odds": {
+        "h2h": {
+          "away": 2.85,
+          "home": 2.565,
+          "draw": 3.12
+        },
+        "totals": {
+          "Over:2.25": 1.865,
+          "Under:2.25": 1.935,
+          "Over:2.5": 2.07,
+          "Under:2.5": 1.72
+        },
+        "spreads": {
+          "away:-0.0": 2.09,
+          "home:0.0": 1.83,
+          "away:0.0": 2.055,
+          "away:1.0": 1.23,
+          "home:-1.0": 4.6
+        },
+        "bookmaker_count": 38
+      },
+      "odds_event_id": "1d1a2c119065ac2e071edcbb245bed65"
+    },
+    {
+      "id": "1575564",
+      "home": "Benfica",
+      "away": "SC Braga",
+      "league": "Primeira Liga",
+      "country": "Portugal",
+      "kickoff": "2026-12-14T20:15:00+00:00",
+      "kickoff_chile": "2026-12-14T17:15:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1576559",
+      "home": "Chaves",
+      "away": "FC Porto B",
+      "league": "Segunda Liga",
+      "country": "Portugal",
+      "kickoff": "2026-12-14T20:45:00+00:00",
+      "kickoff_chile": "2026-12-14T17:45:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1650030",
+      "home": "Hoppers",
+      "away": "Potters Tigers",
+      "league": "Premier Division",
+      "country": "Antigua-And-Barbuda",
+      "kickoff": "2026-12-14T23:00:00+00:00",
+      "kickoff_chile": "2026-12-14T20:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1656691",
+      "home": "U. Catolica",
+      "away": "Everton de Vina",
+      "league": "Primera División",
+      "country": "Chile",
+      "kickoff": "2026-12-14T23:00:00+00:00",
+      "kickoff_chile": "2026-12-14T20:00:00-03:00",
+      "status": "NS",
+      "odds": {
+        "h2h": {
+          "away": 3.6,
+          "home": 2.04,
+          "draw": 3.3
+        },
+        "totals": {
+          "Over:2.5": 2.02,
+          "Under:2.5": 1.79,
+          "Over:2.25": 1.73,
+          "Under:2.25": 1.91
+        },
+        "spreads": {
+          "away:0.5": 1.84,
+          "home:-0.5": 2.06,
+          "away:0.0": 2.71,
+          "home:0.0": 1.55,
+          "away:1.0": 1.39,
+          "home:-1.0": 3.15
+        },
+        "bookmaker_count": 39
+      },
+      "odds_event_id": "4f187b95a94aa710c1110225c05a7313"
+    }
+  ]
+}

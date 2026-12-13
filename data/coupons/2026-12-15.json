@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-15",
+  "status": "datos_incompletos",
+  "incomplete": true,
+  "kill_switch": false,
+  "kill_switch_reason": "",
+  "warnings": [
+    "Sin FOOTBALL_DATA_TOKEN; no hay fixtures.",
+    "odds soccer_germany_bundesliga: HTTP Error 401: Unauthorized",
+    "odds soccer_france_ligue_one: HTTP Error 401: Unauthorized",
+    "odds soccer_uefa_champs_league: HTTP Error 401: Unauthorized",
+    "odds soccer_uefa_europa_league: HTTP Error 401: Unauthorized",
+    "odds soccer_conmebol_copa_libertadores: HTTP Error 401: Unauthorized",
+    "odds soccer_conmebol_copa_sudamericana: HTTP Error 401: Unauthorized",
+    "odds soccer_brazil_campeonato: HTTP Error 401: Unauthorized",
+    "odds soccer_argentina_primera_division: HTTP Error 401: Unauthorized",
+    "odds soccer_usa_mls: HTTP Error 401: Unauthorized",
+    "odds soccer_efl_champ: HTTP Error 401: Unauthorized",
+    "odds soccer_spl: HTTP Error 401: Unauthorized",
+    "datos_incompletos: faltan fixtures y/o cuotas; no se inventan odds.",
+    "Sin candidatos con cuotas futuras. Cupón vacío."
+  ],
+  "usage_usd": 0.258782,
+  "picks": [],
+  "note": "Cupón de referencia para casas chilenas (Betano, Superbet, Coolbet, Latamwin, etc.). Coloca la apuesta a mano y márcala como apostada aquí cuando la hayas puesto."
+}

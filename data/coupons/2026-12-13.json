@@ -5,9 +5,9 @@
   "kill_switch": false,
   "kill_switch_reason": "",
   "warnings": [
-    "Pick anterior (United–Bayern 2027-01-20) descartado: no pertenecía al día del cupón. Re-ejecutar analyze --days 3."
+    "Sin candidatos con cuotas futuras. Cupón vacío."
   ],
   "usage_usd": 0.126283,
   "picks": [],
-  "note": "Cupón de referencia para casas chilenas (Betano, Superbet, Coolbet, Latamwin, etc.). Coloca la apuesta a mano y marca 'colocada' en el admin."
+  "note": "Cupón de referencia para casas chilenas (Betano, Superbet, Coolbet, Latamwin, etc.). Coloca la apuesta a mano y márcala como apostada aquí cuando la hayas puesto."
 }

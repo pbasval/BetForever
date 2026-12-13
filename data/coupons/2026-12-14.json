@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-14",
+  "status": "ok",
+  "incomplete": false,
+  "kill_switch": false,
+  "kill_switch_reason": "",
+  "warnings": [
+    "Forecast falló Leeds United U21 vs Brentford U21: None"
+  ],
+  "usage_usd": 0.258782,
+  "picks": [
+    {
+      "id": "dc_1x",
+      "market": "Doble oportunidad",
+      "selection": "Local o empate",
+      "odds": 1.98,
+      "model_prob": 0.53,
+      "implied_prob": 0.5051,
+      "edge": 0.0249,
+      "stake_clp": 63,
+      "confidence": 0.7,
+      "match_id": "1557512",
+      "home": "Hull City",
+      "away": "Tottenham",
+      "league": "Premier League",
+      "kickoff_chile": "2026-12-14T17:00:00-03:00",
+      "rationale": "Hull City marcha invicto en casa con alta tendencia al empate. Tottenham es favorito, pero sufre bajas ofensivas y podría rotar a Van de Ven en defensa. La paridad en la tabla y la solidez local sugieren un duelo cerrado, dándole valor al Under 2.5 y a la doble oportunidad local.",
+      "status": "propuesta",
+      "model": "gemini-3.1-pro-preview",
+      "copy_text": "Hull City vs Tottenham | Doble oportunidad: Local o empate | Cuota 1.98 | Apostar $63"
+    }
+  ],
+  "note": "Cupón de referencia para casas chilenas (Betano, Superbet, Coolbet, Latamwin, etc.). Coloca la apuesta a mano y márcala como apostada aquí cuando la hayas puesto."
+}
