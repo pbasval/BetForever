@@ -12,3 +12,6 @@ app/dist/
 htmlcov/
 .idea/
 .vscode/
+data/cache/context/*.json
+!data/cache/context/.gitkeep
+

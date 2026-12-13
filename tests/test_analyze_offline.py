@@ -16,7 +16,7 @@ def test_analyze_without_keys_does_not_invent_picks(monkeypatch, tmp_path):
     monkeypatch.setattr("pipeline.manifest.USAGE_DIR", tmp_path)
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
     monkeypatch.delenv("FOOTBALL_API_KEY", raising=False)
-    monkeypatch.delenv("ODDS_API_KEY", raising=False)
+    monkeypatch.delenv("BSD_API_KEY", raising=False)
     monkeypatch.delenv("FOOTBALL_DATA_TOKEN", raising=False)
     coupon = run_analyze(date(2026, 12, 13))
     assert coupon["picks"] == []

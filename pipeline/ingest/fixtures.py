@@ -11,7 +11,6 @@ from pipeline.timeutil import kickoff_date_chile, parse_iso, to_chile
 
 API_SPORTS = "https://v3.football.api-sports.io"
 FOOTBALL_DATA = "https://api.football-data.org/v4"
-ODDS_API = "https://api.the-odds-api.com/v4"
 
 
 def fetch_day_matches(day: date) -> dict[str, Any]:
@@ -19,7 +18,7 @@ def fetch_day_matches(day: date) -> dict[str, Any]:
     fixtures = _api_sports_fixtures(day, warnings)
     if not fixtures:
         fixtures = _football_data_matches(day, warnings)
-    odds_events, odds_warn = fetch_soccer_odds()
+    odds_events, odds_warn = fetch_soccer_odds(day)
     warnings.extend(odds_warn)
     matches = _join_fixtures_odds(fixtures, odds_events, day)
     incomplete = not fixtures or not odds_events
@@ -29,7 +28,7 @@ def fetch_day_matches(day: date) -> dict[str, Any]:
         "date": day.isoformat(),
         "source": {
             "fixtures": "api-sports" if fixtures else "none",
-            "odds": "the-odds-api" if odds_events else "none",
+            "odds": "bsd" if odds_events else "none",
         },
         "incomplete": incomplete,
         "warnings": warnings,
@@ -206,8 +205,10 @@ def _join_fixtures_odds(
         row["odds"] = {}
         if best_score >= 0.5 and best_i >= 0:
             used.add(best_i)
-            row["odds"] = odds_events[best_i].get("odds") or {}
-            row["odds_event_id"] = odds_events[best_i].get("id")
+            ev = odds_events[best_i]
+            row["odds"] = ev.get("odds") or {}
+            row["bsd_event_id"] = ev.get("id")
+            row["odds_event_id"] = ev.get("id")
         joined.append(row)
     for i, ev in enumerate(odds_events):
         if i in used:
@@ -226,6 +227,7 @@ def _join_fixtures_odds(
                 "kickoff_chile": to_chile(parse_iso(kickoff)).isoformat(),
                 "status": "NS",
                 "odds": ev.get("odds") or {},
+                "bsd_event_id": ev.get("id"),
                 "odds_event_id": ev.get("id"),
             }
         )

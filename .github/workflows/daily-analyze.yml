@@ -1,6 +1,10 @@
 name: Daily analyze
 
 on:
+  schedule:
+    # ~07:00 y ~12:00 America/Santiago (UTC-3 en verano; ajustar si cambia DST)
+    - cron: "0 10 * * *"
+    - cron: "0 15 * * *"
   workflow_dispatch:
     inputs:
       date:
@@ -25,7 +29,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           FOOTBALL_API_KEY: ${{ secrets.FOOTBALL_API_KEY }}
           FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
-          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+          BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
           TZ: America/Santiago
         run: |
           if [ -n "${{ github.event.inputs.date }}" ]; then

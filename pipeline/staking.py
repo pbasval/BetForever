@@ -238,8 +238,24 @@ def select_relaxed_picks(
         if stake < min_stake:
             continue
         remaining -= stake
-        out.append({**cand, "stake_clp": stake, "relaxed": True})
+        out.append(
+            {
+                **cand,
+                "stake_clp": stake,
+                "relaxed": True,
+                "conservadora": True,
+            }
+        )
     return out
+
+
+def guarantee_one_pick(
+    near_misses: list[dict[str, Any]],
+    cfg: dict[str, Any],
+    remaining_daily: float,
+) -> list[dict[str, Any]]:
+    """Si no hay picks estrictos, fuerza al menos 1 near-miss (conservadora)."""
+    return select_relaxed_picks(near_misses, cfg, remaining_daily, max_n=1)
 
 
 def evaluate_kill_switch(cfg: dict[str, Any], ledger: dict[str, Any], yield_30d: float | None) -> tuple[bool, str]:

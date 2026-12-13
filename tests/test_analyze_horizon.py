@@ -17,7 +17,7 @@ def test_run_analyze_horizon_writes_three_coupons(monkeypatch, tmp_path):
     monkeypatch.setattr("pipeline.manifest.USAGE_DIR", tmp_path)
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
     monkeypatch.delenv("FOOTBALL_API_KEY", raising=False)
-    monkeypatch.delenv("ODDS_API_KEY", raising=False)
+    monkeypatch.delenv("BSD_API_KEY", raising=False)
     monkeypatch.delenv("FOOTBALL_DATA_TOKEN", raising=False)
 
     out = run_analyze_horizon(date(2026, 12, 13), days=3)

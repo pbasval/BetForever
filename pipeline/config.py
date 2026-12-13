@@ -11,7 +11,7 @@ DEFAULTS: dict[str, Any] = {
     "kelly_fraction": 0.25,
     "max_stake_pct": 0.03,
     "max_daily_exposure_pct": 0.08,
-    "edge_threshold": 0.02,
+    "edge_threshold": 0.015,
     "min_stake_clp": 50,
     "kill_switch": False,
     "kill_switch_reason": "",

@@ -1,123 +1,307 @@
 from __future__ import annotations
 
 import os
+from datetime import date, timedelta
 from typing import Any
 
 from pipeline.http import request_json
 
-ODDS_API = "https://api.the-odds-api.com/v4"
+BSD_API = "https://sports.bzzoiro.com/api/v2"
 
-# Ligas con cuotas típicas en casas chilenas; 1 request por sport key.
-CURATED_SPORTS = [
-    "soccer_epl",
-    "soccer_spain_la_liga",
-    "soccer_italy_serie_a",
-    "soccer_germany_bundesliga",
-    "soccer_france_ligue_one",
-    "soccer_uefa_champs_league",
-    "soccer_uefa_europa_league",
-    "soccer_conmebol_copa_libertadores",
-    "soccer_conmebol_copa_sudamericana",
-    "soccer_brazil_campeonato",
-    "soccer_argentina_primera_division",
-    "soccer_usa_mls",
-    "soccer_efl_champ",
-    "soccer_spl",
+# Filtro blando por nombre de liga (BSD no usa sport keys de The Odds API).
+CURATED_LEAGUE_HINTS = [
+    "premier league",
+    "la liga",
+    "laliga",
+    "serie a",
+    "bundesliga",
+    "ligue 1",
+    "champions league",
+    "uefa champions",
+    "europa league",
+    "libertadores",
+    "sudamericana",
+    "brasileir",
+    "brazil",
+    "liga profesional",
+    "argentina",
+    "major league soccer",
+    "mls",
+    "championship",
+    "scottish premiership",
+    "premiership",
+    "primera división",
+    "primera division",
+    "chile",
+    "liga mx",
+    "liga bbva mx",
+    "primeira liga",
+    "eredivisie",
+    "copa del rey",
+    "fa cup",
+    "dfb-pokal",
+    "coupe de france",
+    "coppa italia",
 ]
 
 
-def fetch_soccer_odds() -> tuple[list[dict[str, Any]], list[str]]:
-    key = os.environ.get("ODDS_API_KEY", "").strip()
+def fetch_soccer_odds(day: date | None = None) -> tuple[list[dict[str, Any]], list[str]]:
+    """Cuotas consensus pre-partido desde BSD para la jornada (Chile ≈ UTC±1)."""
+    key = os.environ.get("BSD_API_KEY", "").strip()
     warnings: list[str] = []
     if not key:
-        return [], ["Sin ODDS_API_KEY; no hay cuotas de mercado."]
+        return [], ["Sin BSD_API_KEY; no hay cuotas de mercado."]
+
+    target = day or date.today()
+    # Ventana UTC amplia para no perder kickoffs cerca de medianoche Chile.
+    date_from = (target - timedelta(days=1)).isoformat()
+    date_to = (target + timedelta(days=1)).isoformat()
+    headers = {"Authorization": f"Token {key}", "Accept": "application/json"}
+
+    try:
+        stubs = _paginate_events(headers, date_from, date_to, warnings)
+    except Exception as exc:  # noqa: BLE001
+        return [], [f"bsd events: {exc}"]
+
+    curated = [ev for ev in stubs if _league_curated(ev.get("league"))]
+    if not curated:
+        curated = stubs
+        if stubs:
+            warnings.append("bsd: ningún filtro de liga coincidió; se usan todos los eventos del día.")
+
     events: list[dict[str, Any]] = []
-    for sport in CURATED_SPORTS:
+    for stub in curated:
+        eid = stub.get("id")
+        if eid is None:
+            continue
         try:
-            payload = request_json(
-                f"{ODDS_API}/sports/{sport}/odds",
-                params={
-                    "apiKey": key,
-                    "regions": "eu,uk",
-                    "markets": "h2h,totals,spreads",
-                    "oddsFormat": "decimal",
-                    "dateFormat": "iso",
-                },
+            odds = _fetch_event_odds(headers, int(eid))
+            ah = _fetch_asian_handicap(headers, int(eid))
+            if ah:
+                odds.setdefault("spreads", {}).update(ah)
+            if not odds.get("h2h") and not odds.get("totals") and not odds.get("btts") and not odds.get("spreads"):
+                continue
+            events.append(
+                {
+                    "id": eid,
+                    "home": stub.get("home"),
+                    "away": stub.get("away"),
+                    "sport_title": stub.get("league"),
+                    "kickoff": stub.get("kickoff"),
+                    "odds": odds,
+                }
             )
-            if not isinstance(payload, list):
-                continue
-            for ev in payload:
-                events.append(_normalize_event(ev, sport))
         except Exception as exc:  # noqa: BLE001
-            msg = str(exc)
-            if "404" in msg:
-                continue
-            warnings.append(f"odds {sport}: {exc}")
+            warnings.append(f"bsd odds {eid}: {exc}")
     return events, warnings
 
 
-def _normalize_event(ev: dict[str, Any], sport: str) -> dict[str, Any]:
-    home = ev.get("home_team")
-    away = ev.get("away_team")
-    odds = _consensus_odds(ev.get("bookmakers") or [], home, away)
+def normalize_bsd_shortcut_odds(raw: dict[str, Any] | None) -> dict[str, Any]:
+    """Mapea el bloque `/events/{id}/odds/` a la forma interna h2h/totals/btts."""
+    block = (raw or {}).get("odds") if isinstance(raw, dict) and "odds" in (raw or {}) else raw
+    block = block or {}
+    h2h: dict[str, float] = {}
+    if _num(block.get("home_win")):
+        h2h["home"] = _num(block["home_win"])
+    if _num(block.get("draw")):
+        h2h["draw"] = _num(block["draw"])
+    if _num(block.get("away_win")):
+        h2h["away"] = _num(block["away_win"])
+
+    totals: dict[str, float] = {}
+    if _num(block.get("over_25_goals")):
+        totals["Over:2.5"] = _num(block["over_25_goals"])
+    if _num(block.get("under_25_goals")):
+        totals["Under:2.5"] = _num(block["under_25_goals"])
+
+    btts: dict[str, float] = {}
+    if _num(block.get("btts_yes")):
+        btts["yes"] = _num(block["btts_yes"])
+    if _num(block.get("btts_no")):
+        btts["no"] = _num(block["btts_no"])
+
+    out: dict[str, Any] = {
+        "h2h": h2h,
+        "totals": totals,
+        "btts": btts,
+        "spreads": {},
+        "bookmaker_count": int(block.get("bookmaker_count") or 0) or None,
+    }
+    # Limpia vacíos para no ensuciar el join
+    if not out["bookmaker_count"]:
+        out.pop("bookmaker_count", None)
+    return out
+
+
+def normalize_live_odds_rows(rows: list[dict[str, Any]], pick_id: str | None = None) -> dict[str, float]:
+    """Extrae cuotas live consensus relevantes para un pick_id interno."""
+    by_market: dict[str, dict[str, float]] = {}
+    for row in rows or []:
+        market = (row.get("market") or "").lower()
+        outcome = (row.get("outcome") or "").upper()
+        price = row.get("decimal_odds")
+        if not isinstance(price, (int, float)) or price <= 1:
+            continue
+        by_market.setdefault(market, {})[outcome] = float(price)
+        # también lower outcome keys
+        by_market[market][(row.get("outcome") or "").lower()] = float(price)
+
+    mapped: dict[str, float] = {}
+    h2h = by_market.get("1x2") or {}
+    if "HOME" in h2h or "home" in h2h:
+        mapped["1x2_home"] = h2h.get("HOME") or h2h.get("home")
+    if "DRAW" in h2h or "draw" in h2h:
+        mapped["1x2_draw"] = h2h.get("DRAW") or h2h.get("draw")
+    if "AWAY" in h2h or "away" in h2h:
+        mapped["1x2_away"] = h2h.get("AWAY") or h2h.get("away")
+
+    ou = by_market.get("over_under_25") or {}
+    if "over" in {k.lower() for k in ou}:
+        mapped["ou_over_2_5"] = ou.get("over") or ou.get("OVER")
+    if "under" in {k.lower() for k in ou}:
+        mapped["ou_under_2_5"] = ou.get("under") or ou.get("UNDER")
+
+    btts = by_market.get("btts") or {}
+    if "yes" in btts:
+        mapped["btts_yes"] = btts["yes"]
+    if "no" in btts:
+        mapped["btts_no"] = btts["no"]
+
+    dc = by_market.get("double_chance") or {}
+    for key, mid in (("1X", "dc_1x"), ("12", "dc_12"), ("X2", "dc_x2")):
+        if key in dc:
+            mapped[mid] = dc[key]
+
+    if pick_id and pick_id in mapped:
+        return {pick_id: mapped[pick_id]}
+    # dc / ah prefixed ids
+    if pick_id:
+        if pick_id in mapped:
+            return {pick_id: mapped[pick_id]}
+        for k, v in mapped.items():
+            if pick_id.startswith(k) or k.startswith(pick_id.split("_")[0]):
+                return {pick_id: v, **mapped}
+    return {k: v for k, v in mapped.items() if v}
+
+
+def _paginate_events(
+    headers: dict[str, str],
+    date_from: str,
+    date_to: str,
+    warnings: list[str],
+) -> list[dict[str, Any]]:
+    out: list[dict[str, Any]] = []
+    offset = 0
+    limit = 200
+    while True:
+        payload = request_json(
+            f"{BSD_API}/events/",
+            headers=headers,
+            params={
+                "date_from": date_from,
+                "date_to": date_to,
+                "limit": limit,
+                "offset": offset,
+            },
+        )
+        results = _results(payload)
+        if not results:
+            break
+        for item in results:
+            stub = _normalize_event_stub(item)
+            if stub:
+                out.append(stub)
+        if len(results) < limit:
+            break
+        offset += limit
+        if offset > 5000:
+            warnings.append("bsd events: se truncó la paginación.")
+            break
+    return out
+
+
+def _normalize_event_stub(item: dict[str, Any]) -> dict[str, Any] | None:
+    eid = item.get("id")
+    home = item.get("home_team") or item.get("home")
+    away = item.get("away_team") or item.get("away")
+    kickoff = item.get("event_date") or item.get("kickoff") or item.get("date")
+    if eid is None or not home or not away or not kickoff:
+        return None
+    league = item.get("league_name")
+    if not league and isinstance(item.get("league"), dict):
+        league = item["league"].get("name")
+    elif not league and isinstance(item.get("league"), str):
+        league = item.get("league")
     return {
-        "id": ev.get("id"),
-        "sport_key": sport,
-        "sport_title": ev.get("sport_title"),
+        "id": eid,
         "home": home,
         "away": away,
-        "kickoff": ev.get("commence_time"),
-        "odds": odds,
+        "kickoff": kickoff,
+        "league": league,
+        "status": item.get("status"),
     }
 
 
-def _consensus_odds(bookmakers: list[dict[str, Any]], home: str | None, away: str | None) -> dict[str, Any]:
-    h2h: dict[str, list[float]] = {}
-    totals: dict[str, list[float]] = {}
-    spreads: dict[str, list[float]] = {}
-    for bk in bookmakers:
-        for market in bk.get("markets") or []:
-            key = market.get("key")
-            for oc in market.get("outcomes") or []:
-                price = oc.get("price")
-                if not isinstance(price, (int, float)):
-                    continue
-                name = oc.get("name")
-                if key == "h2h":
-                    label = _h2h_label(name, home, away)
-                    h2h.setdefault(label, []).append(float(price))
-                elif key == "totals":
-                    point = oc.get("point")
-                    label = f"{name}:{point}"
-                    totals.setdefault(label, []).append(float(price))
-                elif key == "spreads":
-                    point = oc.get("point")
-                    side = "home" if name == home else "away" if name == away else name
-                    label = f"{side}:{point}"
-                    spreads.setdefault(label, []).append(float(price))
-    return {
-        "h2h": {k: _median(v) for k, v in h2h.items()},
-        "totals": {k: _median(v) for k, v in totals.items()},
-        "spreads": {k: _median(v) for k, v in spreads.items()},
-        "bookmaker_count": len(bookmakers),
-    }
+def _fetch_event_odds(headers: dict[str, str], event_id: int) -> dict[str, Any]:
+    payload = request_json(f"{BSD_API}/events/{event_id}/odds/", headers=headers)
+    odds = normalize_bsd_shortcut_odds(payload if isinstance(payload, dict) else {})
+    # bookmaker_count a veces no viene en el shortcut
+    if isinstance(payload, dict) and payload.get("bookmaker_count"):
+        odds["bookmaker_count"] = int(payload["bookmaker_count"])
+    return odds
 
 
-def _h2h_label(name: str | None, home: str | None, away: str | None) -> str:
-    if name == home:
-        return "home"
-    if name == away:
-        return "away"
-    lowered = (name or "").lower()
-    if lowered in {"draw", "empate", "tie"}:
-        return "draw"
-    return name or "unknown"
+def _fetch_asian_handicap(headers: dict[str, str], event_id: int) -> dict[str, float]:
+    try:
+        payload = request_json(
+            f"{BSD_API}/odds/",
+            headers=headers,
+            params={
+                "event_id": event_id,
+                "market": "asian_handicap",
+                "bookmaker_slug": "consensus",
+                "is_live": "false",
+                "limit": 50,
+            },
+        )
+    except Exception:  # noqa: BLE001
+        return {}
+    spreads: dict[str, float] = {}
+    for row in _results(payload):
+        outcome = (row.get("outcome") or "").upper()
+        price = row.get("decimal_odds")
+        line = row.get("line")
+        if not isinstance(price, (int, float)) or line is None:
+            continue
+        side = "home" if outcome == "HOME" else "away" if outcome == "AWAY" else None
+        if not side:
+            continue
+        spreads[f"{side}:{line}"] = float(price)
+    return spreads
 
 
-def _median(values: list[float]) -> float:
-    xs = sorted(values)
-    n = len(xs)
-    mid = n // 2
-    if n % 2:
-        return round(xs[mid], 3)
-    return round((xs[mid - 1] + xs[mid]) / 2, 3)
+def _league_curated(name: str | None) -> bool:
+    if not name:
+        return False
+    low = name.lower()
+    return any(h in low for h in CURATED_LEAGUE_HINTS)
+
+
+def _results(payload: Any) -> list[dict[str, Any]]:
+    if isinstance(payload, list):
+        return [x for x in payload if isinstance(x, dict)]
+    if isinstance(payload, dict):
+        results = payload.get("results")
+        if isinstance(results, list):
+            return [x for x in results if isinstance(x, dict)]
+        # algunos endpoints envuelven en response
+        response = payload.get("response")
+        if isinstance(response, list):
+            return [x for x in response if isinstance(x, dict)]
+    return []
+
+
+def _num(v: Any) -> float | None:
+    if isinstance(v, (int, float)) and float(v) > 1:
+        return round(float(v), 3)
+    return None

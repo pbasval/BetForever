@@ -11,10 +11,16 @@ from pipeline.gemini_orch.usage import spent_today_usd
 from pipeline.ingest.fixtures import fetch_day_matches
 from pipeline.io_util import read_json, write_json
 from pipeline.manifest import refresh_manifest
-from pipeline.paths import CALIBRATION, COUPONS, LEDGER, MATCHES, PLAYBOOK
+from pipeline.paths import CALIBRATION, CONTEXT_CACHE, COUPONS, LEDGER, MATCHES, PLAYBOOK
 from pipeline.rag.store import retrieve, upsert_chunks
 from pipeline.screen import screen_candidates
-from pipeline.staking import best_edge_candidate, best_value_pick, evaluate_kill_switch, select_relaxed_picks
+from pipeline.staking import (
+    best_edge_candidate,
+    best_value_pick,
+    evaluate_kill_switch,
+    guarantee_one_pick,
+    select_relaxed_picks,
+)
 from pipeline.teams import load_teams, match_team_context
 from pipeline.timeutil import chile_today, kickoff_date_chile
 
@@ -46,18 +52,14 @@ def run_analyze(day: date | None = None) -> dict[str, Any]:
         cfg["kill_switch_reason"] = reason
         save_config(cfg)
 
-    bundle = fetch_day_matches(day)
-    write_json(MATCHES / f"{day.isoformat()}.json", bundle)
-    warnings = list(bundle.get("warnings") or [])
-    incomplete = bool(bundle.get("incomplete"))
-
+    # Sin gastar APIs deportivas ni Gemini si está pausado
     if kill:
         coupon = build_coupon(
             day=day.isoformat(),
             status="paused",
-            warnings=warnings + [reason],
+            warnings=[reason],
             picks=[],
-            incomplete=incomplete,
+            incomplete=False,
             kill_switch=True,
             kill_reason=reason,
             usage_usd=spent_today_usd(),
@@ -65,6 +67,11 @@ def run_analyze(day: date | None = None) -> dict[str, Any]:
         write_json(COUPONS / f"{day.isoformat()}.json", coupon)
         refresh_manifest()
         return coupon
+
+    bundle = fetch_day_matches(day)
+    write_json(MATCHES / f"{day.isoformat()}.json", bundle)
+    warnings = list(bundle.get("warnings") or [])
+    incomplete = bool(bundle.get("incomplete"))
 
     day_s = day.isoformat()
     matches = [
@@ -112,20 +119,19 @@ def run_analyze(day: date | None = None) -> dict[str, Any]:
     daily_cap = remaining
     rag_chunks_to_add: list[dict[str, Any]] = []
     rag_texts: list[str] = []
+    daily_budget = float(cfg["daily_budget_usd"])
 
     for match in candidates:
-        if not budget_ok(float(cfg["daily_budget_usd"])):
+        if not budget_ok(daily_budget):
             warnings.append("Presupuesto diario de tokens alcanzado; se detiene el análisis.")
             break
         team_stats = match_team_context(teams_store, match)
-        ctx_res = context_brief(match, allow_search=True, team_stats=team_stats)
-        context = ctx_res.get("data") if ctx_res.get("ok") else {"team_stats": team_stats}
-        if isinstance(context, dict) and "team_stats" not in context:
-            context["team_stats"] = team_stats
+        top = _is_top_league(match)
+        allow_search = top and budget_ok(daily_budget * 0.5)
+        context = _cached_or_fresh_context(match, day_s, allow_search=allow_search, team_stats=team_stats)
         snippets = _rag_snippets(match)
-        use_pro = _maybe_pro(match)
-        if use_pro and not budget_ok(float(cfg["daily_budget_usd"]) * 0.7):
-            use_pro = False
+        # Flash por defecto; Pro solo liga top y presupuesto holgado
+        use_pro = top and budget_ok(daily_budget * 0.7)
         fc = forecast_match(match, context or {}, snippets, playbook, use_pro=use_pro)
         if not fc.get("ok") or not isinstance(fc.get("data"), dict):
             warnings.append(f"Forecast falló {match.get('home')} vs {match.get('away')}: {fc.get('error')}")
@@ -152,6 +158,7 @@ def run_analyze(day: date | None = None) -> dict[str, Any]:
         rag_texts.append(text)
         meta = {
             "match_id": match.get("id"),
+            "bsd_event_id": match.get("bsd_event_id"),
             "home": match.get("home"),
             "away": match.get("away"),
             "league": match.get("league"),
@@ -169,12 +176,17 @@ def run_analyze(day: date | None = None) -> dict[str, Any]:
         picks.append({**pick, **meta})
 
     if not picks and near_misses:
+        # Garantía: al menos 1 pick conservador si hubo forecasts
         relaxed = select_relaxed_picks(near_misses, cfg, daily_cap, max_n=2)
+        if not relaxed:
+            relaxed = guarantee_one_pick(near_misses, cfg, daily_cap)
         if relaxed:
             picks.extend(relaxed)
-            warnings.append(f"Cupón rellenado con {len(relaxed)} picks bajo umbral (relaxed).")
+            warnings.append(
+                f"Cupón rellenado con {len(relaxed)} sugerencia(s) conservadora(s) (bajo umbral de valor)."
+            )
 
-    if rag_texts and has_api_key() and budget_ok(float(cfg["daily_budget_usd"])):
+    if rag_texts and has_api_key() and budget_ok(daily_budget):
         try:
             vecs = embed_texts(rag_texts)
             if len(vecs) == len(rag_chunks_to_add):
@@ -197,9 +209,43 @@ def run_analyze(day: date | None = None) -> dict[str, Any]:
     return coupon
 
 
-def _maybe_pro(match: dict[str, Any]) -> bool:
+def _is_top_league(match: dict[str, Any]) -> bool:
     league = f"{match.get('league') or ''}".lower()
     return any(k in league for k in ("champions", "premier", "libertadores", "mundial", "la liga"))
+
+
+def _context_cache_path(match: dict[str, Any], day_s: str):
+    mid = match.get("id") or f"{match.get('home')}_{match.get('away')}"
+    safe = "".join(c if c.isalnum() or c in "-_" else "_" for c in str(mid))[:80]
+    return CONTEXT_CACHE / f"{safe}_{day_s}.json"
+
+
+def _cached_or_fresh_context(
+    match: dict[str, Any],
+    day_s: str,
+    *,
+    allow_search: bool,
+    team_stats: dict[str, Any] | None,
+) -> dict[str, Any]:
+    path = _context_cache_path(match, day_s)
+    cached = read_json(path, default=None)
+    if isinstance(cached, dict) and cached.get("data"):
+        context = dict(cached["data"])
+        if team_stats and "team_stats" not in context:
+            context["team_stats"] = team_stats
+        return context
+
+    ctx_res = context_brief(match, allow_search=allow_search, team_stats=team_stats)
+    context = ctx_res.get("data") if ctx_res.get("ok") else {"team_stats": team_stats}
+    if not isinstance(context, dict):
+        context = {"team_stats": team_stats}
+    if team_stats and "team_stats" not in context:
+        context["team_stats"] = team_stats
+    try:
+        write_json(path, {"data": context, "model": ctx_res.get("model"), "ok": bool(ctx_res.get("ok"))})
+    except Exception:  # noqa: BLE001
+        pass
+    return context
 
 
 def _rag_snippets(match: dict[str, Any]) -> list[str]:

@@ -51,6 +51,7 @@ def test_join_keeps_fixture_odds_and_filters_unmatched_by_chile_day():
     assert "odds-tomorrow-only" not in ids
     matched = next(m for m in joined if m["id"] == "1")
     assert matched["odds"]["h2h"]["home"] == 2.1
+    assert matched["bsd_event_id"] == "same-day"
 
 
 def test_join_includes_unmatched_odds_only_for_same_chile_day():

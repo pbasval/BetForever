@@ -22,12 +22,20 @@ TIER_KEYWORDS = (
     ("brasil", 6),
     ("brazil", 6),
     ("argentina", 6),
+    ("mexico", 5),
+    ("eredivisie", 5),
+    ("portugal", 5),
     ("mundial", 10),
     ("world cup", 10),
 )
 
 
 def screen_candidates(matches: list[dict[str, Any]], max_n: int, now: datetime | None = None) -> list[dict[str, Any]]:
+    """Rankea candidatos futuros con h2h.
+
+    Prioriza ligas top y, a igualdad de nivel, kickoffs más lejanos
+    (evita quedarse sin cupón si el análisis corre tarde en el día).
+    """
     now = now or chile_now()
     ranked: list[tuple[float, dict[str, Any]]] = []
     for m in matches:
@@ -55,6 +63,9 @@ def screen_candidates(matches: list[dict[str, Any]], max_n: int, now: datetime |
         if prices:
             closeness = 1.0 / (1.0 + abs(min(prices) - 2.0))
         books = float((odds.get("bookmaker_count") or 1))
-        ranked.append((tier + closeness + min(books, 8) * 0.05, m))
+        # Prefer later kickoffs so late-day runs still have pool
+        hours_ahead = max(0.0, (ko - now).total_seconds() / 3600.0)
+        later_bonus = min(hours_ahead, 18.0) * 0.08
+        ranked.append((tier + closeness + min(books, 8) * 0.05 + later_bonus, m))
     ranked.sort(key=lambda x: x[0], reverse=True)
     return [m for _, m in ranked[:max_n]]

@@ -126,7 +126,9 @@ def run_settle() -> dict[str, Any]:
             )
             settled += 1
             changed = True
-            if has_api_key() and budget_ok(cfg["daily_budget_usd"]):
+            # Review LLM solo si queda presupuesto holgado (barato / opcional)
+            review_budget = float(cfg["daily_budget_usd"]) * 0.35
+            if has_api_key() and budget_ok(review_budget):
                 rev = review_pick(pick, pick["result"])
                 if rev.get("ok") and isinstance(rev.get("data"), dict):
                     pick["lesson"] = rev["data"].get("lesson")

@@ -3,6 +3,7 @@ from pipeline.staking import (
     best_edge_candidate,
     best_value_pick,
     evaluate_kill_switch,
+    guarantee_one_pick,
     implied_prob,
     kelly_fraction,
     select_relaxed_picks,
@@ -152,7 +153,46 @@ def test_select_relaxed_picks_top_two_by_edge():
     assert picks[0]["home"] == "C"
     assert picks[1]["home"] == "A"
     assert all(p["relaxed"] is True for p in picks)
+    assert all(p.get("conservadora") is True for p in picks)
     assert all(p["stake_clp"] >= 50 for p in picks)
+
+
+def test_guarantee_one_pick_forces_best_near_miss():
+    cfg = {
+        "bankroll_clp": 5000,
+        "kelly_fraction": 0.25,
+        "max_stake_pct": 0.03,
+        "min_stake_clp": 50,
+    }
+    candidates = [
+        {
+            "id": "1x2_home",
+            "market": "1X2",
+            "selection": "Local",
+            "odds": 2.0,
+            "model_prob": 0.505,
+            "implied_prob": 0.5,
+            "edge": 0.005,
+            "home": "A",
+            "away": "B",
+        },
+        {
+            "id": "1x2_away",
+            "market": "1X2",
+            "selection": "Visita",
+            "odds": 3.0,
+            "model_prob": 0.35,
+            "implied_prob": 1 / 3,
+            "edge": 0.0167,
+            "home": "C",
+            "away": "D",
+        },
+    ]
+    picks = guarantee_one_pick(candidates, cfg, remaining_daily=400)
+    assert len(picks) == 1
+    assert picks[0]["home"] == "C"
+    assert picks[0]["conservadora"] is True
+    assert picks[0]["stake_clp"] >= 50
 
 
 def test_kill_switch_drawdown():
