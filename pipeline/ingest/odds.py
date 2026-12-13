@@ -75,11 +75,9 @@ def fetch_soccer_odds(day: date | None = None) -> tuple[list[dict[str, Any]], li
         if eid is None:
             continue
         try:
+            # Solo shortcut consensus (1 request/partido). AH duplicaba el tiempo de Actions.
             odds = _fetch_event_odds(headers, int(eid))
-            ah = _fetch_asian_handicap(headers, int(eid))
-            if ah:
-                odds.setdefault("spreads", {}).update(ah)
-            if not odds.get("h2h") and not odds.get("totals") and not odds.get("btts") and not odds.get("spreads"):
+            if not odds.get("h2h") and not odds.get("totals") and not odds.get("btts"):
                 continue
             events.append(
                 {

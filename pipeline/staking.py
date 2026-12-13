@@ -70,40 +70,42 @@ def extract_market_odds(match_odds: dict[str, Any]) -> list[dict[str, Any]]:
     h2h = (match_odds or {}).get("h2h") or {}
     mapping = {"home": "1x2_home", "draw": "1x2_draw", "away": "1x2_away"}
     for key, mid in mapping.items():
-        if key in h2h:
+        if key in h2h and _valid_odds(h2h[key]):
             market, selection = MARKET_LABELS[mid]
             out.append({"id": mid, "market": market, "selection": selection, "odds": float(h2h[key])})
     if {"home", "draw"} <= h2h.keys() or {"home", "away"} <= h2h.keys():
         for dc_id, keys in (("dc_1x", ("home", "draw")), ("dc_12", ("home", "away")), ("dc_x2", ("draw", "away"))):
-            if all(k in h2h for k in keys):
-                p = sum(1 / h2h[k] for k in keys)
-                if p > 0:
+            if all(k in h2h and _valid_odds(h2h[k]) for k in keys):
+                p = sum(1 / float(h2h[k]) for k in keys)
+                syn = round(1 / p, 3) if p > 0 else 0.0
+                # Favoritos muy cortos pueden sintetizar DC <= 1; no son apostables.
+                if _valid_odds(syn):
                     market, selection = MARKET_LABELS[dc_id]
-                    out.append({"id": dc_id, "market": market, "selection": selection, "odds": round(1 / p, 3)})
+                    out.append({"id": dc_id, "market": market, "selection": selection, "odds": syn})
     totals = (match_odds or {}).get("totals") or {}
     for label, mid in (("Over:2.5", "ou_over_2_5"), ("Under:2.5", "ou_under_2_5")):
-        if label in totals:
+        if label in totals and _valid_odds(totals[label]):
             market, selection = MARKET_LABELS[mid]
             out.append({"id": mid, "market": market, "selection": selection, "odds": float(totals[label])})
         else:
             # some books use 2.5 as float string
             for k, v in totals.items():
-                if k.lower().startswith("over:") and str(k.split(":")[-1]) in {"2.5", "2.50"}:
+                if k.lower().startswith("over:") and str(k.split(":")[-1]) in {"2.5", "2.50"} and _valid_odds(v):
                     market, selection = MARKET_LABELS["ou_over_2_5"]
                     out.append({"id": "ou_over_2_5", "market": market, "selection": selection, "odds": float(v)})
-                if k.lower().startswith("under:") and str(k.split(":")[-1]) in {"2.5", "2.50"}:
+                if k.lower().startswith("under:") and str(k.split(":")[-1]) in {"2.5", "2.50"} and _valid_odds(v):
                     market, selection = MARKET_LABELS["ou_under_2_5"]
                     out.append({"id": "ou_under_2_5", "market": market, "selection": selection, "odds": float(v)})
     btts = (match_odds or {}).get("btts") or {}
     for key, mid in (("yes", "btts_yes"), ("no", "btts_no")):
-        if key in btts:
+        if key in btts and _valid_odds(btts[key]):
             market, selection = MARKET_LABELS[mid]
             out.append({"id": mid, "market": market, "selection": selection, "odds": float(btts[key])})
     spreads = (match_odds or {}).get("spreads") or {}
     for k, v in spreads.items():
         side, _, point = k.partition(":")
         mid = "ah_home" if side == "home" else "ah_away" if side == "away" else None
-        if not mid:
+        if not mid or not _valid_odds(v):
             continue
         market, selection = MARKET_LABELS[mid]
         out.append(
@@ -119,11 +121,18 @@ def extract_market_odds(match_odds: dict[str, Any]) -> list[dict[str, Any]]:
     seen: set[str] = set()
     unique = []
     for row in out:
-        if row["id"] in seen:
+        if row["id"] in seen or not _valid_odds(row.get("odds")):
             continue
         seen.add(row["id"])
         unique.append(row)
     return unique
+
+
+def _valid_odds(value: Any) -> bool:
+    try:
+        return float(value) > 1.0
+    except (TypeError, ValueError):
+        return False
 
 
 def _resolve_prob(probs: dict[str, float], market_id: str) -> float | None:
@@ -148,7 +157,7 @@ def best_edge_candidate(
     best_edge = float("-inf")
     for mkt in markets:
         p = _resolve_prob(probs, mkt["id"])
-        if p is None:
+        if p is None or not _valid_odds(mkt.get("odds")):
             continue
         implied = implied_prob(mkt["odds"])
         edge = float(p) - implied
@@ -176,7 +185,7 @@ def best_value_pick(
     best_edge = cfg["edge_threshold"]
     for mkt in markets:
         p = _resolve_prob(probs, mkt["id"])
-        if p is None:
+        if p is None or not _valid_odds(mkt.get("odds")):
             continue
         implied = implied_prob(mkt["odds"])
         edge = float(p) - implied

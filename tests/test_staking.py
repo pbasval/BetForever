@@ -49,6 +49,33 @@ def test_stake_respects_min_and_daily_cap():
     assert tiny == 0  # 5000 * 0.25 * 0.02 = 50 < 100
 
 
+def test_extract_skips_invalid_and_synthetic_dc_below_one():
+    from pipeline.staking import extract_market_odds
+
+    # Favorito extremo: DC 1X sintetizada queda <= 1 y no debe entrar.
+    odds = {"h2h": {"home": 1.05, "draw": 12.0, "away": 25.0}}
+    markets = extract_market_odds(odds)
+    ids = {m["id"] for m in markets}
+    assert "1x2_home" in ids
+    assert "dc_1x" not in ids
+    assert all(m["odds"] > 1 for m in markets)
+
+
+def test_best_value_pick_survives_invalid_odds():
+    cfg = {
+        "bankroll_clp": 5000,
+        "kelly_fraction": 0.25,
+        "max_stake_pct": 0.03,
+        "min_stake_clp": 50,
+        "edge_threshold": 0.02,
+    }
+    forecast = {"probs": {"1x2_home": 0.9, "dc_1x": 0.95}, "confidence": 0.6}
+    odds = {"h2h": {"home": 1.02, "draw": 15.0, "away": 30.0}}
+    # No debe lanzar ValueError aunque la DC sintética sea inválida.
+    pick = best_value_pick(forecast, odds, cfg, 400)
+    assert pick is None or pick["odds"] > 1
+
+
 def test_best_value_pick_skips_without_edge():
     cfg = {
         "bankroll_clp": 5000,
