@@ -1,0 +1,9 @@
+{
+  "updated_at": null,
+  "rules": [
+    "No apostar si falta cuota de mercado o el partido ya comenzó en hora Chile.",
+    "Desconfiar de overconfidence en locales de ligas menores.",
+    "Priorizar mercados líquidos: 1X2, Más/Menos 2.5, Ambos marcan."
+  ],
+  "biases": []
+}

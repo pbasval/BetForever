@@ -1,0 +1,192 @@
+from __future__ import annotations
+
+from datetime import date
+from typing import Any
+
+from pipeline.config import load_config, save_config
+from pipeline.coupon import build_coupon
+from pipeline.gemini_orch.client import budget_ok, embed_texts, has_api_key
+from pipeline.gemini_orch.nodes import context_brief, forecast_match
+from pipeline.gemini_orch.usage import spent_today_usd
+from pipeline.ingest.fixtures import fetch_day_matches
+from pipeline.io_util import read_json, write_json
+from pipeline.manifest import refresh_manifest
+from pipeline.paths import CALIBRATION, COUPONS, LEDGER, MATCHES, PLAYBOOK
+from pipeline.rag.store import retrieve, upsert_chunks
+from pipeline.screen import screen_candidates
+from pipeline.staking import best_value_pick, evaluate_kill_switch
+from pipeline.timeutil import chile_today
+
+
+def run_analyze(day: date | None = None) -> dict[str, Any]:
+    day = day or chile_today()
+    cfg = load_config()
+    ledger = read_json(LEDGER, default={"peak_bankroll_clp": cfg["bankroll_clp"], "entries": []})
+    cal = read_json(CALIBRATION, default={}) or {}
+    kill, reason = evaluate_kill_switch(cfg, ledger, cal.get("last_yield_30d"))
+    if kill and not cfg.get("kill_switch"):
+        cfg["kill_switch"] = True
+        cfg["kill_switch_reason"] = reason
+        save_config(cfg)
+
+    bundle = fetch_day_matches(day)
+    write_json(MATCHES / f"{day.isoformat()}.json", bundle)
+    warnings = list(bundle.get("warnings") or [])
+    incomplete = bool(bundle.get("incomplete"))
+
+    if kill:
+        coupon = build_coupon(
+            day=day.isoformat(),
+            status="paused",
+            warnings=warnings + [reason],
+            picks=[],
+            incomplete=incomplete,
+            kill_switch=True,
+            kill_reason=reason,
+            usage_usd=spent_today_usd(),
+        )
+        write_json(COUPONS / f"{day.isoformat()}.json", coupon)
+        refresh_manifest()
+        return coupon
+
+    matches = bundle.get("matches") or []
+    candidates = screen_candidates(matches, int(cfg["max_candidates"]))
+    if not candidates:
+        warnings.append("Sin candidatos con cuotas futuras. Cupón vacío.")
+        coupon = build_coupon(
+            day=day.isoformat(),
+            status="empty" if not incomplete else "datos_incompletos",
+            warnings=warnings,
+            picks=[],
+            incomplete=incomplete,
+            kill_switch=False,
+            usage_usd=spent_today_usd(),
+        )
+        write_json(COUPONS / f"{day.isoformat()}.json", coupon)
+        refresh_manifest()
+        return coupon
+
+    if not has_api_key():
+        warnings.append("Sin GEMINI_API_KEY: no se generan picks (no se inventan probabilidades).")
+        coupon = build_coupon(
+            day=day.isoformat(),
+            status="datos_incompletos",
+            warnings=warnings,
+            picks=[],
+            incomplete=True,
+            kill_switch=False,
+            usage_usd=spent_today_usd(),
+        )
+        write_json(COUPONS / f"{day.isoformat()}.json", coupon)
+        refresh_manifest()
+        return coupon
+
+    playbook = read_json(PLAYBOOK, default={"rules": [], "biases": []})
+    picks: list[dict[str, Any]] = []
+    remaining = float(cfg["bankroll_clp"]) * float(cfg["max_daily_exposure_pct"])
+    rag_chunks_to_add: list[dict[str, Any]] = []
+    rag_texts: list[str] = []
+
+    for match in candidates:
+        if not budget_ok(float(cfg["daily_budget_usd"])):
+            warnings.append("Presupuesto diario de tokens alcanzado; se detiene el análisis.")
+            break
+        ctx_res = context_brief(match)
+        context = ctx_res.get("data") if ctx_res.get("ok") else {}
+        snippets = _rag_snippets(match)
+        use_pro = _maybe_pro(match)
+        if use_pro and not budget_ok(float(cfg["daily_budget_usd"]) * 0.7):
+            use_pro = False
+        fc = forecast_match(match, context or {}, snippets, playbook, use_pro=use_pro)
+        if not fc.get("ok") or not isinstance(fc.get("data"), dict):
+            warnings.append(f"Forecast falló {match.get('home')} vs {match.get('away')}: {fc.get('error')}")
+            continue
+        data = fc["data"]
+        _normalize_probs(data)
+        pick = best_value_pick(data, match.get("odds") or {}, cfg, remaining)
+        rationale = data.get("rationale")
+        text = (
+            f"{match.get('home')} vs {match.get('away')} ({match.get('league')}): "
+            f"{rationale or ''} ctx={context}"
+        )[:1200]
+        rag_chunks_to_add.append(
+            {
+                "date": day.isoformat(),
+                "home": match.get("home"),
+                "away": match.get("away"),
+                "league": match.get("league"),
+                "text": text,
+                "kind": "preview",
+            }
+        )
+        rag_texts.append(text)
+        if not pick:
+            continue
+        remaining -= pick["stake_clp"]
+        picks.append(
+            {
+                **pick,
+                "match_id": match.get("id"),
+                "home": match.get("home"),
+                "away": match.get("away"),
+                "league": match.get("league"),
+                "kickoff_chile": match.get("kickoff_chile"),
+                "rationale": rationale,
+                "status": "propuesta",
+                "model": fc.get("model"),
+            }
+        )
+
+    if rag_texts and has_api_key() and budget_ok(float(cfg["daily_budget_usd"])):
+        try:
+            vecs = embed_texts(rag_texts)
+            if len(vecs) == len(rag_chunks_to_add):
+                upsert_chunks(rag_chunks_to_add, vecs)
+        except Exception as exc:  # noqa: BLE001
+            warnings.append(f"RAG upsert: {exc}")
+
+    status = "ok" if picks else ("empty" if not incomplete else "datos_incompletos")
+    coupon = build_coupon(
+        day=day.isoformat(),
+        status=status,
+        warnings=warnings,
+        picks=picks,
+        incomplete=incomplete,
+        kill_switch=False,
+        usage_usd=spent_today_usd(),
+    )
+    write_json(COUPONS / f"{day.isoformat()}.json", coupon)
+    refresh_manifest()
+    return coupon
+
+
+def _maybe_pro(match: dict[str, Any]) -> bool:
+    league = f"{match.get('league') or ''}".lower()
+    return any(k in league for k in ("champions", "premier", "libertadores", "mundial", "la liga"))
+
+
+def _rag_snippets(match: dict[str, Any]) -> list[str]:
+    query = f"{match.get('home')} {match.get('away')} {match.get('league')} forma reciente lesiones"
+    try:
+        vecs = embed_texts([query])
+    except Exception:
+        return []
+    if not vecs:
+        return []
+    hits = retrieve(vecs[0], {"home": match.get("home"), "away": match.get("away")}, k=8)
+    return [str(h.get("text") or "") for h in hits if h.get("text")]
+
+
+def _normalize_probs(data: dict[str, Any]) -> None:
+    probs = data.get("probs")
+    if not isinstance(probs, dict):
+        data["probs"] = {}
+        return
+    clean = {}
+    for k, v in probs.items():
+        try:
+            fv = float(v)
+        except (TypeError, ValueError):
+            continue
+        clean[str(k)] = min(0.95, max(0.02, fv))
+    data["probs"] = clean

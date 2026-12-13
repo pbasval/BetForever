@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BetForeverCoupon",
+  "type": "object",
+  "required": ["date", "status", "picks"],
+  "properties": {
+    "date": { "type": "string" },
+    "status": { "type": "string" },
+    "incomplete": { "type": "boolean" },
+    "kill_switch": { "type": "boolean" },
+    "warnings": { "type": "array", "items": { "type": "string" } },
+    "picks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["market", "selection", "odds", "stake_clp"],
+        "properties": {
+          "market": { "type": "string" },
+          "selection": { "type": "string" },
+          "odds": { "type": "number" },
+          "stake_clp": { "type": "integer" },
+          "status": { "type": "string" },
+          "copy_text": { "type": "string" }
+        }
+      }
+    }
+  }
+}

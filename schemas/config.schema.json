@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BetForeverConfig",
+  "type": "object",
+  "required": ["bankroll_clp", "kelly_fraction", "edge_threshold", "timezone"],
+  "properties": {
+    "bankroll_clp": { "type": "number", "minimum": 0 },
+    "kelly_fraction": { "type": "number", "minimum": 0, "maximum": 1 },
+    "max_stake_pct": { "type": "number", "minimum": 0, "maximum": 1 },
+    "max_daily_exposure_pct": { "type": "number", "minimum": 0, "maximum": 1 },
+    "edge_threshold": { "type": "number", "minimum": 0, "maximum": 1 },
+    "min_stake_clp": { "type": "number", "minimum": 0 },
+    "kill_switch": { "type": "boolean" },
+    "kill_switch_reason": { "type": "string" },
+    "timezone": { "type": "string" }
+  }
+}

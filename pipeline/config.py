@@ -1,0 +1,35 @@
+from __future__ import annotations
+
+from copy import deepcopy
+from typing import Any
+
+from pipeline.io_util import read_json, write_json
+from pipeline.paths import CONFIG_PATH
+
+DEFAULTS: dict[str, Any] = {
+    "bankroll_clp": 5000,
+    "kelly_fraction": 0.25,
+    "max_stake_pct": 0.03,
+    "max_daily_exposure_pct": 0.08,
+    "edge_threshold": 0.04,
+    "min_stake_clp": 100,
+    "kill_switch": False,
+    "kill_switch_reason": "",
+    "kill_drawdown_pct": 0.25,
+    "kill_yield_30d": -0.1,
+    "timezone": "America/Santiago",
+    "max_candidates": 8,
+    "daily_budget_usd": 0.4,
+    "starting_bankroll_clp": 5000,
+}
+
+
+def load_config() -> dict[str, Any]:
+    raw = read_json(CONFIG_PATH, default={}) or {}
+    cfg = deepcopy(DEFAULTS)
+    cfg.update(raw)
+    return cfg
+
+
+def save_config(cfg: dict[str, Any]) -> None:
+    write_json(CONFIG_PATH, cfg)
