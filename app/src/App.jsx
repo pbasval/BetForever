@@ -26,11 +26,13 @@ import {
   resolveBsdEventId,
   setBsdToken,
 } from "./bsd.js";
+import { SCOPE_LEAGUES } from "./scope.js";
 
 const BOARD_OFFSETS = [0, 1, 2];
 const WF_ANALYZE = "daily-analyze.yml";
 const WF_SETTLE = "settle.yml";
 const WF_LEARN = "weekly-learn.yml";
+const WF_LIVE = "live-sample.yml";
 
 function useStore() {
   const [repo, setRepo] = useState(detectRepo);
@@ -46,6 +48,7 @@ function useStore() {
   const [calibration, setCalibration] = useState({ by_market: {} });
   const [usage, setUsage] = useState({ by_day: {}, by_month: {}, calls: [] });
   const [coupons, setCoupons] = useState([]);
+  const [liveSample, setLiveSample] = useState(null);
   const [job, setJob] = useState(null);
   const base = dataBase(repo);
   const today = chileDate();
@@ -55,7 +58,7 @@ function useStore() {
     setLoading(true);
     setErr("");
     try {
-      const [cfg, man, led, pb, cal, usg, betsFile, teamsFile] = await Promise.all([
+      const [cfg, man, led, pb, cal, usg, betsFile, teamsFile, liveFile] = await Promise.all([
         getJson(`${base}/config.json`),
         getJson(`${base}/manifest.json`).catch(() => ({ coupons: [] })),
         getJson(`${base}/learning/ledger.json`).catch(() => ({ entries: [] })),
@@ -64,6 +67,7 @@ function useStore() {
         getJson(`${base}/usage/summary.json`).catch(() => ({ by_day: {}, by_month: {}, calls: [] })),
         getJson(`${base}/learning/bets.json`).catch(() => ({ entries: [] })),
         getJson(`${base}/learning/teams.json`).catch(() => ({ teams: {} })),
+        getJson(`${base}/coupons/live_sample.json`).catch(() => null),
       ]);
       setConfig(cfg);
       setLedger(led);
@@ -72,6 +76,7 @@ function useStore() {
       setUsage(usg);
       setBets(betsFile);
       setTeams(teamsFile);
+      setLiveSample(liveFile);
 
       const nextBoards = {};
       await Promise.all(
@@ -218,6 +223,7 @@ function useStore() {
     calibration,
     usage,
     coupons,
+    liveSample,
     today,
     job,
     setJob,
@@ -301,16 +307,29 @@ function PickCard({ pick, onPlaced, onSkip }) {
   const adv = advantagePct(pick);
   const kickoff = formatKickoff(pick.kickoff_chile);
   const conservadora = pick.relaxed || pick.conservadora;
+  const isParlay = pick.type === "parlay" || Boolean(pick.legs?.length);
   const canAct = Boolean(onPlaced || onSkip);
+  const matchTitle = isParlay
+    ? pick.parlay_kind === "same_match"
+      ? `${pick.home} vs ${pick.away}`
+      : `Combinada · ${(pick.legs || []).length} partidos`
+    : `${pick.home} vs ${pick.away}`;
   return (
-    <article className="card pick">
+    <article className={`card pick${isParlay ? " pick-parlay" : ""}`}>
       <div className="pick-top">
         <div>
-          <div className="pick-match">
-            {pick.home} vs {pick.away}
-          </div>
+          <div className="pick-match">{matchTitle}</div>
           <div className="pick-meta">
-            {pick.league && <span className="badge">{pick.league}</span>}
+            {isParlay && (
+              <span className="badge accent">
+                {pick.parlay_kind === "same_match" ? "Combinada mismo partido" : "Combinada multi"}
+              </span>
+            )}
+            {pick.live && <span className="badge accent">En vivo</span>}
+            {pick.league && !isParlay && <span className="badge">{pick.league}</span>}
+            {isParlay && pick.parlay_kind === "same_match" && pick.league && (
+              <span className="badge">{pick.league}</span>
+            )}
             {kickoff && <span className="badge">{kickoff}</span>}
             {conservadora && <span className="badge accent">Conservadora</span>}
           </div>
@@ -321,9 +340,26 @@ function PickCard({ pick, onPlaced, onSkip }) {
       </div>
 
       <p className="pick-instruction">{describePick(pick)}</p>
-      <p className="hint" style={{ marginTop: "-0.35rem" }}>
-        Mercado: {marketLabel(pick)}
-      </p>
+      {!isParlay && (
+        <p className="hint" style={{ marginTop: "-0.35rem" }}>
+          Mercado: {marketLabel(pick)}
+        </p>
+      )}
+
+      {isParlay && (
+        <ul className="parlay-legs">
+          {(pick.legs || []).map((leg, i) => (
+            <li key={`${leg.match_id}-${leg.id}-${i}`}>
+              <strong>
+                {leg.home} vs {leg.away}
+              </strong>
+              <span>
+                {marketLabel(leg) || `${leg.market}: ${leg.selection}`} · cuota {leg.odds}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
 
       <div className="pick-strip">
         <div className="cell">
@@ -374,8 +410,59 @@ function PickCard({ pick, onPlaced, onSkip }) {
   );
 }
 
+function ScopePicker({ config, saveConfig, disabled }) {
+  const selected = new Set(config?.scope_leagues || []);
+  const [msg, setMsg] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  const toggle = async (id) => {
+    if (!config || busy || disabled) return;
+    const nextIds = selected.has(id)
+      ? (config.scope_leagues || []).filter((x) => x !== id)
+      : [...(config.scope_leagues || []), id];
+    setBusy(true);
+    setMsg("");
+    try {
+      await saveConfig({ ...config, scope_leagues: nextIds }, "admin: actualizar alcance de ligas");
+      setMsg(nextIds.length ? `Alcance: ${nextIds.length} ligas` : "Alcance: todas las ligas curadas");
+    } catch (e) {
+      setMsg(e.message);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <div className="card scope-card">
+      <h2>Alcance de ligas</h2>
+      <p className="hint">
+        Elegí ligas para acotar la búsqueda (menos tiempo y costo). Vacío = todas las curadas. Guardá y después
+        forzá análisis o esperá el job automático.
+      </p>
+      <div className="scope-grid">
+        {SCOPE_LEAGUES.map((lg) => {
+          const on = selected.has(lg.id);
+          return (
+            <button
+              key={lg.id}
+              type="button"
+              className={`scope-chip${on ? " on" : ""}`}
+              disabled={busy || disabled}
+              aria-pressed={on}
+              onClick={() => toggle(lg.id)}
+            >
+              {lg.label}
+            </button>
+          );
+        })}
+      </div>
+      {msg && <p className="hint">{msg}</p>}
+    </div>
+  );
+}
+
 function Sugerencias({ store }) {
-  const { boards, boardDates, saveCoupon, recordBet, load } = store;
+  const { boards, boardDates, saveCoupon, recordBet, load, config, saveConfig, liveSample, token } = store;
   const [activeDate, setActiveDate] = useState(boardDates[0]);
   const [msg, setMsg] = useState("");
 
@@ -420,7 +507,7 @@ function Sugerencias({ store }) {
       <div className="page-head">
         <h1>Sugerencias</h1>
         <p className="lead">
-          Se actualizan solas (mañana y mediodía). Vos solo mirás, apostás a mano en tu casa y marcás aquí si querés.
+          Elegí el alcance de ligas, mirá simples y combinadas, apostá a mano y marcá aquí si querés.
         </p>
         <div className="actions" style={{ marginTop: "0.65rem" }}>
           <button className="ghost" type="button" onClick={() => load()}>
@@ -429,6 +516,34 @@ function Sugerencias({ store }) {
         </div>
       </div>
       {msg && <p className="lead">{msg}</p>}
+
+      <ScopePicker config={config} saveConfig={saveConfig} disabled={!token} />
+
+      {liveSample?.live && (
+        <div className="card live-sample-card">
+          <h2>Muestra en vivo</h2>
+          {(liveSample.warnings || []).slice(0, 2).map((w) => (
+            <p key={w} className="hint">
+              {w}
+            </p>
+          ))}
+          {liveSample.candidate && (
+            <p className="lead">
+              {liveSample.candidate.home} vs {liveSample.candidate.away}
+              {liveSample.candidate.minute != null ? ` · min ${liveSample.candidate.minute}` : ""}
+              {liveSample.candidate.home_score != null
+                ? ` · ${liveSample.candidate.home_score}-${liveSample.candidate.away_score}`
+                : ""}
+            </p>
+          )}
+          {(liveSample.picks || []).map((p, i) => (
+            <PickCard key={`live-${p.id}-${i}`} pick={p} />
+          ))}
+          {(!liveSample.picks || liveSample.picks.length === 0) && (
+            <p className="hint">Sin picks en la muestra aún. Dispará «Muestra en vivo» en Sistema.</p>
+          )}
+        </div>
+      )}
 
       <div className="day-tabs" role="tablist" aria-label="Día del cupón">
         {BOARD_OFFSETS.map((offset) => {
@@ -629,12 +744,27 @@ function Sistema({ store }) {
           <div className="ops-item">
             <div>
               <strong>Forzar análisis ahora</strong>
-              <p className="hint">Solo si los cupones están viejos. Normalmente corre ~7:00 y ~12:00 Chile.</p>
+              <p className="hint">Solo si los cupones están viejos. Usa el alcance de ligas guardado. Normalmente ~7:00 y ~12:00 Chile.</p>
             </div>
             <button
               type="button"
               disabled={busy}
               onClick={() => run(() => runWorkflow(WF_ANALYZE, "Análisis", {}), "Análisis")}
+            >
+              Ejecutar
+            </button>
+          </div>
+          <div className="ops-item">
+            <div>
+              <strong>Muestra en vivo</strong>
+              <p className="hint">
+                Elige un partido en curso de tus ligas y genera oportunidades (simple + combinada mismo partido).
+              </p>
+            </div>
+            <button
+              type="button"
+              disabled={busy}
+              onClick={() => run(() => runWorkflow(WF_LIVE, "Muestra en vivo", {}), "Muestra en vivo")}
             >
               Ejecutar
             </button>

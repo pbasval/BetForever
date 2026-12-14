@@ -13,14 +13,25 @@ API_SPORTS = "https://v3.football.api-sports.io"
 FOOTBALL_DATA = "https://api.football-data.org/v4"
 
 
-def fetch_day_matches(day: date) -> dict[str, Any]:
+def fetch_day_matches(day: date, league_hints: list[str] | None = None) -> dict[str, Any]:
     warnings: list[str] = []
     fixtures = _api_sports_fixtures(day, warnings)
     if not fixtures:
         fixtures = _football_data_matches(day, warnings)
-    odds_events, odds_warn = fetch_soccer_odds(day)
+    if league_hints:
+        fixtures = [
+            f
+            for f in fixtures
+            if any(h in f"{f.get('league') or ''} {f.get('country') or ''}".lower() for h in league_hints)
+        ]
+    odds_events, odds_warn = fetch_soccer_odds(day, league_hints=league_hints)
     warnings.extend(odds_warn)
     matches = _join_fixtures_odds(fixtures, odds_events, day)
+    if league_hints:
+        from pipeline.scope import filter_matches_by_scope
+
+        matches = filter_matches_by_scope(matches, league_hints)
+        warnings.append(f"Alcance ligas activo: {len(matches)} partidos tras filtro.")
     incomplete = not fixtures or not odds_events
     if incomplete:
         warnings.append("datos_incompletos: faltan fixtures y/o cuotas; no se inventan odds.")
@@ -33,6 +44,7 @@ def fetch_day_matches(day: date) -> dict[str, Any]:
         "incomplete": incomplete,
         "warnings": warnings,
         "matches": matches,
+        "scope_hints": list(league_hints) if league_hints else [],
     }
 
 

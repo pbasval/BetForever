@@ -1,4 +1,4 @@
-from pipeline.settle import settle_pick
+from pipeline.settle import settle_parlay, settle_pick
 
 
 def test_1x2_and_totals():

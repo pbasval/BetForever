@@ -11,8 +11,10 @@ from pipeline.gemini_orch.usage import spent_today_usd
 from pipeline.ingest.fixtures import fetch_day_matches
 from pipeline.io_util import read_json, write_json
 from pipeline.manifest import refresh_manifest
+from pipeline.parlay import build_parlay_picks
 from pipeline.paths import CALIBRATION, CONTEXT_CACHE, COUPONS, LEDGER, MATCHES, PLAYBOOK
 from pipeline.rag.store import retrieve, upsert_chunks
+from pipeline.scope import resolve_league_hints
 from pipeline.screen import screen_candidates
 from pipeline.staking import (
     best_edge_candidate,
@@ -23,6 +25,7 @@ from pipeline.staking import (
 )
 from pipeline.teams import load_teams, match_team_context
 from pipeline.timeutil import chile_today, kickoff_date_chile
+from pipeline.value_legs import collect_value_legs
 
 
 def run_analyze_horizon(start: date | None = None, days: int = 3) -> dict[str, Any]:
@@ -68,10 +71,13 @@ def run_analyze(day: date | None = None) -> dict[str, Any]:
         refresh_manifest()
         return coupon
 
-    bundle = fetch_day_matches(day)
+    league_hints = resolve_league_hints(cfg.get("scope_leagues"))
+    bundle = fetch_day_matches(day, league_hints=league_hints)
     write_json(MATCHES / f"{day.isoformat()}.json", bundle)
     warnings = list(bundle.get("warnings") or [])
     incomplete = bool(bundle.get("incomplete"))
+    if league_hints:
+        warnings.append(f"Alcance: {', '.join(cfg.get('scope_leagues') or [])}")
 
     day_s = day.isoformat()
     matches = [
@@ -80,7 +86,11 @@ def run_analyze(day: date | None = None) -> dict[str, Any]:
         if (m.get("kickoff") or m.get("kickoff_chile"))
         and kickoff_date_chile(m.get("kickoff") or m.get("kickoff_chile")) == day_s
     ]
-    candidates = screen_candidates(matches, int(cfg["max_candidates"]))
+    # Con alcance estrecho, no hace falta pedir 12 candidatos.
+    max_cand = int(cfg["max_candidates"])
+    if league_hints:
+        max_cand = min(max_cand, max(4, len(matches)))
+    candidates = screen_candidates(matches, max_cand)
     if not candidates:
         warnings.append("Sin candidatos con cuotas futuras. Cupón vacío.")
         coupon = build_coupon(
@@ -115,6 +125,7 @@ def run_analyze(day: date | None = None) -> dict[str, Any]:
     teams_store = load_teams()
     picks: list[dict[str, Any]] = []
     near_misses: list[dict[str, Any]] = []
+    leg_pool: list[dict[str, Any]] = []
     remaining = float(cfg["bankroll_clp"]) * float(cfg["max_daily_exposure_pct"])
     daily_cap = remaining
     rag_chunks_to_add: list[dict[str, Any]] = []
@@ -138,6 +149,13 @@ def run_analyze(day: date | None = None) -> dict[str, Any]:
             continue
         data = fc["data"]
         _normalize_probs(data)
+        if data.get("confidence") is not None:
+            try:
+                data["confidence"] = float(data["confidence"])
+            except (TypeError, ValueError):
+                data["confidence"] = 0.4
+        else:
+            data["confidence"] = 0.4
         match_odds = match.get("odds") or {}
         pick = best_value_pick(data, match_odds, cfg, remaining)
         rationale = data.get("rationale")
@@ -166,7 +184,9 @@ def run_analyze(day: date | None = None) -> dict[str, Any]:
             "rationale": rationale,
             "status": "propuesta",
             "model": fc.get("model"),
+            "type": "single",
         }
+        leg_pool.extend(collect_value_legs(data, match_odds, cfg, meta))
         if not pick:
             near = best_edge_candidate(data, match_odds)
             if near is not None:
@@ -186,6 +206,12 @@ def run_analyze(day: date | None = None) -> dict[str, Any]:
                 f"Cupón rellenado con {len(relaxed)} sugerencia(s) conservadora(s) (bajo umbral de valor)."
             )
 
+    if remaining >= float(cfg["min_stake_clp"]) and leg_pool:
+        parlays = build_parlay_picks(leg_pool, cfg, remaining)
+        if parlays:
+            picks.extend(parlays)
+            warnings.append(f"Se agregaron {len(parlays)} combinada(s) con edge/confianza filtrados.")
+
     if rag_texts and has_api_key() and budget_ok(daily_budget):
         try:
             vecs = embed_texts(rag_texts)
@@ -203,6 +229,7 @@ def run_analyze(day: date | None = None) -> dict[str, Any]:
         incomplete=incomplete,
         kill_switch=False,
         usage_usd=spent_today_usd(),
+        scope_leagues=list(cfg.get("scope_leagues") or []),
     )
     write_json(COUPONS / f"{day.isoformat()}.json", coupon)
     refresh_manifest()

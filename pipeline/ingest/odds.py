@@ -45,8 +45,14 @@ CURATED_LEAGUE_HINTS = [
 ]
 
 
-def fetch_soccer_odds(day: date | None = None) -> tuple[list[dict[str, Any]], list[str]]:
-    """Cuotas consensus pre-partido desde BSD para la jornada (Chile ≈ UTC±1)."""
+def fetch_soccer_odds(
+    day: date | None = None,
+    league_hints: list[str] | None = None,
+) -> tuple[list[dict[str, Any]], list[str]]:
+    """Cuotas consensus pre-partido desde BSD para la jornada (Chile ≈ UTC±1).
+
+    `league_hints`: si viene, solo se piden odds de eventos que matchean (acelera el N+1).
+    """
     key = os.environ.get("BSD_API_KEY", "").strip()
     warnings: list[str] = []
     if not key:
@@ -63,11 +69,18 @@ def fetch_soccer_odds(day: date | None = None) -> tuple[list[dict[str, Any]], li
     except Exception as exc:  # noqa: BLE001
         return [], [f"bsd events: {exc}"]
 
-    curated = [ev for ev in stubs if _league_curated(ev.get("league"))]
-    if not curated:
-        curated = stubs
-        if stubs:
-            warnings.append("bsd: ningún filtro de liga coincidió; se usan todos los eventos del día.")
+    if league_hints:
+        curated = [ev for ev in stubs if _league_matches_any(ev.get("league"), league_hints)]
+        if not curated:
+            warnings.append(
+                f"bsd: alcance de ligas no coincidió con ningún evento ({len(stubs)} stubs); sin cuotas."
+            )
+    else:
+        curated = [ev for ev in stubs if _league_curated(ev.get("league"))]
+        if not curated:
+            curated = stubs
+            if stubs:
+                warnings.append("bsd: ningún filtro de liga coincidió; se usan todos los eventos del día.")
 
     events: list[dict[str, Any]] = []
     for stub in curated:
@@ -283,6 +296,13 @@ def _league_curated(name: str | None) -> bool:
         return False
     low = name.lower()
     return any(h in low for h in CURATED_LEAGUE_HINTS)
+
+
+def _league_matches_any(name: str | None, hints: list[str]) -> bool:
+    if not name or not hints:
+        return False
+    low = name.lower()
+    return any(h in low for h in hints)
 
 
 def _results(payload: Any) -> list[dict[str, Any]]:

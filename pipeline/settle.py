@@ -54,6 +54,39 @@ def settle_pick(pick: dict[str, Any], home_goals: int, away_goals: int) -> str:
     return "nula"
 
 
+def settle_parlay(pick: dict[str, Any], results: list[dict[str, Any]]) -> tuple[str | None, dict[str, Any] | None]:
+    """Liquida combinada: todas las legs deben tener resultado. Retorna (outcome, result_meta)."""
+    legs = pick.get("legs") or []
+    if len(legs) < 2:
+        return None, None
+    outcomes: list[str] = []
+    leg_results: list[dict[str, Any]] = []
+    for leg in legs:
+        match = _find_result(leg, results)
+        if not match:
+            return None, None
+        out = settle_pick(leg, match["home_goals"], match["away_goals"])
+        outcomes.append(out)
+        leg_results.append(
+            {
+                "home": leg.get("home"),
+                "away": leg.get("away"),
+                "home_goals": match["home_goals"],
+                "away_goals": match["away_goals"],
+                "outcome": out,
+            }
+        )
+    if any(o == "perdida" for o in outcomes):
+        outcome = "perdida"
+    elif any(o == "nula" for o in outcomes):
+        outcome = "nula"
+    elif all(o == "ganada" for o in outcomes):
+        outcome = "ganada"
+    else:
+        outcome = "nula"
+    return outcome, {"legs": leg_results}
+
+
 def run_settle() -> dict[str, Any]:
     cfg = load_config()
     results = fetch_finished_results(lookback_days=4)
@@ -71,15 +104,23 @@ def run_settle() -> dict[str, Any]:
         for pick in coupon.get("picks") or []:
             if pick.get("status") in {"ganada", "perdida", "nula"}:
                 continue
-            match = _find_result(pick, results)
-            if not match:
-                continue
-            outcome = settle_pick(pick, match["home_goals"], match["away_goals"])
-            pick["result"] = {
-                "home_goals": match["home_goals"],
-                "away_goals": match["away_goals"],
-                "source_id": match.get("id"),
-            }
+            is_parlay = pick.get("type") == "parlay" or bool(pick.get("legs"))
+            if is_parlay:
+                outcome, result_meta = settle_parlay(pick, results)
+                if outcome is None:
+                    continue
+                pick["result"] = result_meta
+                match = None
+            else:
+                match = _find_result(pick, results)
+                if not match:
+                    continue
+                outcome = settle_pick(pick, match["home_goals"], match["away_goals"])
+                pick["result"] = {
+                    "home_goals": match["home_goals"],
+                    "away_goals": match["away_goals"],
+                    "source_id": match.get("id"),
+                }
             pick["outcome"] = outcome
             placed = pick.get("status") == "colocada" or pick.get("placed") is True
             if placed:
@@ -99,6 +140,7 @@ def run_settle() -> dict[str, Any]:
                         "outcome": outcome,
                         "bankroll_after": cfg["bankroll_clp"],
                         "placed": True,
+                        "type": pick.get("type") or "single",
                     }
                 )
                 stake = int(pick.get("stake_clp") or 0)
@@ -115,15 +157,30 @@ def run_settle() -> dict[str, Any]:
                 ledger["entries"][-1]["bankroll_after"] = cfg["bankroll_clp"]
             elif pick.get("status") == "propuesta":
                 pick["status"] = "no_colocada"
-            apply_finished_match(
-                teams_store,
-                {
-                    "home": pick.get("home"),
-                    "away": pick.get("away"),
-                    "home_goals": match["home_goals"],
-                    "away_goals": match["away_goals"],
-                },
-            )
+            if is_parlay:
+                for leg in pick.get("legs") or []:
+                    leg_match = _find_result(leg, results)
+                    if not leg_match:
+                        continue
+                    apply_finished_match(
+                        teams_store,
+                        {
+                            "home": leg.get("home"),
+                            "away": leg.get("away"),
+                            "home_goals": leg_match["home_goals"],
+                            "away_goals": leg_match["away_goals"],
+                        },
+                    )
+            elif match:
+                apply_finished_match(
+                    teams_store,
+                    {
+                        "home": pick.get("home"),
+                        "away": pick.get("away"),
+                        "home_goals": match["home_goals"],
+                        "away_goals": match["away_goals"],
+                    },
+                )
             settled += 1
             changed = True
             # Review LLM solo si queda presupuesto holgado (barato / opcional)

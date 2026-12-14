@@ -1,0 +1,20 @@
+/** Catálogo alineado con pipeline/scope.py */
+export const SCOPE_LEAGUES = [
+  { id: "premier_league", label: "Premier League" },
+  { id: "la_liga", label: "La Liga" },
+  { id: "serie_a", label: "Serie A" },
+  { id: "bundesliga", label: "Bundesliga" },
+  { id: "ligue_1", label: "Ligue 1" },
+  { id: "champions", label: "Champions League" },
+  { id: "europa", label: "Europa League" },
+  { id: "libertadores", label: "Libertadores" },
+  { id: "sudamericana", label: "Sudamericana" },
+  { id: "brasil", label: "Brasil" },
+  { id: "argentina", label: "Argentina" },
+  { id: "chile", label: "Chile" },
+  { id: "mls", label: "MLS" },
+  { id: "liga_mx", label: "Liga MX" },
+  { id: "championship", label: "Championship" },
+  { id: "eredivisie", label: "Eredivisie" },
+  { id: "portugal", label: "Primeira Liga" },
+];

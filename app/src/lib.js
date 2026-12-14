@@ -95,6 +95,11 @@ function baseId(id) {
 
 /** Frase clara: qué debe pasar para ganar la apuesta. */
 export function describePick(p) {
+  if (p?.type === "parlay" || (p?.legs && p.legs.length)) {
+    const kind = p.parlay_kind === "same_match" ? "mismo partido" : "varios partidos";
+    const n = (p.legs || []).length;
+    return `Combinada (${kind}, ${n} selecciones): ganás solo si aciertan todas las legs.`;
+  }
   const home = p.home || "el local";
   const away = p.away || "la visita";
   const id = baseId(p.id);
@@ -198,6 +203,16 @@ export function advantagePct(p) {
 }
 
 export function buildCopyText(p) {
+  if (p?.copy_text) return p.copy_text;
+  if (p?.type === "parlay" || (p?.legs && p.legs.length)) {
+    const legs = p.legs || [];
+    const parts = legs.map((leg) => {
+      const label = marketLabel(leg) || `${leg.market || ""} ${leg.selection || ""}`.trim();
+      return `${leg.home || "?"} vs ${leg.away || "?"} — ${label} @ ${leg.odds}`;
+    });
+    const kind = p.parlay_kind === "same_match" ? "mismo partido" : "multi";
+    return `COMBINADA (${kind}) | ${parts.join(" || ")} | Cuota total ${p.odds} | Apostar $${p.stake_clp}`;
+  }
   const home = p.home || "Local";
   const away = p.away || "Visita";
   const label = marketLabel(p) || `${p.market || ""} ${p.selection || ""}`.trim();

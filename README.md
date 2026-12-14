@@ -60,10 +60,14 @@ Presupuesto blando diario: `daily_budget_usd` (0.40 por defecto). El pipeline us
 python -m pip install -r requirements.txt
 python -m pytest -q
 python -m pipeline analyze --days 3
+python -m pipeline analyze --leagues premier_league,chile --days 1
+python -m pipeline live-sample
 python -m pipeline settle
 python -m pipeline train --lookback-days 7
 python -m pipeline learn
 ```
+
+En la web: elegí **alcance de ligas** en Sugerencias (se guarda en `data/config.json`). El análisis solo pide cuotas de esas ligas. El cupón puede incluir **combinadas** (mismo partido o multi) si el edge/confianza lo justifican. **Sistema → Muestra en vivo** genera oportunidades sobre un partido en curso del alcance.
 
 Admin / UI:
 

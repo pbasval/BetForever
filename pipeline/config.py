@@ -21,6 +21,11 @@ DEFAULTS: dict[str, Any] = {
     "max_candidates": 12,
     "daily_budget_usd": 0.4,
     "starting_bankroll_clp": 5000,
+    # Ligas elegidas en la web (ids de pipeline.scope.SCOPE_LEAGUES). Vacío = todas las curadas.
+    "scope_leagues": [],
+    # Umbral mínimo de confidence del forecast para legs de combinada.
+    "parlay_min_confidence": 0.45,
+    "parlay_max_legs": 3,
 }
 
 
