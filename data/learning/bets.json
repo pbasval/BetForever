@@ -1,4 +1,23 @@
 {
-  "updated_at": null,
-  "entries": []
+  "entries": [
+    {
+      "id": "2026-12-14-1557512-dc_1x",
+      "date": "2026-12-14",
+      "recorded_at": "2026-12-14T00:30:47.874Z",
+      "home": "Hull City",
+      "away": "Tottenham",
+      "league": "Premier League",
+      "kickoff_chile": "2026-12-14T17:00:00-03:00",
+      "match_id": "1557512",
+      "bsd_event_id": 642951,
+      "market": "Doble oportunidad",
+      "selection": "Local o empate",
+      "pick_id": "dc_1x",
+      "odds": 1.986,
+      "stake_clp": 66,
+      "status": "colocada",
+      "outcome": null
+    }
+  ],
+  "updated_at": "2026-12-14T00:30:47.874Z"
 }
