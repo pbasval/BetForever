@@ -1,14 +1,40 @@
 {
   "date": "2026-12-13",
-  "status": "empty",
+  "status": "ok",
   "incomplete": false,
   "kill_switch": false,
   "kill_switch_reason": "",
   "warnings": [
     "bsd: ningún filtro de liga coincidió; se usan todos los eventos del día.",
-    "Sin candidatos con cuotas futuras. Cupón vacío."
+    "Sin candidatos futuros hoy; se anticipa 1 pick de 2026-12-14."
   ],
   "usage_usd": 0.258782,
-  "picks": [],
-  "note": "Cupón de referencia para casas chilenas (Betano, Superbet, Coolbet, Latamwin, etc.). Coloca la apuesta a mano y márcala como apostada aquí cuando la hayas puesto."
+  "picks": [
+    {
+      "id": "dc_1x",
+      "market": "Doble oportunidad",
+      "selection": "Local o empate",
+      "odds": 1.986,
+      "model_prob": 0.53,
+      "implied_prob": 0.5035,
+      "edge": 0.0265,
+      "stake_clp": 66,
+      "confidence": 0.45,
+      "match_id": "1557512",
+      "bsd_event_id": 642951,
+      "home": "Hull City",
+      "away": "Tottenham",
+      "league": "Premier League",
+      "kickoff_chile": "2026-12-14T17:00:00-03:00",
+      "rationale": "Hull City se mantiene invicto en casa con alta tendencia al empate. Tottenham sufre bajas ofensivas importantes y podría rotar en defensa. La paridad en la tabla y la solidez local sugieren un duelo cerrado, dándole valor a la doble oportunidad local y al Under 2.5.",
+      "status": "propuesta",
+      "model": "gemini-3.1-pro-preview",
+      "copy_text": "Hull City vs Tottenham | Doble oportunidad: Local o empate | Cuota 1.986 | Apostar $66",
+      "type": "single",
+      "anticipated_from": "2026-12-14"
+    }
+  ],
+  "scope_leagues": [],
+  "live": false,
+  "note": "Cupón de referencia para casas chilenas (Betano, Superbet, Coolbet, Latamwin, etc.). Coloca la apuesta a mano y márcala como apostada aquí cuando la hayas puesto. Incluye simples y combinadas cuando el edge/confianza lo justifican."
 }

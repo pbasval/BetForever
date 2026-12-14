@@ -462,7 +462,8 @@ function ScopePicker({ config, saveConfig, disabled }) {
 }
 
 function Sugerencias({ store }) {
-  const { boards, boardDates, saveCoupon, recordBet, load, config, saveConfig, liveSample, token } = store;
+  const { boards, boardDates, saveCoupon, recordBet, load, loading, config, saveConfig, liveSample, token } =
+    store;
   const [activeDate, setActiveDate] = useState(boardDates[0]);
   const [msg, setMsg] = useState("");
 
@@ -499,8 +500,18 @@ function Sugerencias({ store }) {
     }
   };
 
+  const refreshView = async () => {
+    try {
+      await load();
+      setMsg("Vista actualizada.");
+    } catch (e) {
+      setMsg(e.message || "No se pudo actualizar.");
+    }
+  };
+
   const emptyToday =
     coupon && (!coupon.picks || coupon.picks.length === 0) && activeOffset === 0;
+  const showAnticipated = Boolean(emptyToday && nextPick);
 
   return (
     <>
@@ -510,10 +521,11 @@ function Sugerencias({ store }) {
           Elegí el alcance de ligas, mirá simples y combinadas, apostá a mano y marcá aquí si querés.
         </p>
         <div className="actions" style={{ marginTop: "0.65rem" }}>
-          <button className="ghost" type="button" onClick={() => load()}>
-            Actualizar vista
+          <button className="ghost" type="button" disabled={loading} onClick={refreshView}>
+            {loading ? "Recargando…" : "Actualizar vista"}
           </button>
         </div>
+        <p className="hint">Recarga datos publicados (no genera cupones nuevos).</p>
       </div>
       {msg && <p className="lead">{msg}</p>}
 
@@ -549,7 +561,8 @@ function Sugerencias({ store }) {
         {BOARD_OFFSETS.map((offset) => {
           const d = boardDates[offset];
           const board = boards[d];
-          const n = board?.picks?.length || 0;
+          let n = board?.picks?.length || 0;
+          if (offset === 0 && n === 0 && nextPick) n = 1;
           const active = d === activeDate;
           return (
             <button
@@ -579,14 +592,15 @@ function Sugerencias({ store }) {
       ) : (
         <>
           <div className="meta" style={{ marginBottom: "0.85rem" }}>
-            <span className={`badge ${coupon.status === "ok" ? "ok" : "accent"}`}>
-              {statusLabel(coupon.status)}
+            <span className={`badge ${coupon.status === "ok" || showAnticipated ? "ok" : "accent"}`}>
+              {showAnticipated ? "Anticipada" : statusLabel(coupon.status)}
             </span>
             {coupon.kill_switch && <span className="badge">Pausado</span>}
           </div>
           {coupon.kill_switch_reason && <p className="warn">{coupon.kill_switch_reason}</p>}
           {(coupon.warnings || [])
             .filter((w) => !String(w).includes("conservadora"))
+            .filter((w) => !(showAnticipated && String(w).includes("Cupón vacío")))
             .slice(0, 3)
             .map((w) => (
               <p key={w} className="warn">
@@ -594,19 +608,19 @@ function Sugerencias({ store }) {
               </p>
             ))}
 
-          {(!coupon.picks || coupon.picks.length === 0) && (
+          {(!coupon.picks || coupon.picks.length === 0) && !showAnticipated && (
             <div className="card empty-card">
               {boardLabel(activeOffset)} no tiene propuestas
               {emptyToday ? " por ahora." : "."} No apostar también es válido.
             </div>
           )}
 
-          {emptyToday && nextPick && (
+          {showAnticipated && (
             <div className="next-up">
               <div className="page-head" style={{ marginBottom: "0.6rem" }}>
-                <h2>Próxima sugerencia</h2>
+                <h2>Anticipada · {boardLabel(nextPick.offset)}</h2>
                 <p className="lead">
-                  {boardLabel(nextPick.offset)} ({nextPick.date})
+                  Sin propuestas con kickoff futuro hoy; mostramos 1 pick de {nextPick.date}.
                 </p>
               </div>
               <PickCard pick={nextPick.pick} />
@@ -645,6 +659,7 @@ function Sistema({ store }) {
     saveConfig,
     runWorkflow,
     load,
+    loading,
     job,
     setJob,
   } = store;
@@ -681,7 +696,15 @@ function Sistema({ store }) {
   const run = async (fn, label) => {
     try {
       setMsg("");
-      await fn();
+      const result = await fn();
+      if (result == null) {
+        setMsg(`${label}: no confirmado. Revisá Actions y pulsá Actualizar vista.`);
+        return;
+      }
+      if (result?.conclusion && result.conclusion !== "success") {
+        setMsg(`${label}: falló (${result.conclusion}).`);
+        return;
+      }
       setMsg(`${label}: listo.`);
     } catch (e) {
       setMsg(e.message);
@@ -816,8 +839,16 @@ function Sistema({ store }) {
               <strong>Actualizar vista</strong>
               <p className="hint">Recarga los JSON publicados sin lanzar Actions.</p>
             </div>
-            <button type="button" className="ghost" disabled={busy} onClick={() => load()}>
-              Recargar
+            <button
+              type="button"
+              className="ghost"
+              disabled={busy || loading}
+              onClick={async () => {
+                await load();
+                setMsg("Vista actualizada.");
+              }}
+            >
+              {loading ? "Recargando…" : "Recargar"}
             </button>
           </div>
         </div>

@@ -47,7 +47,9 @@ export function dataBase(repo) {
 }
 
 export async function getJson(url) {
-  const res = await fetch(url, { cache: "no-store" });
+  const sep = url.includes("?") ? "&" : "?";
+  const bust = `${url}${sep}t=${Date.now()}`;
+  const res = await fetch(bust, { cache: "no-store" });
   if (!res.ok) throw new Error(`${res.status} ${url}`);
   return res.json();
 }

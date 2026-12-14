@@ -36,12 +36,51 @@ def run_analyze_horizon(start: date | None = None, days: int = 3) -> dict[str, A
     for i in range(days):
         day = date.fromordinal(start.toordinal() + i)
         coupons.append(run_analyze(day))
+    coupons = _ensure_today_has_pick(coupons)
     return {
         "start": start.isoformat(),
         "days": days,
         "coupons": [{"date": c.get("date"), "status": c.get("status"), "picks": len(c.get("picks") or [])} for c in coupons],
         "results": coupons,
     }
+
+
+def _ensure_today_has_pick(coupons: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Si el cupón de hoy está vacío (y no pausado), anticipa 1 pick del primer día posterior con picks."""
+    if not coupons:
+        return coupons
+    today = coupons[0]
+    if today.get("kill_switch"):
+        return coupons
+    if today.get("picks"):
+        return coupons
+
+    for later in coupons[1:]:
+        later_picks = later.get("picks") or []
+        if not later_picks:
+            continue
+        pick = dict(later_picks[0])
+        src = later.get("date") or ""
+        pick["anticipated_from"] = src
+        warnings = list(today.get("warnings") or [])
+        warnings = [w for w in warnings if "Cupón vacío" not in w]
+        warnings.append(f"Sin candidatos futuros hoy; se anticipa 1 pick de {src}.")
+        filled = build_coupon(
+            day=str(today.get("date") or ""),
+            status="ok",
+            warnings=warnings,
+            picks=[pick],
+            incomplete=bool(today.get("incomplete")),
+            kill_switch=False,
+            kill_reason="",
+            usage_usd=float(today.get("usage_usd") or 0),
+            scope_leagues=list(today.get("scope_leagues") or []),
+        )
+        write_json(COUPONS / f"{filled['date']}.json", filled)
+        refresh_manifest()
+        coupons[0] = filled
+        break
+    return coupons
 
 
 def run_analyze(day: date | None = None) -> dict[str, Any]:
