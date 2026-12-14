@@ -5,9 +5,10 @@
   "kill_switch": false,
   "kill_switch_reason": "",
   "warnings": [
-    "Sin BSD_API_KEY; no se puede listar partidos en vivo."
+    "Ningún live en el alcance; se usa el mejor live disponible.",
+    "No hay partidos en vivo con cuotas usable."
   ],
-  "usage_usd": 0.258782,
+  "usage_usd": 0.366688,
   "picks": [],
   "scope_leagues": [
     "premier_league",
