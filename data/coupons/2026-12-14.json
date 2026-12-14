@@ -26,9 +26,10 @@
       "league": "Premier League",
       "kickoff_chile": "2026-12-14T17:00:00-03:00",
       "rationale": "Hull City se mantiene invicto en casa con alta tendencia al empate. Tottenham sufre bajas ofensivas importantes y podría rotar en defensa. La paridad en la tabla y la solidez local sugieren un duelo cerrado, dándole valor a la doble oportunidad local y al Under 2.5.",
-      "status": "propuesta",
+      "status": "colocada",
       "model": "gemini-3.1-pro-preview",
-      "copy_text": "Hull City vs Tottenham | Doble oportunidad: Local o empate | Cuota 1.986 | Apostar $66"
+      "copy_text": "Hull City vs Tottenham | Doble oportunidad: Local o empate | Cuota 1.986 | Apostar $66",
+      "placed": true
     }
   ],
   "note": "Cupón de referencia para casas chilenas (Betano, Superbet, Coolbet, Latamwin, etc.). Coloca la apuesta a mano y márcala como apostada aquí cuando la hayas puesto."
