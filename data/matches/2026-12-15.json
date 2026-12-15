@@ -67,24 +67,46 @@
       "odds": {}
     },
     {
-      "id": "1653291",
-      "home": "Merreikh Kosti",
-      "away": "Al Merreikh El Obeid",
-      "league": "Sudani Premier League",
-      "country": "Sudan",
-      "kickoff": "2026-12-15T14:00:00+00:00",
-      "kickoff_chile": "2026-12-15T11:00:00-03:00",
-      "status": "NS",
-      "odds": {}
-    },
-    {
       "id": "1653292",
       "home": "Al Zamala Umm Ruwaba",
       "away": "Al Hilal Manaqil",
       "league": "Sudani Premier League",
       "country": "Sudan",
-      "kickoff": "2026-12-15T14:00:00+00:00",
-      "kickoff_chile": "2026-12-15T11:00:00-03:00",
+      "kickoff": "2026-12-15T13:00:00+00:00",
+      "kickoff_chile": "2026-12-15T10:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1653293",
+      "home": "Al-Ahly Merowe",
+      "away": "Al Hilal Karima",
+      "league": "Sudani Premier League",
+      "country": "Sudan",
+      "kickoff": "2026-12-15T13:00:00+00:00",
+      "kickoff_chile": "2026-12-15T10:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1653294",
+      "home": "Al Saham Ad Damer",
+      "away": "Al Fallah",
+      "league": "Sudani Premier League",
+      "country": "Sudan",
+      "kickoff": "2026-12-15T13:00:00+00:00",
+      "kickoff_chile": "2026-12-15T10:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1653291",
+      "home": "Merreikh Kosti",
+      "away": "Al Merreikh El Obeid",
+      "league": "Sudani Premier League",
+      "country": "Sudan",
+      "kickoff": "2026-12-15T13:15:00+00:00",
+      "kickoff_chile": "2026-12-15T10:15:00-03:00",
       "status": "NS",
       "odds": {}
     },
@@ -105,28 +127,6 @@
       "away": "URA",
       "league": "Premier League",
       "country": "Uganda",
-      "kickoff": "2026-12-15T16:00:00+00:00",
-      "kickoff_chile": "2026-12-15T13:00:00-03:00",
-      "status": "NS",
-      "odds": {}
-    },
-    {
-      "id": "1653293",
-      "home": "Al-Ahly Merowe",
-      "away": "Al Hilal Karima",
-      "league": "Sudani Premier League",
-      "country": "Sudan",
-      "kickoff": "2026-12-15T16:00:00+00:00",
-      "kickoff_chile": "2026-12-15T13:00:00-03:00",
-      "status": "NS",
-      "odds": {}
-    },
-    {
-      "id": "1653294",
-      "home": "Al Saham Ad Damer",
-      "away": "Al Fallah",
-      "league": "Sudani Premier League",
-      "country": "Sudan",
       "kickoff": "2026-12-15T16:00:00+00:00",
       "kickoff_chile": "2026-12-15T13:00:00-03:00",
       "status": "NS",
