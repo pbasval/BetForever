@@ -26,6 +26,8 @@ DEFAULTS: dict[str, Any] = {
     # Umbral mínimo de confidence del forecast para legs de combinada.
     "parlay_min_confidence": 0.45,
     "parlay_max_legs": 3,
+    # Si true, analyze marca picks como colocados (tracking bankroll sin PAT en la web).
+    "auto_mark_placed": True,
 }
 
 

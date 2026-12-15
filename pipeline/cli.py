@@ -7,6 +7,7 @@ from datetime import date
 from pipeline.analyze import run_analyze, run_analyze_horizon
 from pipeline.config import load_config, save_config
 from pipeline.learn import run_learn
+from pipeline.live_board import run_live_board
 from pipeline.live_sample import run_live_sample
 from pipeline.rag.store import compact
 from pipeline.settle import run_settle
@@ -38,6 +39,7 @@ def main(argv: list[str] | None = None) -> int:
     p_tr.add_argument("--max-matches", type=int, default=24)
     sub.add_parser("compact-rag", help="Archiva chunks viejos del índice RAG")
     sub.add_parser("live-sample", help="Muestra: un partido en vivo del alcance + oportunidades")
+    sub.add_parser("live-board", help="Snapshot en vivo de apuestas abiertas → data/live/board.json")
 
     args = parser.parse_args(argv)
     if args.cmd == "analyze":
@@ -53,6 +55,8 @@ def main(argv: list[str] | None = None) -> int:
             result = run_analyze(day)
     elif args.cmd == "live-sample":
         result = run_live_sample()
+    elif args.cmd == "live-board":
+        result = run_live_board()
     elif args.cmd == "settle":
         result = run_settle()
     elif args.cmd == "learn":

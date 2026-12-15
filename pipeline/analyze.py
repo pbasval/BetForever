@@ -3,6 +3,7 @@ from __future__ import annotations
 from datetime import date
 from typing import Any
 
+from pipeline.bets import apply_auto_mark_placed
 from pipeline.config import load_config, save_config
 from pipeline.coupon import build_coupon
 from pipeline.gemini_orch.client import budget_ok, embed_texts, has_api_key
@@ -26,6 +27,14 @@ from pipeline.staking import (
 from pipeline.teams import load_teams, match_team_context
 from pipeline.timeutil import chile_today, kickoff_date_chile
 from pipeline.value_legs import collect_value_legs
+
+
+def _finalize_coupon(coupon: dict[str, Any], cfg: dict[str, Any] | None = None) -> dict[str, Any]:
+    cfg = cfg if cfg is not None else load_config()
+    apply_auto_mark_placed(coupon, cfg)
+    write_json(COUPONS / f"{coupon['date']}.json", coupon)
+    refresh_manifest()
+    return coupon
 
 
 def run_analyze_horizon(start: date | None = None, days: int = 3) -> dict[str, Any]:
@@ -76,9 +85,7 @@ def _ensure_today_has_pick(coupons: list[dict[str, Any]]) -> list[dict[str, Any]
             usage_usd=float(today.get("usage_usd") or 0),
             scope_leagues=list(today.get("scope_leagues") or []),
         )
-        write_json(COUPONS / f"{filled['date']}.json", filled)
-        refresh_manifest()
-        coupons[0] = filled
+        coupons[0] = _finalize_coupon(filled)
         break
     return coupons
 
@@ -270,9 +277,7 @@ def run_analyze(day: date | None = None) -> dict[str, Any]:
         usage_usd=spent_today_usd(),
         scope_leagues=list(cfg.get("scope_leagues") or []),
     )
-    write_json(COUPONS / f"{day.isoformat()}.json", coupon)
-    refresh_manifest()
-    return coupon
+    return _finalize_coupon(coupon, cfg)
 
 
 def _is_top_league(match: dict[str, Any]) -> bool:

@@ -2,7 +2,9 @@ name: Settle results
 
 on:
   schedule:
-    # ~23:30 America/Santiago → 02:30 UTC del día siguiente
+    # ~15:00, ~20:00 y ~23:30 America/Santiago (UTC-3 verano; ajustar si cambia DST)
+    - cron: "0 18 * * *"
+    - cron: "0 23 * * *"
     - cron: "30 2 * * *"
   workflow_dispatch:
 

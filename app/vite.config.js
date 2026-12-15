@@ -31,14 +31,4 @@ function serveRepoData() {
 export default defineConfig({
   base: "./",
   plugins: [react(), serveRepoData()],
-  server: {
-    proxy: {
-      // Evita CORS en local al consultar BSD desde el navegador
-      "/bsd-api": {
-        target: "https://sports.bzzoiro.com",
-        changeOrigin: true,
-        rewrite: (p) => p.replace(/^\/bsd-api/, "/api/v2"),
-      },
-    },
-  },
 });

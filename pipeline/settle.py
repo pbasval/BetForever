@@ -123,6 +123,12 @@ def run_settle() -> dict[str, Any]:
                 }
             pick["outcome"] = outcome
             placed = pick.get("status") == "colocada" or pick.get("placed") is True
+            if (
+                not placed
+                and cfg.get("auto_mark_placed", True)
+                and pick.get("status") == "propuesta"
+            ):
+                placed = True
             if placed:
                 pick["placed"] = True
                 pick["status"] = outcome

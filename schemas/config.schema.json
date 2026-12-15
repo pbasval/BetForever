@@ -12,6 +12,7 @@
     "min_stake_clp": { "type": "number", "minimum": 0 },
     "kill_switch": { "type": "boolean" },
     "kill_switch_reason": { "type": "string" },
-    "timezone": { "type": "string" }
+    "timezone": { "type": "string" },
+    "auto_mark_placed": { "type": "boolean" }
   }
 }

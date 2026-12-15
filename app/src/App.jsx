@@ -1,5 +1,5 @@
 import { NavLink, Route, Routes } from "react-router-dom";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   advantagePct,
   boardLabel,
@@ -7,38 +7,28 @@ import {
   chileDate,
   chileDateOffset,
   dataBase,
+  dataFingerprint,
   describePick,
   detectRepo,
   formatKickoff,
   getJson,
-  githubBranch,
   marketLabel,
   moneyCLP,
   moneyUSD,
   statusLabel,
 } from "./lib.js";
-import { dispatchWorkflow, putJsonFile, waitForWorkflow } from "./github.js";
 import { adviseCashout } from "./cashout.js";
-import {
-  fetchLiveBundle,
-  getBsdToken,
-  livePriceForPick,
-  resolveBsdEventId,
-  setBsdToken,
-} from "./bsd.js";
+import { livePriceForPick } from "./bsd.js";
 import { SCOPE_LEAGUES } from "./scope.js";
 
 const BOARD_OFFSETS = [0, 1, 2];
-const WF_ANALYZE = "daily-analyze.yml";
-const WF_SETTLE = "settle.yml";
-const WF_LEARN = "weekly-learn.yml";
-const WF_LIVE = "live-sample.yml";
+const POLL_MS = 120_000;
 
 function useStore() {
-  const [repo, setRepo] = useState(detectRepo);
-  const [token, setToken] = useState(() => localStorage.getItem("bf_pat") || "");
+  const [repo] = useState(detectRepo);
   const [err, setErr] = useState("");
   const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
   const [config, setConfig] = useState(null);
   const [boards, setBoards] = useState({});
   const [ledger, setLedger] = useState({ entries: [] });
@@ -49,16 +39,20 @@ function useStore() {
   const [usage, setUsage] = useState({ by_day: {}, by_month: {}, calls: [] });
   const [coupons, setCoupons] = useState([]);
   const [liveSample, setLiveSample] = useState(null);
-  const [job, setJob] = useState(null);
+  const [liveBoard, setLiveBoard] = useState({ entries: [] });
+  const [manifest, setManifest] = useState({ coupons: [] });
+  const fingerprintRef = useRef("");
   const base = dataBase(repo);
   const today = chileDate();
   const boardDates = BOARD_OFFSETS.map((n) => chileDateOffset(n));
 
-  const load = useCallback(async () => {
-    setLoading(true);
+  const load = useCallback(async (opts = {}) => {
+    const silent = Boolean(opts.silent);
+    if (silent) setRefreshing(true);
+    else setLoading(true);
     setErr("");
     try {
-      const [cfg, man, led, pb, cal, usg, betsFile, teamsFile, liveFile] = await Promise.all([
+      const [cfg, man, led, pb, cal, usg, betsFile, teamsFile, liveFile, boardFile] = await Promise.all([
         getJson(`${base}/config.json`),
         getJson(`${base}/manifest.json`).catch(() => ({ coupons: [] })),
         getJson(`${base}/learning/ledger.json`).catch(() => ({ entries: [] })),
@@ -68,8 +62,10 @@ function useStore() {
         getJson(`${base}/learning/bets.json`).catch(() => ({ entries: [] })),
         getJson(`${base}/learning/teams.json`).catch(() => ({ teams: {} })),
         getJson(`${base}/coupons/live_sample.json`).catch(() => null),
+        getJson(`${base}/live/board.json`).catch(() => ({ entries: [] })),
       ]);
       setConfig(cfg);
+      setManifest(man);
       setLedger(led);
       setPlaybook(pb);
       setCalibration(cal);
@@ -77,6 +73,8 @@ function useStore() {
       setBets(betsFile);
       setTeams(teamsFile);
       setLiveSample(liveFile);
+      setLiveBoard(boardFile || { entries: [] });
+      fingerprintRef.current = dataFingerprint(man, liveFile, boardFile);
 
       const nextBoards = {};
       await Promise.all(
@@ -103,7 +101,8 @@ function useStore() {
     } catch (e) {
       setErr(e.message || String(e));
     } finally {
-      setLoading(false);
+      if (silent) setRefreshing(false);
+      else setLoading(false);
     }
   }, [base, today]);
 
@@ -111,108 +110,42 @@ function useStore() {
     load();
   }, [load]);
 
-  const saveConfig = async (next, message = "admin: actualizar config") => {
-    if (!token || !repo) throw new Error("Configura repo y PAT en Sistema.");
-    await putJsonFile({ repo, token, path: "data/config.json", content: next, message, branch: githubBranch() });
-    setConfig(next);
-  };
-
-  const saveBets = async (next, message = "admin: historial de apuestas") => {
-    if (!token || !repo) throw new Error("Configura repo y PAT en Sistema.");
-    const payload = { ...next, updated_at: new Date().toISOString() };
-    await putJsonFile({
-      repo,
-      token,
-      path: "data/learning/bets.json",
-      content: payload,
-      message,
-      branch: githubBranch(),
-    });
-    setBets(payload);
-  };
-
-  const saveCoupon = async (next, message = "admin: actualizar cupón") => {
-    if (!token || !repo) throw new Error("Configura repo y PAT en Sistema.");
-    await putJsonFile({
-      repo,
-      token,
-      path: `data/coupons/${next.date}.json`,
-      content: next,
-      message,
-      branch: githubBranch(),
-    });
-    setBoards((prev) => ({ ...prev, [next.date]: next }));
-    setCoupons((prev) => {
-      const idx = prev.findIndex((c) => c.date === next.date);
-      if (idx < 0) return [next, ...prev];
-      return prev.map((c) => (c.date === next.date ? next : c));
-    });
-  };
-
-  const recordBet = async (pick, couponDate) => {
-    const entry = {
-      id: `${couponDate}-${pick.match_id || pick.id}-${pick.id}`,
-      date: couponDate,
-      recorded_at: new Date().toISOString(),
-      home: pick.home,
-      away: pick.away,
-      league: pick.league,
-      kickoff_chile: pick.kickoff_chile,
-      match_id: pick.match_id,
-      bsd_event_id: pick.bsd_event_id || null,
-      market: pick.market,
-      selection: pick.selection,
-      pick_id: pick.id,
-      odds: pick.odds,
-      stake_clp: pick.stake_clp,
-      status: "colocada",
-      outcome: null,
+  useEffect(() => {
+    let cancelled = false;
+    const tick = async () => {
+      if (cancelled || document.visibilityState === "hidden") return;
+      try {
+        const [man, liveFile, boardFile] = await Promise.all([
+          getJson(`${base}/manifest.json`).catch(() => null),
+          getJson(`${base}/coupons/live_sample.json`).catch(() => null),
+          getJson(`${base}/live/board.json`).catch(() => null),
+        ]);
+        if (!man || cancelled) return;
+        const next = dataFingerprint(man, liveFile, boardFile);
+        if (next && next !== fingerprintRef.current) {
+          await load({ silent: true });
+        }
+      } catch {
+        /* ignore poll errors */
+      }
     };
-    const entries = [...(bets.entries || [])];
-    if (entries.some((e) => e.id === entry.id)) return;
-    entries.unshift(entry);
-    await saveBets({ entries: entries.slice(0, 500) }, `admin: apuesta ${pick.home} vs ${pick.away}`);
-  };
-
-  const runWorkflow = async (workflow, label, inputs) => {
-    if (!token || !repo) throw new Error("Configura repo y PAT en Sistema (Contents + Actions).");
-    const sinceIso = new Date().toISOString();
-    setJob({ label, status: "queued", detail: "Disparando GitHub Actions…" });
-    await dispatchWorkflow({
-      repo,
-      token,
-      workflow,
-      ref: githubBranch(),
-      inputs,
-    });
-    setJob({ label, status: "in_progress", detail: "Workflow en curso… (puede tardar varios minutos)" });
-    const run = await waitForWorkflow({ repo, token, workflow, sinceIso });
-    if (!run) {
-      setJob({
-        label,
-        status: "unknown",
-        detail: "No se confirmó el run. Revisa Actions en GitHub y pulsa Actualizar vista.",
-      });
-      return null;
-    }
-    const ok = run.conclusion === "success";
-    setJob({
-      label,
-      status: ok ? "success" : "failure",
-      detail: ok ? "Listo. Recargando datos…" : `Terminó con: ${run.conclusion || run.status}`,
-      url: run.html_url,
-    });
-    if (ok) await load();
-    return run;
-  };
+    const id = setInterval(tick, POLL_MS);
+    const onVis = () => {
+      if (document.visibilityState === "visible") tick();
+    };
+    document.addEventListener("visibilitychange", onVis);
+    return () => {
+      cancelled = true;
+      clearInterval(id);
+      document.removeEventListener("visibilitychange", onVis);
+    };
+  }, [base, load]);
 
   return {
     repo,
-    setRepo,
-    token,
-    setToken,
     err,
     loading,
+    refreshing,
     config,
     boards,
     boardDates,
@@ -224,14 +157,10 @@ function useStore() {
     usage,
     coupons,
     liveSample,
+    liveBoard,
+    manifest,
     today,
-    job,
-    setJob,
     load,
-    saveConfig,
-    saveCoupon,
-    recordBet,
-    runWorkflow,
   };
 }
 
@@ -256,6 +185,7 @@ export default function App() {
       </aside>
       <main>
         {store.loading && <p className="lead">Cargando datos…</p>}
+        {!store.loading && store.refreshing && <p className="hint">Actualizando…</p>}
         {store.err && <p className="warn">{store.err}</p>}
         <Routes>
           <Route path="/" element={<Sugerencias store={store} />} />
@@ -295,20 +225,19 @@ function Mas() {
         </NavLink>
         <NavLink className="card more-link" to="/sistema">
           <strong>Sistema</strong>
-          <span>PAT, pausa, forzar análisis</span>
+          <span>Estado y links a GitHub Actions</span>
         </NavLink>
       </div>
     </>
   );
 }
 
-function PickCard({ pick, onPlaced, onSkip }) {
+function PickCard({ pick }) {
   const slip = buildCopyText(pick);
   const adv = advantagePct(pick);
   const kickoff = formatKickoff(pick.kickoff_chile);
   const conservadora = pick.relaxed || pick.conservadora;
   const isParlay = pick.type === "parlay" || Boolean(pick.legs?.length);
-  const canAct = Boolean(onPlaced || onSkip);
   const matchTitle = isParlay
     ? pick.parlay_kind === "same_match"
       ? `${pick.home} vs ${pick.away}`
@@ -395,77 +324,53 @@ function PickCard({ pick, onPlaced, onSkip }) {
         <button className="ghost" type="button" onClick={() => navigator.clipboard.writeText(slip)}>
           Copiar
         </button>
-        {canAct && onPlaced && (
-          <button type="button" onClick={onPlaced}>
-            Ya la aposté
-          </button>
-        )}
-        {canAct && onSkip && (
-          <button className="ghost" type="button" onClick={onSkip}>
-            Omitir
-          </button>
-        )}
       </div>
     </article>
   );
 }
 
-function ScopePicker({ config, saveConfig, disabled }) {
+function ScopePicker({ config, repo }) {
   const selected = new Set(config?.scope_leagues || []);
-  const [msg, setMsg] = useState("");
-  const [busy, setBusy] = useState(false);
-
-  const toggle = async (id) => {
-    if (!config || busy || disabled) return;
-    const nextIds = selected.has(id)
-      ? (config.scope_leagues || []).filter((x) => x !== id)
-      : [...(config.scope_leagues || []), id];
-    setBusy(true);
-    setMsg("");
-    try {
-      await saveConfig({ ...config, scope_leagues: nextIds }, "admin: actualizar alcance de ligas");
-      setMsg(nextIds.length ? `Alcance: ${nextIds.length} ligas` : "Alcance: todas las ligas curadas");
-    } catch (e) {
-      setMsg(e.message);
-    } finally {
-      setBusy(false);
-    }
-  };
+  const empty = selected.size === 0;
+  const configUrl = repo
+    ? `https://github.com/${repo}/blob/main/data/config.json`
+    : null;
 
   return (
     <div className="card scope-card">
       <h2>Alcance de ligas</h2>
       <p className="hint">
-        Elegí ligas para acotar la búsqueda (menos tiempo y costo). Vacío = todas las curadas. Guardá y después
-        forzá análisis o esperá el job automático.
+        Solo lectura. Para cambiarlo editá <code>data/config.json</code>
+        {configUrl ? (
+          <>
+            {" "}
+            en{" "}
+            <a href={configUrl} target="_blank" rel="noreferrer">
+              GitHub
+            </a>
+          </>
+        ) : null}
+        . Vacío = todas las curadas.
       </p>
       <div className="scope-grid">
         {SCOPE_LEAGUES.map((lg) => {
-          const on = selected.has(lg.id);
+          const on = empty || selected.has(lg.id);
           return (
-            <button
-              key={lg.id}
-              type="button"
-              className={`scope-chip${on ? " on" : ""}`}
-              disabled={busy || disabled}
-              aria-pressed={on}
-              onClick={() => toggle(lg.id)}
-            >
+            <span key={lg.id} className={`scope-chip${on ? " on" : ""}`} aria-current={on ? "true" : undefined}>
               {lg.label}
-            </button>
+            </span>
           );
         })}
       </div>
-      {msg && <p className="hint">{msg}</p>}
     </div>
   );
 }
 
 function Sugerencias({ store }) {
-  const { boards, boardDates, saveCoupon, recordBet, load, loading, config, saveConfig, liveSample, token } =
-    store;
+  const { boards, boardDates, load, loading, refreshing, config, liveSample, repo } = store;
   const [activeDate, setActiveDate] = useState(boardDates[0]);
   const [msg, setMsg] = useState("");
+  const autoMark = config?.auto_mark_placed !== false;
 
   useEffect(() => {
     if (!boardDates.includes(activeDate)) {
@@ -485,21 +390,6 @@ function Sugerencias({ store }) {
     return null;
   })();
 
-  const setPick = async (i, patch) => {
-    if (!coupon) return;
-    const nextPickRow = { ...coupon.picks[i], ...patch };
-    const next = { ...coupon, picks: coupon.picks.map((p, idx) => (idx === i ? nextPickRow : p)) };
-    try {
-      await saveCoupon(next, `admin: pick ${patch.status || "update"}`);
-      if (patch.status === "colocada" || patch.placed) {
-        await recordBet(nextPickRow, coupon.date);
-      }
-      setMsg("Guardado.");
-    } catch (e) {
-      setMsg(e.message);
-    }
-  };
-
   const refreshView = async () => {
     try {
       await load();
@@ -518,18 +408,22 @@ function Sugerencias({ store }) {
       <div className="page-head">
         <h1>Sugerencias</h1>
         <p className="lead">
-          Elegí el alcance de ligas, mirá simples y combinadas, apostá a mano y marcá aquí si querés.
+          {autoMark
+            ? "Jobs y marcado corren solos. Copiá el slip y apostá a mano en la casa si querés seguirlas."
+            : "Mirá simples y combinadas; los jobs publican cupones solos."}
         </p>
         <div className="actions" style={{ marginTop: "0.65rem" }}>
-          <button className="ghost" type="button" disabled={loading} onClick={refreshView}>
-            {loading ? "Recargando…" : "Actualizar vista"}
+          <button className="ghost" type="button" disabled={loading || refreshing} onClick={refreshView}>
+            {loading || refreshing ? "Recargando…" : "Actualizar vista"}
           </button>
         </div>
-        <p className="hint">Recarga datos publicados (no genera cupones nuevos).</p>
+        <p className="hint">
+          La vista se actualiza sola cada ~2 min. Este botón es solo un fallback (no genera cupones).
+        </p>
       </div>
       {msg && <p className="lead">{msg}</p>}
 
-      <ScopePicker config={config} saveConfig={saveConfig} disabled={!token} />
+      <ScopePicker config={config} repo={repo} />
 
       {liveSample?.live && (
         <div className="card live-sample-card">
@@ -552,7 +446,7 @@ function Sugerencias({ store }) {
             <PickCard key={`live-${p.id}-${i}`} pick={p} />
           ))}
           {(!liveSample.picks || liveSample.picks.length === 0) && (
-            <p className="hint">Sin picks en la muestra aún. Dispará «Muestra en vivo» en Sistema.</p>
+            <p className="hint">Sin picks en la muestra aún. Se genera sola en horario de partidos.</p>
           )}
         </div>
       )}
@@ -631,17 +525,14 @@ function Sugerencias({ store }) {
           )}
 
           {(coupon.picks || []).map((p, i) => (
-            <PickCard
-              key={`${p.match_id}-${i}`}
-              pick={p}
-              onPlaced={() => setPick(i, { status: "colocada", placed: true })}
-              onSkip={() => setPick(i, { status: "omitida" })}
-            />
+            <PickCard key={`${p.match_id}-${i}`} pick={p} />
           ))}
 
           <p className="footnote">
             {coupon.note ||
-              "Cupón de referencia para casas chilenas. Coloca la apuesta a mano y márcala aquí cuando la hayas puesto."}
+              (autoMark
+                ? "Cupón de referencia para casas chilenas. Se marca colocada sola; apostá a mano solo si querés seguirla."
+                : "Cupón de referencia para casas chilenas. Apostá a mano en tu casa si querés seguir una sugerencia.")}
           </p>
         </>
       )}
@@ -650,107 +541,17 @@ function Sugerencias({ store }) {
 }
 
 function Sistema({ store }) {
-  const {
-    config,
-    repo,
-    setRepo,
-    token,
-    setToken,
-    saveConfig,
-    runWorkflow,
-    load,
-    loading,
-    job,
-    setJob,
-  } = store;
-  const [form, setForm] = useState(config || {});
+  const { config, repo, load, loading, refreshing, manifest, liveBoard } = store;
   const [msg, setMsg] = useState("");
-  const [bsdToken, setBsdTokenState] = useState(() => getBsdToken());
-  const busy = job && (job.status === "queued" || job.status === "in_progress");
-
-  useEffect(() => setForm(config || {}), [config]);
-
-  const persistLocal = () => {
-    localStorage.setItem("bf_pat", token);
-    localStorage.setItem("bf_repo", repo);
-    setBsdToken(bsdToken.trim());
-    setMsg("Credenciales guardadas solo en este navegador.");
-  };
-
-  const pause = async (on) => {
-    try {
-      await saveConfig(
-        {
-          ...config,
-          kill_switch: on,
-          kill_switch_reason: on ? "Pausa manual desde Sistema." : "",
-        },
-        on ? "admin: activar kill switch" : "admin: reactivar sistema"
-      );
-      setMsg(on ? "Nuevas sugerencias en pausa." : "Sistema reactivado.");
-    } catch (e) {
-      setMsg(e.message);
-    }
-  };
-
-  const run = async (fn, label) => {
-    try {
-      setMsg("");
-      const result = await fn();
-      if (result == null) {
-        setMsg(`${label}: no confirmado. Revisá Actions y pulsá Actualizar vista.`);
-        return;
-      }
-      if (result?.conclusion && result.conclusion !== "success") {
-        setMsg(`${label}: falló (${result.conclusion}).`);
-        return;
-      }
-      setMsg(`${label}: listo.`);
-    } catch (e) {
-      setMsg(e.message);
-      setJob({ label, status: "failure", detail: e.message });
-    }
-  };
-
-  const save = async (e) => {
-    e.preventDefault();
-    try {
-      const next = {
-        ...config,
-        ...form,
-        bankroll_clp: Number(form.bankroll_clp),
-        kelly_fraction: Number(form.kelly_fraction),
-        max_stake_pct: Number(form.max_stake_pct),
-        max_daily_exposure_pct: Number(form.max_daily_exposure_pct),
-        edge_threshold: Number(form.edge_threshold),
-        min_stake_clp: Number(form.min_stake_clp),
-        daily_budget_usd: Number(form.daily_budget_usd),
-      };
-      await saveConfig(next, "admin: actualizar bankroll y parámetros");
-      setMsg("Configuración guardada.");
-    } catch (err) {
-      setMsg(err.message);
-    }
-  };
-
-  const field = (key, label, hint) => (
-    <label style={{ display: "block", marginBottom: "0.85rem" }}>
-      {label}
-      {hint && (
-        <span className="hint" style={{ display: "block" }}>
-          {hint}
-        </span>
-      )}
-      <input value={form[key] ?? ""} onChange={(e) => setForm({ ...form, [key]: e.target.value })} />
-    </label>
-  );
+  const actionsUrl = repo ? `https://github.com/${repo}/actions` : null;
+  const configUrl = repo ? `https://github.com/${repo}/blob/main/data/config.json` : null;
 
   return (
     <>
       <div className="page-head">
         <h1>Sistema</h1>
         <p className="lead">
-          Operación y credenciales. En el día a día no hace falta tocar nada: los jobs corren solos.
+          Solo estado. Credenciales viven en secrets de GitHub Actions; la app no pide PAT ni BSD.
         </p>
         <p>
           <NavLink to="/mas">← Volver a Más</NavLink>
@@ -762,167 +563,58 @@ function Sistema({ store }) {
       )}
 
       <div className="card" style={{ marginBottom: "1rem" }}>
-        <h2>Operación</h2>
-        <div className="ops-list">
-          <div className="ops-item">
-            <div>
-              <strong>Forzar análisis ahora</strong>
-              <p className="hint">Solo si los cupones están viejos. Usa el alcance de ligas guardado. Normalmente ~7:00 y ~12:00 Chile.</p>
-            </div>
-            <button
-              type="button"
-              disabled={busy}
-              onClick={() => run(() => runWorkflow(WF_ANALYZE, "Análisis", {}), "Análisis")}
-            >
-              Ejecutar
-            </button>
+        <h2>Estado</h2>
+        <div className="row">
+          <div className="kpi">
+            <div className="lbl">Capital</div>
+            <div className="val">{moneyCLP(config?.bankroll_clp)}</div>
           </div>
-          <div className="ops-item">
-            <div>
-              <strong>Muestra en vivo</strong>
-              <p className="hint">
-                Elige un partido en curso de tus ligas y genera oportunidades (simple + combinada mismo partido).
-              </p>
-            </div>
-            <button
-              type="button"
-              disabled={busy}
-              onClick={() => run(() => runWorkflow(WF_LIVE, "Muestra en vivo", {}), "Muestra en vivo")}
-            >
-              Ejecutar
-            </button>
+          <div className="kpi">
+            <div className="lbl">Auto-marcado</div>
+            <div className="val">{config?.auto_mark_placed !== false ? "On" : "Off"}</div>
           </div>
-          <div className="ops-item">
-            <div>
-              <strong>Liquidar ahora</strong>
-              <p className="hint">Cierra apuestas terminadas. Normalmente corre de noche (~23:30 Chile).</p>
-            </div>
-            <button
-              type="button"
-              className="ghost"
-              disabled={busy}
-              onClick={() => run(() => runWorkflow(WF_SETTLE, "Liquidar", {}), "Liquidar")}
-            >
-              Ejecutar
-            </button>
-          </div>
-          <div className="ops-item">
-            <div>
-              <strong>Entrenar / aprender</strong>
-              <p className="hint">Mejora el modelo con la semana pasada. Corre los domingos ~8:00 Chile.</p>
-            </div>
-            <button
-              type="button"
-              className="ghost"
-              disabled={busy}
-              onClick={() => run(() => runWorkflow(WF_LEARN, "Entrenar", {}), "Entrenar")}
-            >
-              Ejecutar
-            </button>
-          </div>
-          <div className="ops-item">
-            <div>
-              <strong>Pausar / Reactivar</strong>
-              <p className="hint">Deja de generar nuevas sugerencias (emergencia).</p>
-            </div>
-            <div className="actions">
-              <button type="button" className="ghost" onClick={() => pause(true)}>
-                Pausar
-              </button>
-              <button type="button" className="ghost" onClick={() => pause(false)}>
-                Reactivar
-              </button>
+          <div className="kpi">
+            <div className="lbl">Último manifest</div>
+            <div className="val" style={{ fontSize: "0.95rem" }}>
+              {manifest?.updated_at ? String(manifest.updated_at).slice(0, 19) : "—"}
             </div>
           </div>
-          <div className="ops-item">
-            <div>
-              <strong>Actualizar vista</strong>
-              <p className="hint">Recarga los JSON publicados sin lanzar Actions.</p>
+          <div className="kpi">
+            <div className="lbl">Live board</div>
+            <div className="val" style={{ fontSize: "0.95rem" }}>
+              {liveBoard?.updated_at ? String(liveBoard.updated_at).slice(0, 19) : "sin datos"}
             </div>
-            <button
-              type="button"
-              className="ghost"
-              disabled={busy || loading}
-              onClick={async () => {
-                await load();
-                setMsg("Vista actualizada.");
-              }}
-            >
-              {loading ? "Recargando…" : "Recargar"}
-            </button>
           </div>
         </div>
-        {job && (
-          <p className={job.status === "failure" ? "warn" : "lead"}>
-            {job.label}: {job.detail}
-            {job.url ? (
-              <>
-                {" "}
-                <a href={job.url} target="_blank" rel="noreferrer">
-                  ver run
-                </a>
-              </>
-            ) : null}
-          </p>
-        )}
-        {msg && <p className="lead">{msg}</p>}
-      </div>
-
-      <div className="card">
-        <h2>Conexión GitHub</h2>
-        <p className="lead">
-          El token no se sube al repositorio. PAT fine-grained con <strong>Contents</strong> y{" "}
-          <strong>Actions</strong> (lectura/escritura) para marcar apuestas y forzar jobs.
+        <p className="hint" style={{ marginTop: "0.85rem" }}>
+          Repo detectado: {repo || "(dev / sin Pages)"}. Para pausar, bankroll o alcance editá config en
+          GitHub. Para forzar un job, usá Actions.
         </p>
-        <label>
-          GitHub owner/repo
-          <input value={repo} onChange={(e) => setRepo(e.target.value)} placeholder="usuario/BetForever" />
-        </label>
-        <label style={{ display: "block", marginTop: "0.7rem" }}>
-          Personal Access Token
-          <input
-            type="password"
-            value={token}
-            onChange={(e) => setToken(e.target.value)}
-            placeholder="github_pat_…"
-          />
-        </label>
-        <label style={{ display: "block", marginTop: "0.7rem" }}>
-          Token BSD (En vivo + cuotas)
-          <span className="hint" style={{ display: "block" }}>
-            Gratis en sports.bzzoiro.com — se usa en el navegador para marcador, stats y cashout.
-          </span>
-          <input
-            type="password"
-            value={bsdToken}
-            onChange={(e) => setBsdTokenState(e.target.value)}
-            placeholder="Token BSD…"
-          />
-        </label>
-        <div className="actions" style={{ marginTop: "0.8rem" }}>
-          <button type="button" onClick={persistLocal}>
-            Guardar credenciales locales
+        <div className="actions" style={{ marginTop: "0.75rem" }}>
+          {actionsUrl && (
+            <a className="ghost" href={actionsUrl} target="_blank" rel="noreferrer">
+              Abrir Actions
+            </a>
+          )}
+          {configUrl && (
+            <a className="ghost" href={configUrl} target="_blank" rel="noreferrer">
+              Editar config.json
+            </a>
+          )}
+          <button
+            type="button"
+            className="ghost"
+            disabled={loading || refreshing}
+            onClick={async () => {
+              await load();
+              setMsg("Vista actualizada.");
+            }}
+          >
+            {loading || refreshing ? "Recargando…" : "Recargar vista"}
           </button>
         </div>
+        {msg && <p className="lead">{msg}</p>}
       </div>
-
-      <form className="card" style={{ marginTop: "1rem" }} onSubmit={save}>
-        <h2>Parámetros</h2>
-        {field("bankroll_clp", "Capital (CLP)", "Dinero total con el que calculamos los montos.")}
-        {field("kelly_fraction", "Fracción de apuesta (0.25 = cuarto)", "Qué tan agresivo es el tamaño.")}
-        {field("max_stake_pct", "Tope por apuesta (0.03 = 3%)")}
-        {field("max_daily_exposure_pct", "Tope de exposición diaria")}
-        {field(
-          "edge_threshold",
-          "Umbral mínimo de ventaja (0.015 = 1.5%)",
-          "Debajo de esto las sugerencias salen marcadas como conservadoras."
-        )}
-        {field("min_stake_clp", "Monto mínimo (CLP)")}
-        {field("daily_budget_usd", "Presupuesto diario de análisis (USD)")}
-        <div className="actions">
-          <button type="submit">Guardar</button>
-        </div>
-      </form>
     </>
   );
 }
@@ -1012,91 +704,68 @@ function EnVivo({ store }) {
       }),
     [placed]
   );
-  const token = getBsdToken();
-  const [tick, setTick] = useState(0);
-  const [bundles, setBundles] = useState({});
-  const [errs, setErrs] = useState({});
-  const [loading, setLoading] = useState(false);
-
-  useEffect(() => {
-    const id = setInterval(() => setTick((t) => t + 1), 35000);
-    return () => clearInterval(id);
-  }, []);
-
-  useEffect(() => {
-    let cancelled = false;
-    async function refresh() {
-      if (!token || openBets.length === 0) {
-        setBundles({});
-        return;
-      }
-      setLoading(true);
-      const next = {};
-      const nextErr = {};
-      await Promise.all(
-        openBets.slice(0, 8).map(async (bet) => {
-          try {
-            const eventId = await resolveBsdEventId(token, bet);
-            if (!eventId) {
-              nextErr[bet.id] = "No se encontró el partido en BSD.";
-              return;
-            }
-            const bundle = await fetchLiveBundle(token, eventId);
-            next[bet.id] = { ...bundle, bet };
-          } catch (e) {
-            nextErr[bet.id] = e.message || String(e);
-          }
-        })
-      );
-      if (!cancelled) {
-        setBundles(next);
-        setErrs(nextErr);
-        setLoading(false);
-      }
+  const liveBoard = store.liveBoard || { entries: [] };
+  const byId = useMemo(() => {
+    const m = new Map();
+    for (const e of liveBoard.entries || []) {
+      if (e?.bet_id) m.set(e.bet_id, e);
     }
-    refresh();
-    return () => {
-      cancelled = true;
-    };
-  }, [token, openBets, tick]);
+    return m;
+  }, [liveBoard]);
 
   return (
     <>
       <div className="page-head">
         <h1>En vivo</h1>
         <p className="lead">
-          Marcador, estadísticas y consejo de cashout para apuestas colocadas. Se actualiza cada ~35 s.
+          Marcador, estadísticas y consejo de cashout desde el job de Actions (secret BSD). Se actualiza con
+          el cron de muestra en vivo (~cada 2 h en horario de partidos).
         </p>
+        {liveBoard.updated_at && (
+          <p className="hint">Última actualización del board: {String(liveBoard.updated_at).slice(0, 19)}</p>
+        )}
       </div>
-      {!token && (
-        <p className="warn">
-          Falta el token BSD. Pégalo en <NavLink to="/sistema">Sistema</NavLink> (gratis en sports.bzzoiro.com).
+      {(liveBoard.warnings || []).slice(0, 2).map((w) => (
+        <p key={w} className="hint">
+          {w}
         </p>
+      ))}
+      {openBets.length === 0 && (
+        <p className="lead">No hay apuestas abiertas. Con auto-marcado aparecen solas tras el análisis.</p>
       )}
-      {token && openBets.length === 0 && (
-        <p className="lead">No hay apuestas abiertas. Marcá «Ya la aposté» en una sugerencia.</p>
-      )}
-      {loading && <p className="lead">Actualizando partidos…</p>}
       <div className="live-grid">
         {openBets.slice(0, 8).map((bet) => {
-          const bundle = bundles[bet.id];
-          const err = errs[bet.id];
-          const liveOdds = bundle
-            ? livePriceForPick(bet.pick_id, bundle.liveOddsRows, bundle.shortcutOdds)
+          const bundle = byId.get(bet.id);
+          const err = bundle?.error;
+          const stats = bundle?.stats
+            ? {
+                possession: bundle.stats.possession || [null, null],
+                shots: bundle.stats.shots || [null, null],
+                shotsOn: bundle.stats.shots_on || bundle.stats.shotsOn || [null, null],
+                corners: bundle.stats.corners || [null, null],
+                xg: bundle.stats.xg || [null, null],
+              }
             : null;
+          const liveOdds =
+            bundle?.live_odds != null
+              ? Number(bundle.live_odds)
+              : bundle
+                ? livePriceForPick(bet.pick_id, bundle.live_odds_rows, bundle.shortcut_odds)
+                : null;
           const advice =
             bundle &&
+            !err &&
             adviseCashout({
               pickId: bet.pick_id,
               market: bet.market,
               selection: bet.selection,
               entryOdds: bet.odds,
               stakeClp: bet.stake_clp,
-              homeScore: bundle.homeScore,
-              awayScore: bundle.awayScore,
+              homeScore: bundle.home_score,
+              awayScore: bundle.away_score,
               minute: bundle.minute,
               status: bundle.status,
-              stats: bundle.stats,
+              stats,
               liveOdds,
             });
           return (
@@ -1109,30 +778,30 @@ function EnVivo({ store }) {
                   <div className="hint">{bet.league}</div>
                 </div>
                 <div className="live-score">
-                  {bundle ? (
+                  {bundle && !err ? (
                     <>
                       <span className="score">
-                        {bundle.homeScore ?? "–"}:{bundle.awayScore ?? "–"}
+                        {bundle.home_score ?? "–"}:{bundle.away_score ?? "–"}
                       </span>
                       <span className="hint">
                         {bundle.minute != null ? `${bundle.minute}'` : ""} {bundle.status || ""}
                       </span>
                     </>
                   ) : (
-                    <span className="hint">{err || "…"}</span>
+                    <span className="hint">{err || "Sin snapshot aún"}</span>
                   )}
                 </div>
               </header>
               <p className="live-pick">
                 {describePick(bet)} · cuota {bet.odds} · {moneyCLP(bet.stake_clp)}
               </p>
-              {bundle?.stats && (
+              {stats && (
                 <div className="live-stats">
-                  <StatBar label="Posesión" a={bundle.stats.possession[0]} b={bundle.stats.possession[1]} suffix="%" />
-                  <StatBar label="Tiros" a={bundle.stats.shots[0]} b={bundle.stats.shots[1]} />
-                  <StatBar label="A puerta" a={bundle.stats.shotsOn[0]} b={bundle.stats.shotsOn[1]} />
-                  <StatBar label="Corners" a={bundle.stats.corners[0]} b={bundle.stats.corners[1]} />
-                  <StatBar label="xG" a={bundle.stats.xg[0]} b={bundle.stats.xg[1]} digits={2} />
+                  <StatBar label="Posesión" a={stats.possession[0]} b={stats.possession[1]} suffix="%" />
+                  <StatBar label="Tiros" a={stats.shots[0]} b={stats.shots[1]} />
+                  <StatBar label="A puerta" a={stats.shotsOn[0]} b={stats.shotsOn[1]} />
+                  <StatBar label="Corners" a={stats.corners[0]} b={stats.corners[1]} />
+                  <StatBar label="xG" a={stats.xg[0]} b={stats.xg[1]} digits={2} />
                 </div>
               )}
               {advice && (
@@ -1152,7 +821,7 @@ function EnVivo({ store }) {
                   </div>
                 </div>
               )}
-              {err && !bundle && <p className="warn">{err}</p>}
+              {err && <p className="warn">{err}</p>}
             </article>
           );
         })}
@@ -1227,7 +896,7 @@ function MisApuestas({ store }) {
       <div className="page-head">
         <h1>Mis apuestas</h1>
         <p className="lead">
-          Historial de lo que marcaste como apostado. Se guarda al pulsar «Ya la aposté» y se actualiza al liquidar.
+          Historial de apuestas colocadas (auto-marcado por el pipeline). Se actualiza al liquidar.
         </p>
       </div>
       <div className="card">

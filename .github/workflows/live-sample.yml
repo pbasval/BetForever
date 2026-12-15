@@ -1,6 +1,9 @@
 name: Live sample
 
 on:
+  schedule:
+    # ~15:00–23:00 America/Santiago cada 2 h (UTC-3 verano; ajustar si cambia DST)
+    - cron: "0 18,20,22,0,2 * * *"
   workflow_dispatch:
 
 permissions:
@@ -24,7 +27,12 @@ jobs:
           BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
           TZ: America/Santiago
         run: python -m pipeline live-sample
+      - name: Live board
+        env:
+          BSD_API_KEY: ${{ secrets.BSD_API_KEY }}
+          TZ: America/Santiago
+        run: python -m pipeline live-board
       - uses: stefanzweifel/git-auto-commit-action@v5
         with:
-          commit_message: "data: muestra en vivo"
+          commit_message: "data: muestra en vivo + board"
           file_pattern: data/**

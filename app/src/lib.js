@@ -36,7 +36,7 @@ export function detectRepo() {
     const repo = window.location.pathname.split("/").filter(Boolean)[0];
     if (owner && repo) return `${owner}/${repo}`;
   }
-  return localStorage.getItem("bf_repo") || "";
+  return "";
 }
 
 export function dataBase(repo) {
@@ -52,6 +52,19 @@ export async function getJson(url) {
   const res = await fetch(bust, { cache: "no-store" });
   if (!res.ok) throw new Error(`${res.status} ${url}`);
   return res.json();
+}
+
+/** Huella liviana para detectar cambios publicados sin recargar todo. */
+export function dataFingerprint(manifest, liveSample, liveBoard) {
+  return JSON.stringify({
+    m: manifest?.updated_at || null,
+    coupons: manifest?.coupons || [],
+    live: Boolean(manifest?.live_sample),
+    liveAt: liveSample?.updated_at || liveSample?.date || null,
+    liveN: (liveSample?.picks || []).length,
+    boardAt: liveBoard?.updated_at || manifest?.live_board_updated_at || null,
+    boardN: (liveBoard?.entries || []).length,
+  });
 }
 
 export function moneyCLP(n) {

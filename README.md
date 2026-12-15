@@ -2,7 +2,7 @@
 
 App personal de análisis diario de fútbol: genera un **cupón compatible con casas chilenas**, liquida resultados y se calibra sola. Corre en **GitHub Actions** (sin tu PC) y se ve en **GitHub Pages**.
 
-Abrís la web solo para **ver sugerencias**. Los jobs corren solos; no hace falta pulsar botones cada día.
+Abrís la web solo para **ver sugerencias**. No hay que pegar PAT ni token BSD en la app: las APIs viven como **secrets de Actions**. La vista se actualiza sola y (con `auto_mark_placed`) el tracking de bankroll no pide «Ya la aposté».
 
 No garantiza ganancias. Prioriza valor vs la cuota (Quarter Kelly). Si el edge es bajo, igual puede haber una sugerencia marcada como **conservadora**. Si no hay partidos con cuotas futuros, el día puede quedar vacío y la UI destaca la próxima sugerencia.
 
@@ -10,23 +10,26 @@ No garantiza ganancias. Prioriza valor vs la cuota (Quarter Kelly). Si el edge e
 
 | Job | Cuándo (Chile, aprox.) | Qué |
 |-----|------------------------|-----|
-| Análisis | 07:00 y 12:00 | Fixtures + cuotas, analiza hoy + 2 días → `data/coupons/` |
-| Liquidación | 23:30 | Cierra picks terminados y actualiza bankroll si marcaste **Ya la aposté** |
+| Análisis | 07:00, 12:00 y 18:00 | Fixtures + cuotas, analiza hoy + 2 días → `data/coupons/` (marca colocadas si `auto_mark_placed`) |
+| Liquidación | 15:00, 20:00 y 23:30 | Cierra picks terminados y actualiza bankroll |
+| Muestra en vivo + board | cada ~2 h ≈15:00–23:00 | Oportunidades live + `data/live/board.json` (marcador/stats/cashout para En vivo) |
 | Entrenar / aprender | Domingos 08:00 | Simulación ciega + stats equipos + playbook |
 
-Si activás **Pausar** en Sistema (`kill_switch`), el análisis escribe cupones `paused` sin gastar Gemini.
+La UI hace poll de `manifest.json` cada ~2 min y recarga cuando hay datos nuevos.
+
+Si activás **Pausar** (`kill_switch` en `data/config.json`), el análisis escribe cupones `paused` sin gastar Gemini.
+
+Los crons están en UTC asumiendo Chile UTC−3 (verano). Si cambia el DST, ajustá los YAML en `.github/workflows/`.
 
 ## Cómo usarla
 
-1. Abrí Pages → **Sugerencias**.
+1. Abrí Pages → **Sugerencias** (se actualiza sola).
 2. Elegí Hoy / Mañana / Pasado mañana.
-3. Copiá el slip a tu casa (Betano, Superbet, etc.) y apostá a mano.
-4. (Opcional) **Ya la aposté** — requiere PAT en **Más → Sistema**.
-5. Durante el partido: **En vivo** (token BSD en Sistema) para marcador, stats y si conviene cashout.
+3. Si querés seguir una sugerencia, copiá el slip y apostá a mano en tu casa.
+4. Con **auto-marcado** (default): no hace falta marcar nada en la web.
+5. **En vivo** lee el board publicado por Actions (secret `BSD_API_KEY`); no pegás token en el navegador.
 
-Si en Pages el navegador bloquea BSD por CORS, usá el mismo token en local (`npm run dev` ya proxea `/bsd-api`) o un Worker mínimo que reenvíe a `sports.bzzoiro.com`.
-
-Operación rara (forzar análisis, liquidar, entrenar, pausar, bankroll) vive en **Más → Sistema**, con texto que explica cada botón.
+Admin raro (pausar, bankroll, alcance de ligas, forzar jobs): editá [`data/config.json`](data/config.json) en el repo o dispará workflows desde la pestaña **Actions** de GitHub. **Más → Sistema** solo muestra estado y links.
 
 ## Setup
 
@@ -35,11 +38,10 @@ Operación rara (forzar análisis, liquidar, entrenar, pausar, bankroll) vive en
 3. Secrets (Settings → Secrets and variables → Actions):
    - `GEMINI_API_KEY` (**obligatoria** para picks)
    - `FOOTBALL_API_KEY` (API-Football / API-Sports, recomendada)
-   - `BSD_API_KEY` ([BSD Football API](https://sports.bzzoiro.com/) — cuotas consensus gratis)
+   - `BSD_API_KEY` ([BSD Football API](https://sports.bzzoiro.com/) — cuotas consensus + En vivo vía jobs)
    - opcional `FOOTBALL_DATA_TOKEN` (football-data.org) como fallback
-4. En **Sistema**, pegá:
-   - un **PAT fine-grained** (solo en `localStorage`) con Contents + Actions si querés marcar apuestas o forzar jobs
-   - el mismo **token BSD** para la sección **En vivo** (marcador, stats y consejo de cashout en el navegador)
+
+No configures nada en la web. El build de Pages inyecta `VITE_GITHUB_REPO` solo para leer `data/` desde el repo.
 
 Bankroll inicial: **$5.000 CLP** en [`data/config.json`](data/config.json).
 
@@ -62,12 +64,11 @@ python -m pytest -q
 python -m pipeline analyze --days 3
 python -m pipeline analyze --leagues premier_league,chile --days 1
 python -m pipeline live-sample
+python -m pipeline live-board
 python -m pipeline settle
 python -m pipeline train --lookback-days 7
 python -m pipeline learn
 ```
-
-En la web: elegí **alcance de ligas** en Sugerencias (se guarda en `data/config.json`). El análisis solo pide cuotas de esas ligas. El cupón puede incluir **combinadas** (mismo partido o multi) si el edge/confianza lo justifican. **Sistema → Muestra en vivo** genera oportunidades sobre un partido en curso del alcance.
 
 Admin / UI:
 
