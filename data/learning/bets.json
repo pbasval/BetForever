@@ -1,6 +1,24 @@
 {
   "entries": [
     {
+      "id": "2026-12-15-odds-649358-1x2_draw",
+      "date": "2026-12-15",
+      "recorded_at": "2026-12-15T00:35:54.521Z",
+      "home": "Manchester City",
+      "away": "Bradford City",
+      "league": null,
+      "kickoff_chile": "2026-12-15T17:00:00-03:00",
+      "match_id": "odds-649358",
+      "bsd_event_id": 649358,
+      "market": "Resultado final",
+      "selection": "Empate",
+      "pick_id": "1x2_draw",
+      "odds": 10.02,
+      "stake_clp": 50,
+      "status": "colocada",
+      "outcome": null
+    },
+    {
       "id": "2026-12-14-1557512-dc_1x",
       "date": "2026-12-14",
       "recorded_at": "2026-12-14T00:30:47.874Z",
@@ -19,5 +37,5 @@
       "outcome": null
     }
   ],
-  "updated_at": "2026-12-14T00:30:47.874Z"
+  "updated_at": "2026-12-15T00:35:54.522Z"
 }
