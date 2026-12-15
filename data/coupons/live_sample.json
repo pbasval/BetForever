@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-13",
+  "date": "2026-12-15",
   "status": "empty",
   "incomplete": true,
   "kill_switch": false,
@@ -8,14 +8,15 @@
     "Ningún live en el alcance; se usa el mejor live disponible.",
     "No hay partidos en vivo con cuotas usable."
   ],
-  "usage_usd": 0.366688,
+  "usage_usd": 0.0,
   "picks": [],
   "scope_leagues": [
     "premier_league",
     "la_liga",
     "champions",
     "libertadores",
-    "chile"
+    "chile",
+    "serie_a"
   ],
   "live": true,
   "note": "Cupón de referencia para casas chilenas (Betano, Superbet, Coolbet, Latamwin, etc.). Coloca la apuesta a mano y márcala como apostada aquí cuando la hayas puesto. Incluye simples y combinadas cuando el edge/confianza lo justifican."
