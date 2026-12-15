@@ -1,4 +1,19 @@
 {
-  "peak_bankroll_clp": 5000,
-  "entries": []
+  "peak_bankroll_clp": 5065,
+  "entries": [
+    {
+      "date": "2026-12-14",
+      "pick_id": "dc_1x",
+      "match": "Hull City vs Tottenham",
+      "market": "Doble oportunidad",
+      "selection": "Local o empate",
+      "odds": 1.986,
+      "stake_clp": 66,
+      "delta_clp": 65,
+      "outcome": "ganada",
+      "bankroll_after": 5065,
+      "placed": true,
+      "type": "single"
+    }
+  ]
 }

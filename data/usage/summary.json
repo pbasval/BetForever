@@ -5,14 +5,20 @@
       "prompt_tokens": 159140,
       "output_tokens": 26134,
       "calls": 204
+    },
+    "2026-12-14": {
+      "usd": 0.00089625,
+      "prompt_tokens": 865,
+      "output_tokens": 66,
+      "calls": 2
     }
   },
   "by_month": {
     "2026-12": {
-      "usd": 0.36668825,
-      "prompt_tokens": 159140,
-      "output_tokens": 26134,
-      "calls": 204
+      "usd": 0.3675845,
+      "prompt_tokens": 160005,
+      "output_tokens": 26200,
+      "calls": 206
     }
   },
   "calls": [
@@ -2257,6 +2263,28 @@
       "prompt_tokens": 1451,
       "output_tokens": 0,
       "usd": 0.00021765,
+      "ok": true,
+      "error": null
+    },
+    {
+      "ts": "2026-12-15T00:19:42.864271+00:00",
+      "day": "2026-12-14",
+      "model": "gemini-3.8-flash",
+      "node": "review",
+      "prompt_tokens": 443,
+      "output_tokens": 33,
+      "usd": 0.000456,
+      "ok": true,
+      "error": null
+    },
+    {
+      "ts": "2026-12-15T00:19:47.267622+00:00",
+      "day": "2026-12-14",
+      "model": "gemini-3.8-flash",
+      "node": "review",
+      "prompt_tokens": 422,
+      "output_tokens": 33,
+      "usd": 0.00044025,
       "ok": true,
       "error": null
     }

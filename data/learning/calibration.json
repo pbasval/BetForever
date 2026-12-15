@@ -1,5 +1,12 @@
 {
-  "by_market": {},
-  "last_yield_30d": null,
-  "brier": null
+  "by_market": {
+    "Doble oportunidad": {
+      "n": 2,
+      "won": 2,
+      "staked": 0,
+      "returned": 0
+    }
+  },
+  "last_yield_30d": 0.9848,
+  "brier": 0.2209
 }

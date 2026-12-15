@@ -1,5 +1,38 @@
 {
-  "updated_at": "2026-12-14T14:48:29.314690-03:00",
-  "teams": {},
-  "applied_ids": []
+  "updated_at": "2026-12-14T21:19:47.274205-03:00",
+  "teams": {
+    "hull city": {
+      "name": "Hull City",
+      "matches": 1,
+      "wins": 1,
+      "draws": 0,
+      "losses": 0,
+      "gf": 2,
+      "ga": 0,
+      "btts": 0,
+      "over25": 0,
+      "form": [
+        "W"
+      ],
+      "updated_at": "2026-12-14T21:19:38.122312-03:00"
+    },
+    "tottenham": {
+      "name": "Tottenham",
+      "matches": 1,
+      "wins": 0,
+      "draws": 0,
+      "losses": 1,
+      "gf": 0,
+      "ga": 2,
+      "btts": 0,
+      "over25": 0,
+      "form": [
+        "L"
+      ],
+      "updated_at": "2026-12-14T21:19:38.122334-03:00"
+    }
+  },
+  "applied_ids": [
+    "hull city|tottenham||2|0"
+  ]
 }
