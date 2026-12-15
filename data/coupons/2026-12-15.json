@@ -28,12 +28,13 @@
       "league": null,
       "kickoff_chile": "2026-12-15T17:00:00-03:00",
       "rationale": "Enorme disparidad de jerarquía entre Premier League y divisiones inferiores. Pese a previsibles rotaciones masivas locales en copa, el City retiene abrumador favoritismo. Las cuotas anticipan un marcador abultado con claro sesgo al Over 2.5, mientras que las opciones de Bradford dependen exclusivamente de aprovechar concesiones defensivas.",
-      "status": "propuesta",
+      "status": "colocada",
       "model": "gemini-3.8-flash",
       "stake_clp": 50,
       "relaxed": true,
       "conservadora": true,
-      "copy_text": "Manchester City vs Bradford City | Resultado final: Empate | Cuota 10.02 | Apostar $50"
+      "copy_text": "Manchester City vs Bradford City | Resultado final: Empate | Cuota 10.02 | Apostar $50",
+      "placed": true
     },
     {
       "id": "1x2_home",
