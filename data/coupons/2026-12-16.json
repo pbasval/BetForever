@@ -6,7 +6,7 @@
   "kill_switch_reason": "",
   "warnings": [
     "bsd: alcance de ligas no coincidió con ningún evento (85 stubs); sin cuotas.",
-    "Alcance ligas activo: 40 partidos tras filtro.",
+    "Alcance ligas activo: 42 partidos tras filtro.",
     "datos_incompletos: faltan fixtures y/o cuotas; no se inventan odds.",
     "Alcance: premier_league, la_liga, champions, libertadores, chile, serie_a",
     "Sin candidatos con cuotas futuras. Cupón vacío."

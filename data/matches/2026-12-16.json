@@ -7,7 +7,7 @@
   "incomplete": true,
   "warnings": [
     "bsd: alcance de ligas no coincidió con ningún evento (85 stubs); sin cuotas.",
-    "Alcance ligas activo: 40 partidos tras filtro.",
+    "Alcance ligas activo: 42 partidos tras filtro.",
     "datos_incompletos: faltan fixtures y/o cuotas; no se inventan odds."
   ],
   "matches": [
@@ -441,13 +441,35 @@
       "odds": {}
     },
     {
+      "id": "1657601",
+      "home": "Chapelton",
+      "away": "Mount Pleasant Academy",
+      "league": "Premier League",
+      "country": "Jamaica",
+      "kickoff": "2026-12-16T20:00:00+00:00",
+      "kickoff_chile": "2026-12-16T17:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
+      "id": "1657602",
+      "home": "Portmore United",
+      "away": "Dunbeholden",
+      "league": "Premier League",
+      "country": "Jamaica",
+      "kickoff": "2026-12-16T20:00:00+00:00",
+      "kickoff_chile": "2026-12-16T17:00:00-03:00",
+      "status": "NS",
+      "odds": {}
+    },
+    {
       "id": "1656986",
       "home": "Mineros Potosi",
       "away": "ABB",
       "league": "Primera División",
       "country": "Bolivia",
-      "kickoff": "2026-12-16T21:00:00+00:00",
-      "kickoff_chile": "2026-12-16T18:00:00-03:00",
+      "kickoff": "2026-12-16T23:00:00+00:00",
+      "kickoff_chile": "2026-12-16T20:00:00-03:00",
       "status": "NS",
       "odds": {}
     }
