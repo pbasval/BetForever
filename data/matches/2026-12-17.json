@@ -1,171 +1,17 @@
 {
   "date": "2026-12-17",
   "source": {
-    "fixtures": "api-sports",
+    "fixtures": "none",
     "odds": "none"
   },
   "incomplete": true,
   "warnings": [
+    "Sin FOOTBALL_DATA_TOKEN; no hay fixtures.",
     "bsd: alcance de ligas no coincidió con ningún evento (117 stubs); sin cuotas.",
-    "Alcance ligas activo: 14 partidos tras filtro.",
+    "Alcance ligas activo: 0 partidos tras filtro.",
     "datos_incompletos: faltan fixtures y/o cuotas; no se inventan odds."
   ],
-  "matches": [
-    {
-      "id": "1629168",
-      "home": "APS Bomet",
-      "away": "Tusker",
-      "league": "FKF Premier League",
-      "country": "Kenya",
-      "kickoff": "2026-12-17T12:00:00+00:00",
-      "kickoff_chile": "2026-12-17T09:00:00-03:00",
-      "status": "NS",
-      "odds": {}
-    },
-    {
-      "id": "1629170",
-      "home": "Bandari",
-      "away": "Mara Sugar",
-      "league": "FKF Premier League",
-      "country": "Kenya",
-      "kickoff": "2026-12-17T12:00:00+00:00",
-      "kickoff_chile": "2026-12-17T09:00:00-03:00",
-      "status": "NS",
-      "odds": {}
-    },
-    {
-      "id": "1629169",
-      "home": "3K",
-      "away": "Shabana",
-      "league": "FKF Premier League",
-      "country": "Kenya",
-      "kickoff": "2026-12-17T13:00:00+00:00",
-      "kickoff_chile": "2026-12-17T10:00:00-03:00",
-      "status": "NS",
-      "odds": {}
-    },
-    {
-      "id": "1635368",
-      "home": "BUL",
-      "away": "Maroons",
-      "league": "Premier League",
-      "country": "Uganda",
-      "kickoff": "2026-12-17T13:00:00+00:00",
-      "kickoff_chile": "2026-12-17T10:00:00-03:00",
-      "status": "NS",
-      "odds": {}
-    },
-    {
-      "id": "1635369",
-      "home": "Ntugasaze",
-      "away": "Lugazi",
-      "league": "Premier League",
-      "country": "Uganda",
-      "kickoff": "2026-12-17T13:00:00+00:00",
-      "kickoff_chile": "2026-12-17T10:00:00-03:00",
-      "status": "NS",
-      "odds": {}
-    },
-    {
-      "id": "1645733",
-      "home": "Qamishli",
-      "away": "Tishreen",
-      "league": "Premier League",
-      "country": "Syria",
-      "kickoff": "2026-12-17T13:00:00+00:00",
-      "kickoff_chile": "2026-12-17T10:00:00-03:00",
-      "status": "PST",
-      "odds": {}
-    },
-    {
-      "id": "1649320",
-      "home": "Al Sadaqa",
-      "away": "Al Afriqi Derna SC",
-      "league": "Premier League",
-      "country": "Libya",
-      "kickoff": "2026-12-17T13:00:00+00:00",
-      "kickoff_chile": "2026-12-17T10:00:00-03:00",
-      "status": "NS",
-      "odds": {}
-    },
-    {
-      "id": "1645726",
-      "home": "Shorta",
-      "away": "Jaish",
-      "league": "Premier League",
-      "country": "Syria",
-      "kickoff": "2026-12-17T14:00:00+00:00",
-      "kickoff_chile": "2026-12-17T11:00:00-03:00",
-      "status": "NS",
-      "odds": {}
-    },
-    {
-      "id": "1645728",
-      "home": "Horriya",
-      "away": "Qamishli",
-      "league": "Premier League",
-      "country": "Syria",
-      "kickoff": "2026-12-17T14:00:00+00:00",
-      "kickoff_chile": "2026-12-17T11:00:00-03:00",
-      "status": "NS",
-      "odds": {}
-    },
-    {
-      "id": "1653297",
-      "home": "Al Taqadom",
-      "away": "Al Shorta",
-      "league": "Sudani Premier League",
-      "country": "Sudan",
-      "kickoff": "2026-12-17T14:00:00+00:00",
-      "kickoff_chile": "2026-12-17T11:00:00-03:00",
-      "status": "NS",
-      "odds": {}
-    },
-    {
-      "id": "1653298",
-      "home": "Dabrosa Halfa",
-      "away": "Al Gash Kassala",
-      "league": "Sudani Premier League",
-      "country": "Sudan",
-      "kickoff": "2026-12-17T14:00:00+00:00",
-      "kickoff_chile": "2026-12-17T11:00:00-03:00",
-      "status": "NS",
-      "odds": {}
-    },
-    {
-      "id": "1622651",
-      "home": "Al Arabi",
-      "away": "Al Salmiyah",
-      "league": "Premier League",
-      "country": "Kuwait",
-      "kickoff": "2026-12-17T15:45:00+00:00",
-      "kickoff_chile": "2026-12-17T12:45:00-03:00",
-      "status": "NS",
-      "odds": {}
-    },
-    {
-      "id": "1629171",
-      "home": "GOR Mahia",
-      "away": "Ulinzi Stars",
-      "league": "FKF Premier League",
-      "country": "Kenya",
-      "kickoff": "2026-12-17T16:00:00+00:00",
-      "kickoff_chile": "2026-12-17T13:00:00-03:00",
-      "status": "NS",
-      "odds": {}
-    },
-    {
-      "id": "1623303",
-      "home": "Brighton U21",
-      "away": "FC Porto U21",
-      "league": "Premier League International Cup",
-      "country": "World",
-      "kickoff": "2026-12-17T19:00:00+00:00",
-      "kickoff_chile": "2026-12-17T16:00:00-03:00",
-      "status": "NS",
-      "odds": {}
-    }
-  ],
+  "matches": [],
   "scope_hints": [
     "premier league",
     "la liga",
