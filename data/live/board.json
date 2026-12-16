@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T18:22:07.529678-03:00",
+  "updated_at": "2026-12-16T06:43:40.540972-03:00",
   "warnings": [],
   "entries": [
     {
@@ -14,18 +14,18 @@
       "stake_clp": 50,
       "bsd_event_id": 649358,
       "error": null,
-      "status": "2nd_half",
-      "minute": 60,
-      "period": "2T",
+      "status": "finished",
+      "minute": 90,
+      "period": "FT",
       "home_score": 5,
       "away_score": 0,
       "stats": {
         "possession": [
-          88,
-          12
+          87,
+          13
         ],
         "shots": [
-          13,
+          19,
           3
         ],
         "shots_on": [
@@ -33,11 +33,11 @@
           0
         ],
         "corners": [
-          4,
+          7,
           1
         ],
         "xg": [
-          1.07,
+          1.95,
           0.1
         ]
       },
@@ -53,17 +53,17 @@
           "bookmaker_id": null,
           "bookmaker_slug": "consensus",
           "bookmaker_name": "Consensus",
-          "decimal_odds": 1.033,
-          "previous_decimal_odds": 1.051,
+          "decimal_odds": 1.04,
+          "previous_decimal_odds": 1.05,
           "opening_decimal_odds": 1.091,
           "opening_at": "2026-12-15T20:00:39Z",
           "closing_decimal_odds": null,
           "closing_at": null,
-          "implied_probability": 0.9681,
+          "implied_probability": 0.9615,
           "movement": "SHORTENING",
           "is_live": null,
           "external": null,
-          "updated_at": "2026-12-15T21:20:10Z",
+          "updated_at": "2026-12-15T21:50:08Z",
           "bookmaker_count": 56
         },
         {
@@ -77,17 +77,17 @@
           "bookmaker_id": null,
           "bookmaker_slug": "consensus",
           "bookmaker_name": "Consensus",
-          "decimal_odds": 44.744,
-          "previous_decimal_odds": 53.237,
+          "decimal_odds": 59.755,
+          "previous_decimal_odds": 56.44,
           "opening_decimal_odds": 10.632,
           "opening_at": "2026-12-15T20:00:39Z",
           "closing_decimal_odds": null,
           "closing_at": null,
-          "implied_probability": 0.0223,
-          "movement": "SHORTENING",
+          "implied_probability": 0.0167,
+          "movement": "DRIFTING",
           "is_live": null,
           "external": null,
-          "updated_at": "2026-12-15T21:20:10Z",
+          "updated_at": "2026-12-15T21:50:08Z",
           "bookmaker_count": 56
         },
         {
@@ -101,17 +101,17 @@
           "bookmaker_id": null,
           "bookmaker_slug": "consensus",
           "bookmaker_name": "Consensus",
-          "decimal_odds": 145.336,
-          "previous_decimal_odds": 118.029,
+          "decimal_odds": 136.622,
+          "previous_decimal_odds": 120.404,
           "opening_decimal_odds": 20.074,
           "opening_at": "2026-12-15T20:00:39Z",
           "closing_decimal_odds": null,
           "closing_at": null,
-          "implied_probability": 0.0069,
+          "implied_probability": 0.0073,
           "movement": "DRIFTING",
           "is_live": null,
           "external": null,
-          "updated_at": "2026-12-15T21:20:10Z",
+          "updated_at": "2026-12-15T21:50:08Z",
           "bookmaker_count": 56
         },
         {
@@ -135,7 +135,7 @@
           "movement": "",
           "is_live": null,
           "external": null,
-          "updated_at": "2026-12-15T21:20:10Z",
+          "updated_at": "2026-12-15T21:50:08Z",
           "bookmaker_count": 2
         },
         {
@@ -159,7 +159,7 @@
           "movement": "",
           "is_live": null,
           "external": null,
-          "updated_at": "2026-12-15T21:20:10Z",
+          "updated_at": "2026-12-15T21:50:08Z",
           "bookmaker_count": 3
         },
         {
@@ -183,7 +183,7 @@
           "movement": "",
           "is_live": null,
           "external": null,
-          "updated_at": "2026-12-15T21:20:10Z",
+          "updated_at": "2026-12-15T21:50:08Z",
           "bookmaker_count": 3
         },
         {
@@ -197,17 +197,17 @@
           "bookmaker_id": null,
           "bookmaker_slug": "consensus",
           "bookmaker_name": "Consensus",
-          "decimal_odds": 1.045,
-          "previous_decimal_odds": 1.035,
+          "decimal_odds": 1.046,
+          "previous_decimal_odds": 1.036,
           "opening_decimal_odds": 1.066,
           "opening_at": "2026-12-15T20:01:20Z",
           "closing_decimal_odds": null,
           "closing_at": null,
-          "implied_probability": 0.9569,
+          "implied_probability": 0.956,
           "movement": "DRIFTING",
           "is_live": null,
           "external": null,
-          "updated_at": "2026-12-15T21:20:10Z",
+          "updated_at": "2026-12-15T21:50:08Z",
           "bookmaker_count": 43
         },
         {
@@ -221,17 +221,17 @@
           "bookmaker_id": null,
           "bookmaker_slug": "consensus",
           "bookmaker_name": "Consensus",
-          "decimal_odds": 10.243,
-          "previous_decimal_odds": 15.537,
+          "decimal_odds": 10.133,
+          "previous_decimal_odds": 15.437,
           "opening_decimal_odds": 7.381,
           "opening_at": "2026-12-15T20:01:20Z",
           "closing_decimal_odds": null,
           "closing_at": null,
-          "implied_probability": 0.0976,
+          "implied_probability": 0.0987,
           "movement": "SHORTENING",
           "is_live": null,
           "external": null,
-          "updated_at": "2026-12-15T21:20:10Z",
+          "updated_at": "2026-12-15T21:50:08Z",
           "bookmaker_count": 43
         },
         {
@@ -245,17 +245,17 @@
           "bookmaker_id": null,
           "bookmaker_slug": "consensus",
           "bookmaker_name": "Consensus",
-          "decimal_odds": 1.067,
-          "previous_decimal_odds": 1.06,
+          "decimal_odds": 1.075,
+          "previous_decimal_odds": 1.061,
           "opening_decimal_odds": 1.236,
           "opening_at": "2026-12-15T20:01:20Z",
           "closing_decimal_odds": null,
           "closing_at": null,
-          "implied_probability": 0.9372,
+          "implied_probability": 0.9302,
           "movement": "DRIFTING",
           "is_live": null,
           "external": null,
-          "updated_at": "2026-12-15T21:20:10Z",
+          "updated_at": "2026-12-15T21:50:08Z",
           "bookmaker_count": 49
         },
         {
@@ -269,17 +269,17 @@
           "bookmaker_id": null,
           "bookmaker_slug": "consensus",
           "bookmaker_name": "Consensus",
-          "decimal_odds": 7.726,
-          "previous_decimal_odds": 8.228,
+          "decimal_odds": 7.496,
+          "previous_decimal_odds": 8.333,
           "opening_decimal_odds": 4.104,
           "opening_at": "2026-12-15T20:01:20Z",
           "closing_decimal_odds": null,
           "closing_at": null,
-          "implied_probability": 0.1294,
+          "implied_probability": 0.1334,
           "movement": "SHORTENING",
           "is_live": null,
           "external": null,
-          "updated_at": "2026-12-15T21:20:10Z",
+          "updated_at": "2026-12-15T21:50:08Z",
           "bookmaker_count": 49
         },
         {
@@ -293,17 +293,17 @@
           "bookmaker_id": null,
           "bookmaker_slug": "consensus",
           "bookmaker_name": "Consensus",
-          "decimal_odds": 1.382,
-          "previous_decimal_odds": 1.334,
+          "decimal_odds": 1.389,
+          "previous_decimal_odds": 1.336,
           "opening_decimal_odds": 1.644,
           "opening_at": "2026-12-15T20:01:20Z",
           "closing_decimal_odds": null,
           "closing_at": null,
-          "implied_probability": 0.7236,
+          "implied_probability": 0.7199,
           "movement": "DRIFTING",
           "is_live": null,
           "external": null,
-          "updated_at": "2026-12-15T21:20:10Z",
+          "updated_at": "2026-12-15T21:50:08Z",
           "bookmaker_count": 52
         },
         {
@@ -317,17 +317,17 @@
           "bookmaker_id": null,
           "bookmaker_slug": "consensus",
           "bookmaker_name": "Consensus",
-          "decimal_odds": 2.893,
-          "previous_decimal_odds": 3.032,
+          "decimal_odds": 2.864,
+          "previous_decimal_odds": 3.02,
           "opening_decimal_odds": 2.238,
           "opening_at": "2026-12-15T20:01:20Z",
           "closing_decimal_odds": null,
           "closing_at": null,
-          "implied_probability": 0.3457,
+          "implied_probability": 0.3492,
           "movement": "SHORTENING",
           "is_live": null,
           "external": null,
-          "updated_at": "2026-12-15T21:20:10Z",
+          "updated_at": "2026-12-15T21:50:08Z",
           "bookmaker_count": 52
         },
         {
@@ -341,17 +341,17 @@
           "bookmaker_id": null,
           "bookmaker_slug": "consensus",
           "bookmaker_name": "Consensus",
-          "decimal_odds": 5.31,
-          "previous_decimal_odds": 5.331,
+          "decimal_odds": 5.112,
+          "previous_decimal_odds": 5.374,
           "opening_decimal_odds": 2.22,
           "opening_at": "2026-12-15T20:01:12Z",
           "closing_decimal_odds": null,
           "closing_at": null,
-          "implied_probability": 0.1883,
+          "implied_probability": 0.1956,
           "movement": "SHORTENING",
           "is_live": null,
           "external": null,
-          "updated_at": "2026-12-15T21:20:10Z",
+          "updated_at": "2026-12-15T21:50:08Z",
           "bookmaker_count": 42
         },
         {
@@ -365,17 +365,17 @@
           "bookmaker_id": null,
           "bookmaker_slug": "consensus",
           "bookmaker_name": "Consensus",
-          "decimal_odds": 1.186,
-          "previous_decimal_odds": 1.124,
+          "decimal_odds": 1.22,
+          "previous_decimal_odds": 1.122,
           "opening_decimal_odds": 1.635,
           "opening_at": "2026-12-15T20:01:12Z",
           "closing_decimal_odds": null,
           "closing_at": null,
-          "implied_probability": 0.8432,
+          "implied_probability": 0.8197,
           "movement": "DRIFTING",
           "is_live": null,
           "external": null,
-          "updated_at": "2026-12-15T21:20:10Z",
+          "updated_at": "2026-12-15T21:50:08Z",
           "bookmaker_count": 42
         },
         {
@@ -423,7 +423,7 @@
           "movement": "SHORTENING",
           "is_live": null,
           "external": null,
-          "updated_at": "2026-12-15T21:20:10Z",
+          "updated_at": "2026-12-15T21:50:08Z",
           "bookmaker_count": 8
         },
         {
@@ -879,7 +879,7 @@
           "movement": "",
           "is_live": null,
           "external": null,
-          "updated_at": "2026-12-15T21:20:10Z",
+          "updated_at": "2026-12-15T21:50:08Z",
           "bookmaker_count": 2
         },
         {
@@ -903,7 +903,7 @@
           "movement": "",
           "is_live": null,
           "external": null,
-          "updated_at": "2026-12-15T21:20:10Z",
+          "updated_at": "2026-12-15T21:50:08Z",
           "bookmaker_count": 2
         },
         {
@@ -927,7 +927,7 @@
           "movement": "",
           "is_live": null,
           "external": null,
-          "updated_at": "2026-12-15T21:20:10Z",
+          "updated_at": "2026-12-15T21:50:08Z",
           "bookmaker_count": 2
         },
         {
@@ -951,7 +951,7 @@
           "movement": "",
           "is_live": null,
           "external": null,
-          "updated_at": "2026-12-15T21:20:10Z",
+          "updated_at": "2026-12-15T21:50:08Z",
           "bookmaker_count": 2
         },
         {
@@ -975,7 +975,7 @@
           "movement": "",
           "is_live": null,
           "external": null,
-          "updated_at": "2026-12-15T21:20:10Z",
+          "updated_at": "2026-12-15T21:50:08Z",
           "bookmaker_count": 3
         },
         {
@@ -999,7 +999,7 @@
           "movement": "",
           "is_live": null,
           "external": null,
-          "updated_at": "2026-12-15T21:20:10Z",
+          "updated_at": "2026-12-15T21:50:08Z",
           "bookmaker_count": 3
         },
         {
@@ -1023,7 +1023,7 @@
           "movement": "",
           "is_live": null,
           "external": null,
-          "updated_at": "2026-12-15T21:20:10Z",
+          "updated_at": "2026-12-15T21:50:08Z",
           "bookmaker_count": 3
         },
         {
@@ -1047,7 +1047,7 @@
           "movement": "",
           "is_live": null,
           "external": null,
-          "updated_at": "2026-12-15T21:20:10Z",
+          "updated_at": "2026-12-15T21:50:08Z",
           "bookmaker_count": 3
         },
         {
@@ -1071,7 +1071,7 @@
           "movement": "",
           "is_live": null,
           "external": null,
-          "updated_at": "2026-12-15T21:20:10Z",
+          "updated_at": "2026-12-15T21:50:08Z",
           "bookmaker_count": 3
         },
         {
@@ -1095,7 +1095,7 @@
           "movement": "",
           "is_live": null,
           "external": null,
-          "updated_at": "2026-12-15T21:20:10Z",
+          "updated_at": "2026-12-15T21:50:08Z",
           "bookmaker_count": 3
         },
         {
@@ -2348,19 +2348,19 @@
         }
       ],
       "shortcut_odds": {
-        "home_win": 1.08,
-        "draw": 27.36,
-        "away_win": 82.54,
-        "over_15_goals": 1.06,
-        "over_25_goals": 1.14,
-        "over_35_goals": 1.54,
-        "under_15_goals": 9.08,
-        "under_25_goals": 6.2,
-        "under_35_goals": 2.52,
-        "btts_yes": 3.92,
-        "btts_no": 1.44
+        "home_win": 1.12,
+        "draw": 9.2,
+        "away_win": 16.71,
+        "over_15_goals": 1.07,
+        "over_25_goals": 1.29,
+        "over_35_goals": 1.76,
+        "under_15_goals": 7.32,
+        "under_25_goals": 3.38,
+        "under_35_goals": 1.98,
+        "btts_yes": 1.93,
+        "btts_no": 1.8
       },
-      "live_odds": 44.744
+      "live_odds": 59.755
     },
     {
       "bet_id": "2026-12-14-1557512-dc_1x",
