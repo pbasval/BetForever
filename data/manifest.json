@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T21:07:33.312745-03:00",
+  "updated_at": "2026-12-18T22:03:55.507012-03:00",
   "coupons": [
     "2026-12-13",
     "2026-12-14",
@@ -22,6 +22,6 @@
   ],
   "live_sample": true,
   "live_board": true,
-  "live_board_updated_at": "2026-12-18T18:42:35.362727-03:00",
+  "live_board_updated_at": "2026-12-18T22:03:55.503667-03:00",
   "usage": true
 }
