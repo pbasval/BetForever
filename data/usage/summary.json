@@ -17,6 +17,12 @@
       "prompt_tokens": 921,
       "output_tokens": 66,
       "calls": 2
+    },
+    "2026-12-20": {
+      "usd": 0.0,
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "calls": 2
     }
   },
   "by_month": {
@@ -24,7 +30,7 @@
       "usd": 0.36852275,
       "prompt_tokens": 160926,
       "output_tokens": 26266,
-      "calls": 208
+      "calls": 210
     }
   },
   "calls": [
@@ -2315,6 +2321,28 @@
       "usd": 0.00046125,
       "ok": true,
       "error": null
+    },
+    {
+      "ts": "2026-12-20T15:58:33.787131+00:00",
+      "day": "2026-12-20",
+      "model": "gemini-3.1-pro-preview",
+      "node": "weekly_playbook",
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "usd": 0.0,
+      "ok": false,
+      "error": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project has exceeded its monthly spending cap. Please go to AI Studio at https://aistudio.google.com/spend to manage your project spend cap. Learn more at https://aistudio.google.com/docs/billing#project-spend-caps. ', 'status': 'RESOURCE_EXHAUSTED'}}"
+    },
+    {
+      "ts": "2026-12-20T15:58:33.879697+00:00",
+      "day": "2026-12-20",
+      "model": "gemini-3.8-flash",
+      "node": "weekly_playbook",
+      "prompt_tokens": 0,
+      "output_tokens": 0,
+      "usd": 0.0,
+      "ok": false,
+      "error": "429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'Your project has exceeded its monthly spending cap. Please go to AI Studio at https://aistudio.google.com/spend to manage your project spend cap. Learn more at https://aistudio.google.com/docs/billing#project-spend-caps. ', 'status': 'RESOURCE_EXHAUSTED'}}"
     }
   ]
 }

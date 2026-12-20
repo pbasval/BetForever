@@ -1,0 +1,14 @@
+{
+  "started_at": "2026-12-20T12:58:33.000251-03:00",
+  "lookback_days": 7,
+  "matches": [],
+  "summary": {
+    "ok": true,
+    "scored": 0,
+    "correct": 0,
+    "accuracy": null,
+    "skipped": 0,
+    "teams": 2
+  },
+  "finished_at": "2026-12-20T12:58:33.000510-03:00"
+}
