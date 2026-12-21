@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-23",
+  "source": {
+    "fixtures": "none",
+    "odds": "none"
+  },
+  "incomplete": true,
+  "warnings": [
+    "Sin FOOTBALL_DATA_TOKEN; no hay fixtures.",
+    "bsd: alcance de ligas no coincidió con ningún evento (39 stubs); sin cuotas.",
+    "Alcance ligas activo: 0 partidos tras filtro.",
+    "datos_incompletos: faltan fixtures y/o cuotas; no se inventan odds."
+  ],
+  "matches": [],
+  "scope_hints": [
+    "premier league",
+    "la liga",
+    "laliga",
+    "serie a",
+    "champions league",
+    "uefa champions",
+    "libertadores",
+    "primera división",
+    "primera division",
+    "chile"
+  ]
+}
