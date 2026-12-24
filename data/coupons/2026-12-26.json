@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-26",
+  "status": "datos_incompletos",
+  "incomplete": true,
+  "kill_switch": false,
+  "kill_switch_reason": "",
+  "warnings": [
+    "Sin FOOTBALL_DATA_TOKEN; no hay fixtures.",
+    "bsd: alcance de ligas no coincidió con ningún evento (108 stubs); sin cuotas.",
+    "Alcance ligas activo: 0 partidos tras filtro.",
+    "datos_incompletos: faltan fixtures y/o cuotas; no se inventan odds.",
+    "Alcance: premier_league, la_liga, champions, libertadores, chile, serie_a",
+    "Sin candidatos con cuotas futuras. Cupón vacío."
+  ],
+  "usage_usd": 0.0,
+  "picks": [],
+  "scope_leagues": [],
+  "live": false,
+  "note": "Cupón de referencia para casas chilenas (Betano, Superbet, Coolbet, Latamwin, etc.). Coloca la apuesta a mano y márcala como apostada aquí cuando la hayas puesto. Incluye simples y combinadas cuando el edge/confianza lo justifican."
+}
